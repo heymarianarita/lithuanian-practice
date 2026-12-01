@@ -90,7 +90,7 @@ List topics under the two headings (Žodynas, Gramatika with its four sub-areas)
 
 ## Design and accessibility (keep v1's choices)
 
-Bold, Duolingo-like but not childish (the user replaced the original Baltic theme): "Plum" palette (chosen by the user from `tools/palettes.html`): soft lavender background, white cards, violet primary buttons with white text and violet for selected, cyan for Žodynas, pink for Gramatika, green/red for right/wrong. Colours are role-named variables in `:root` of `style.css` (`--primary`, `--accent`, `--vocab`, `--gram`, `--right-*`, `--wrong-*`); change the palette there. One sans-serif font only: Inter, with system fallbacks. No streaks, XP or levels. No decoration for its own sake. Right/wrong must never be colour-only. Visible focus, keyboard operable, respects reduced motion, works at 390 px wide.
+Bold, Duolingo-like but not childish (the user replaced the original Baltic theme): "Lemon lagoon" palette (chosen by the user from `tools/palettes.html`; they want it energising but harmonious): pale teal-white background, white cards, a navy-to-teal gradient mock-test card, lemon-yellow primary buttons with navy text, blue for selected and links, teal for Žodynas, coral for Gramatika, green/red for right/wrong, navy Continue button after a wrong answer. Colours are role-named variables in `:root` of `style.css` (`--primary`, `--accent`, `--vocab`, `--gram`, `--right-*`, `--wrong-*`, `--hero`, `--progress`); change the palette there. One sans-serif font only: Inter, with system fallbacks. No streaks, XP or levels. No decoration for its own sake. Right/wrong must never be colour-only. Visible focus, keyboard operable, respects reduced motion, works at 390 px wide.
 
 ## Suggested order of work
 

@@ -47,6 +47,12 @@
   .nav { display: flex; gap: 6px; margin-bottom: 12px; }
   .nav span { padding: 4px 10px; border-radius: 99px; font-weight: 500; font-size: 13px; }
   .nav .on { background: var(--select-bg); color: var(--select-ink); }
+  .card.hero { background: var(--hero, var(--card)); border-color: transparent; }
+  .card.hero:not([data-plain]) h3, .card.hero:not([data-plain]) .muted { color: var(--hero-ink, inherit); }
+  .card.hero:not([data-plain]) .muted { opacity: .88; }
+  .card.hero:not([data-plain]) .eyebrow { color: var(--hero-eye); }
+  .card.hero:not([data-plain]) .btn.primary { background: var(--hero-btn, #fff); border-color: var(--hero-btn, #fff); color: var(--hero-btn-ink, var(--primary-dark)); box-shadow: 0 4px 0 rgba(0,0,0,.22); }
+  .card.hero[data-plain] { border-color: var(--line); }
 </style>
 </head>
 <body>
@@ -71,7 +77,7 @@ const P = [
     selectLine: '#a9c1d9', selectBg: '#eef3f8', selectInk: '#2b4d6e', link: '#22604a',
     rightLine: '#6fbf8e', rightBg: '#e3f3e8', rightInk: '#1e5b3a', wrongLine: '#e7a08b', wrongBg: '#fbe9e3', wrongInk: '#a7341c',
     wrongBtn: '#c2410c', wrongBtnDark: '#9a3412', wrongBtnInk: '#fff', groupZ: '#0f766e', groupG: '#d97706', progress: '#2f6b4f' },
-  { id: 'plum', name: '3. Plum', note: 'soft lavender, rich violet, pink',
+  { id: 'plum', name: 'Now: Plum', note: 'what the site uses today',
     bg: '#faf8fd', card: '#ffffff', line: '#e9e3f3', lineDark: '#d5cbe6', ink: '#24193a', muted: '#6e6482',
     primary: '#6d28d9', primaryDark: '#5b21b6', primaryInk: '#ffffff', accent2Ink: '#be185d',
     selectLine: '#c4b5fd', selectBg: '#f3efff', selectInk: '#5b21b6', link: '#5b21b6',
@@ -94,7 +100,98 @@ const P = [
     primary: '#38bdf8', primaryDark: '#0284c7', primaryInk: '#082f49', accent2Ink: '#fbbf24',
     selectLine: '#38bdf8', selectBg: '#0c4a6e', selectInk: '#e0f2fe', link: '#7dd3fc',
     rightLine: '#4ade80', rightBg: '#14532d', rightInk: '#bbf7d0', wrongLine: '#f87171', wrongBg: '#450a0a', wrongInk: '#fecaca',
-    wrongBtn: '#f87171', wrongBtnDark: '#dc2626', wrongBtnInk: '#450a0a', groupZ: '#38bdf8', groupG: '#fbbf24', progress: '#38bdf8' }
+    wrongBtn: '#f87171', wrongBtnDark: '#dc2626', wrongBtnInk: '#450a0a', groupZ: '#38bdf8', groupG: '#fbbf24', progress: '#38bdf8' },
+  { id: 'plumsun', name: 'A. Plum sunrise', note: 'your Plum, warmed up: violet into pink and orange',
+    bg: '#fcf8ff', card: '#ffffff', line: '#ece4f7', lineDark: '#d9cbee', ink: '#22163a', muted: '#6c6182',
+    primary: '#7c3aed', primaryDark: '#5b21b6', primaryInk: '#ffffff', accent2Ink: '#c2410c',
+    selectLine: '#c4b5fd', selectBg: '#f3eeff', selectInk: '#5b21b6', link: '#6d28d9',
+    rightLine: '#34d399', rightBg: '#d1fae5', rightInk: '#065f46', wrongLine: '#fda4af', wrongBg: '#ffe4e6', wrongInk: '#be123c',
+    wrongBtn: '#be123c', wrongBtnDark: '#881337', wrongBtnInk: '#fff', groupZ: '#f97316', groupG: '#d946ef',
+    progress: 'linear-gradient(90deg,#7c3aed,#d946ef,#f97316)', hero: 'linear-gradient(135deg,#6d28d9 0%,#a21caf 55%,#c2410c 100%)', heroInk: '#fff', heroEye: '#fed7aa' },
+  { id: 'sunset', name: 'B. Sunset', note: 'warm neighbours: orange, rose, a touch of purple',
+    bg: '#fffaf5', card: '#ffffff', line: '#f5e6da', lineDark: '#e9d0bd', ink: '#2a1a12', muted: '#7a6558',
+    primary: '#e8461a', primaryDark: '#b5330f', primaryInk: '#ffffff', accent2Ink: '#be185d',
+    selectLine: '#fdba8c', selectBg: '#fff1e8', selectInk: '#9a3412', link: '#b5330f',
+    rightLine: '#34d399', rightBg: '#d1fae5', rightInk: '#065f46', wrongLine: '#fca5a5', wrongBg: '#fee2e2', wrongInk: '#b91c1c',
+    wrongBtn: '#2a1a12', wrongBtnDark: '#000000', wrongBtnInk: '#fff', groupZ: '#f59e0b', groupG: '#db2777',
+    progress: 'linear-gradient(90deg,#f59e0b,#e8461a,#db2777)', hero: 'linear-gradient(135deg,#c2410c 0%,#be185d 55%,#7e22ce 100%)', heroInk: '#fff', heroEye: '#fde68a' },
+  { id: 'tropical', name: 'C. Lagoon and mango', note: 'opposites in balance: deep teal with mango orange',
+    bg: '#f4fbfa', card: '#ffffff', line: '#d9efec', lineDark: '#bfe2dd', ink: '#0f2a2a', muted: '#557170',
+    primary: '#0f766e', primaryDark: '#134e4a', primaryInk: '#ffffff', accent2Ink: '#c2410c',
+    selectLine: '#5eead4', selectBg: '#e6fbf7', selectInk: '#115e59', link: '#0f766e',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fda4af', wrongBg: '#ffe4e6', wrongInk: '#be123c',
+    wrongBtn: '#e11d48', wrongBtnDark: '#9f1239', wrongBtnInk: '#fff', groupZ: '#0891b2', groupG: '#f97316',
+    progress: 'linear-gradient(90deg,#14b8a6,#f59e0b)', hero: 'linear-gradient(135deg,#134e4a 0%,#0f766e 60%,#0d9488 100%)', heroInk: '#fff', heroEye: '#fdba74' },
+  { id: 'electric', name: 'D. Electric indigo', note: 'cool and bright: indigo into cyan, with an amber spark',
+    bg: '#f5f7ff', card: '#ffffff', line: '#e0e5fb', lineDark: '#c7cff5', ink: '#141a3a', muted: '#5d6485',
+    primary: '#4f46e5', primaryDark: '#3730a3', primaryInk: '#ffffff', accent2Ink: '#b45309',
+    selectLine: '#a5b4fc', selectBg: '#eef0ff', selectInk: '#3730a3', link: '#4338ca',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fca5a5', wrongBg: '#fee2e2', wrongInk: '#b91c1c',
+    wrongBtn: '#dc2626', wrongBtnDark: '#991b1b', wrongBtnInk: '#fff', groupZ: '#06b6d4', groupG: '#f59e0b',
+    progress: 'linear-gradient(90deg,#4f46e5,#06b6d4)', hero: 'linear-gradient(135deg,#3730a3 0%,#4f46e5 50%,#0e7490 100%)', heroInk: '#fff', heroEye: '#fde68a' },
+  { id: 'berry', name: 'E. Berry', note: 'raspberry and blush, with a blueberry contrast',
+    bg: '#fff7fa', card: '#ffffff', line: '#f6e1ea', lineDark: '#ebc7d6', ink: '#2b1020', muted: '#7a5a6a',
+    primary: '#d61f69', primaryDark: '#9d174d', primaryInk: '#ffffff', accent2Ink: '#9d174d',
+    selectLine: '#f9a8d4', selectBg: '#fdf0f6', selectInk: '#9d174d', link: '#be185d',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fca5a5', wrongBg: '#fee2e2', wrongInk: '#b91c1c',
+    wrongBtn: '#2b1020', wrongBtnDark: '#000000', wrongBtnInk: '#fff', groupZ: '#4f46e5', groupG: '#d61f69',
+    progress: 'linear-gradient(90deg,#d61f69,#a855f7)', hero: 'linear-gradient(135deg,#9d174d 0%,#d61f69 55%,#7c3aed 100%)', heroInk: '#fff', heroEye: '#fbcfe8' },
+  { id: 'peach', name: 'F. Peach and plum', note: 'soft peach page, deep plum buttons, apricot highlights',
+    bg: '#fff5ee', card: '#ffffff', line: '#f7e2d4', lineDark: '#eccbb5', ink: '#2d1530', muted: '#7a6070',
+    primary: '#6b2160', primaryDark: '#4a1442', primaryInk: '#ffffff', accent2Ink: '#c2410c',
+    selectLine: '#e9b6dd', selectBg: '#fbeff8', selectInk: '#6b2160', link: '#6b2160',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fca5a5', wrongBg: '#fee2e2', wrongInk: '#b91c1c',
+    wrongBtn: '#dc2626', wrongBtnDark: '#991b1b', wrongBtnInk: '#fff', groupZ: '#fb923c', groupG: '#6b2160',
+    progress: 'linear-gradient(90deg,#fb923c,#db2777,#6b2160)', hero: 'linear-gradient(135deg,#4a1442 0%,#8b2a6f 55%,#c2410c 100%)', heroInk: '#fff', heroEye: '#fed7aa' },
+  { id: 'lemon', name: 'G. Lemon and navy', note: 'sunny yellow on a crisp navy, very awake',
+    bg: '#fffef5', card: '#ffffff', line: '#eeebd6', lineDark: '#ddd7b5', ink: '#111c3a', muted: '#5e6480',
+    primary: '#facc15', primaryDark: '#ca8a04', primaryInk: '#111c3a', accent2Ink: '#1d4ed8',
+    selectLine: '#93c5fd', selectBg: '#eff6ff', selectInk: '#1e3a8a', link: '#1d4ed8',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fca5a5', wrongBg: '#fee2e2', wrongInk: '#b91c1c',
+    wrongBtn: '#111c3a', wrongBtnDark: '#000000', wrongBtnInk: '#fff', groupZ: '#2563eb', groupG: '#eab308',
+    progress: 'linear-gradient(90deg,#facc15,#fb923c)', hero: 'linear-gradient(135deg,#111c3a 0%,#1e3a8a 100%)', heroInk: '#fff', heroEye: '#fde047', heroBtn: '#facc15', heroBtnInk: '#111c3a' },
+  { id: 'aurora', name: 'H. Aurora', note: 'northern lights: emerald, teal and violet on a cool white',
+    bg: '#f6fbfb', card: '#ffffff', line: '#dcecef', lineDark: '#c2dde2', ink: '#10222b', muted: '#56707a',
+    primary: '#7c3aed', primaryDark: '#5b21b6', primaryInk: '#ffffff', accent2Ink: '#0f766e',
+    selectLine: '#c4b5fd', selectBg: '#f3eeff', selectInk: '#5b21b6', link: '#6d28d9',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fda4af', wrongBg: '#ffe4e6', wrongInk: '#be123c',
+    wrongBtn: '#e11d48', wrongBtnDark: '#9f1239', wrongBtnInk: '#fff', groupZ: '#0d9488', groupG: '#7c3aed',
+    progress: 'linear-gradient(90deg,#10b981,#06b6d4,#7c3aed)', hero: 'linear-gradient(135deg,#065f46 0%,#0e7490 50%,#5b21b6 100%)', heroInk: '#fff', heroEye: '#a7f3d0' },
+  { id: 'reef', name: 'I. Coral reef', note: 'coral buttons over turquoise water',
+    bg: '#f3fbfc', card: '#ffffff', line: '#d6eef1', lineDark: '#b9e0e5', ink: '#0d2530', muted: '#52707a',
+    primary: '#ff6f59', primaryDark: '#d9462f', primaryInk: '#2a0e08', accent2Ink: '#0e7490',
+    selectLine: '#67e8f9', selectBg: '#ecfeff', selectInk: '#155e75', link: '#0e7490',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fca5a5', wrongBg: '#fee2e2', wrongInk: '#b91c1c',
+    wrongBtn: '#0d2530', wrongBtnDark: '#000000', wrongBtnInk: '#fff', groupZ: '#06b6d4', groupG: '#ff6f59',
+    progress: 'linear-gradient(90deg,#06b6d4,#ff6f59)', hero: 'linear-gradient(135deg,#155e75 0%,#0e7490 55%,#0891b2 100%)', heroInk: '#fff', heroEye: '#fecaca' },
+  { id: 'neon', name: 'J. Neon night (dark)', note: 'dark violet page with magenta and cyan glow',
+    bg: '#140f24', card: '#1f1836', line: '#352b55', lineDark: '#4a3d72', ink: '#efeaff', muted: '#a79fc4',
+    primary: '#e879f9', primaryDark: '#a21caf', primaryInk: '#2a0a33', accent2Ink: '#67e8f9',
+    selectLine: '#e879f9', selectBg: '#3b1d4f', selectInk: '#fae8ff', link: '#67e8f9',
+    rightLine: '#4ade80', rightBg: '#123b26', rightInk: '#bbf7d0', wrongLine: '#fb7185', wrongBg: '#4a1020', wrongInk: '#fecdd3',
+    wrongBtn: '#fb7185', wrongBtnDark: '#be123c', wrongBtnInk: '#3b0a14', groupZ: '#22d3ee', groupG: '#e879f9',
+    progress: 'linear-gradient(90deg,#22d3ee,#e879f9)', hero: 'linear-gradient(135deg,#581c87 0%,#86198f 55%,#0e7490 100%)', heroInk: '#fff', heroEye: '#a5f3fc' },
+  { id: 'mix1', name: 'K. Lemon lagoon', note: 'navy and teal base, lemon buttons, coral for Gramatika',
+    bg: '#f5fbfb', card: '#ffffff', line: '#dcecee', lineDark: '#c1dde0', ink: '#0f1f33', muted: '#55697a',
+    primary: '#facc15', primaryDark: '#ca8a04', primaryInk: '#0f1f33', accent2Ink: '#0f766e',
+    selectLine: '#5eead4', selectBg: '#e8fbf7', selectInk: '#115e59', link: '#0f766e',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fca5a5', wrongBg: '#fee2e2', wrongInk: '#b91c1c', 
+    wrongBtn: '#0f1f33', wrongBtnDark: '#000000', wrongBtnInk: '#fff', groupZ: '#0d9488', groupG: '#ff6f59',
+    progress: 'linear-gradient(90deg,#14b8a6,#facc15)', hero: 'linear-gradient(135deg,#0f1f33 0%,#134e4a 60%,#0f766e 100%)', heroInk: '#fff', heroEye: '#fde047', heroBtn: '#facc15', heroBtnInk: '#0f1f33' },
+  { id: 'mix2', name: 'L. Electric sunrise', note: 'indigo buttons, an indigo-to-orange sunrise card, mango spark',
+    bg: '#f6f6ff', card: '#ffffff', line: '#e2e3fb', lineDark: '#c9cbf3', ink: '#151638', muted: '#5f6186',
+    primary: '#4f46e5', primaryDark: '#3730a3', primaryInk: '#ffffff', accent2Ink: '#c2410c',
+    selectLine: '#a5b4fc', selectBg: '#eef0ff', selectInk: '#3730a3', link: '#4338ca',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fca5a5', wrongBg: '#fee2e2', wrongInk: '#b91c1c', 
+    wrongBtn: '#dc2626', wrongBtnDark: '#991b1b', wrongBtnInk: '#fff', groupZ: '#06b6d4', groupG: '#f97316',
+    progress: 'linear-gradient(90deg,#4f46e5,#a855f7,#f97316)', hero: 'linear-gradient(135deg,#3730a3 0%,#7e22ce 55%,#c2410c 100%)', heroInk: '#fff', heroEye: '#fed7aa' },
+  { id: 'mix3', name: 'M. Reef at noon', note: 'turquoise sea, coral buttons, a lemon highlight',
+    bg: '#f3fbfc', card: '#ffffff', line: '#d6eef1', lineDark: '#b9e0e5', ink: '#0d2530', muted: '#52707a',
+    primary: '#ff6f59', primaryDark: '#d9462f', primaryInk: '#2a0e08', accent2Ink: '#0e7490',
+    selectLine: '#67e8f9', selectBg: '#ecfeff', selectInk: '#155e75', link: '#0e7490',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fca5a5', wrongBg: '#fee2e2', wrongInk: '#b91c1c', 
+    wrongBtn: '#0d2530', wrongBtnDark: '#000000', wrongBtnInk: '#fff', groupZ: '#0891b2', groupG: '#eab308',
+    progress: 'linear-gradient(90deg,#06b6d4,#facc15,#ff6f59)', hero: 'linear-gradient(135deg,#0d2530 0%,#155e75 50%,#0e7490 100%)', heroInk: '#fff', heroEye: '#fde047', heroBtn: '#ff6f59', heroBtnInk: '#2a0e08' }
 ];
 const kebab = k => '--' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
 const only = new URLSearchParams(location.search).get('p');
@@ -107,7 +204,7 @@ document.getElementById('root').innerHTML = P.filter(p => !only || p.id === only
     <div class="grid">
       <div>
         <div class="nav"><span class="on">Home</span><span>Revise</span><span>History</span></div>
-        <div class="card" style="margin-bottom:14px">
+        <div class="card hero" ${p.hero ? "" : "data-plain"} style="margin-bottom:14px">
           <p class="eyebrow">8 days until the final test · 9 December</p>
           <h3>Take another mock test</h3>
           <p class="muted">About 8 workbook-style exercises, 40 items: 60% Gramatika, 40% Žodynas.</p>
