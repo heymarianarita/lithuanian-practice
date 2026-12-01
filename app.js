@@ -240,9 +240,21 @@
   function pickMockGroup(group, nEx, target) {
     const pool = QUESTIONS.filter(q => q.group === group && q.type !== 'match');
     const levels = [...new Set(pool.map(seenCount))].sort((a, b) => a - b);
-    const maxSeen = levels.find(L => pool.filter(q => seenCount(q) <= L).length >= target * MOCK_FRESH_POOL);
+    const first = levels.findIndex(L => pool.filter(q => seenCount(q) <= L).length >= target * MOCK_FRESH_POOL);
+    let best = null;
+    // If the freshest items cannot fill the exact count, allow items seen once more, and so on.
+    for (const L of first < 0 ? [null] : levels.slice(first).concat(null)) {
+      const r = composeMockGroup(group, nEx, target, L);
+      if (r.total === target) return r.pages;
+      if (!best || Math.abs(r.total - target) < Math.abs(best.total - target)) best = r;
+    }
+    return best.pages;
+  }
+  function composeMockGroup(group, nEx, target, maxSeen) {
+    const want = Math.ceil(target / nEx);
     const cands = units(q => q.group === group && (maxSeen == null || seenCount(q) <= maxSeen), { mock: true })
-      .map(u => ({ u, k: unitFreshness(u) })).sort((a, b) => a.k - b.k).map(x => x.u);
+      .filter(u => u.whole || u.items.length >= 3)
+      .map(u => ({ u, k: unitFreshness(u) + (u.items.length < want ? 2 : 0) })).sort((a, b) => a.k - b.k).map(x => x.u);
     const chosen = [], used = new Set();
     for (const u of cands) { if (chosen.length >= nEx) break; if (!used.has(u.area)) { chosen.push(u); used.add(u.area); } }
     for (const u of cands) { if (chosen.length >= nEx) break; if (!chosen.includes(u)) chosen.push(u); }
@@ -275,7 +287,7 @@
       const alt = cands.find(u => !chosen.includes(u) && !u.whole && u.items.length >= counts[r] - (total - target));
       if (r >= 0 && alt) { const c = counts[r] - (total - target); chosen[r] = alt; counts[r] = c; total = target; }
     }
-    return chosen.map((u, i) => makePage(u.src, subset(u.items, counts[i])));
+    return { total, pages: chosen.map((u, i) => makePage(u.src, subset(u.items, counts[i]))) };
   }
   function pickMock() {
     const nG = Math.round(MOCK_EXERCISES * MOCK_GRAMMAR_SHARE), tG = Math.round(MOCK_ITEMS * MOCK_GRAMMAR_SHARE);
