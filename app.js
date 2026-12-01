@@ -96,6 +96,7 @@
     return r;
   }
   const pct = (c, n) => (n ? Math.round((100 * c) / n) : 0);
+  const itemLetter = k => String.fromCharCode(97 + k);
   const sum = arr => arr.reduce((a, b) => a + b, 0);
   const fmtTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const fmtDate = iso => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -323,8 +324,22 @@
     ? Object.assign({}, q, { type: 'fill', answers: [q.answer].concat(q.typeAlts || []), typedFrom: q.type, q: q.typeHint ? `${q.q} ${q.typeHint}` : q.q })
     : q);
 
+  // A page keeps one instruction: typed items get the typing instruction, and a page that mixes
+  // typed and chosen items is split into two exercises.
+  const typedPage = p => Object.assign({}, p, {
+    instr: 'Įrašykite tinkamą žodį.',
+    gloss: /^Choose /.test(p.gloss) ? p.gloss.replace(/^Choose /, 'Write ') : 'Type the missing word.'
+  });
+  function splitTyped(p) {
+    const items = p.items.map(asTyped);
+    const typed = items.filter(q => q.typedFrom), kept = items.filter(q => !q.typedFrom);
+    if (!typed.length) return [Object.assign({}, p, { items })];
+    if (!kept.length) return [typedPage(Object.assign({}, p, { items }))];
+    return [typedPage(Object.assign({}, p, { items: typed })), Object.assign({}, p, { items: kept })];
+  }
+
   function startSession(mode, pages, title, meta) {
-    pages = pages.filter(p => p.items.length).map(p => Object.assign({}, p, { items: p.items.map(asTyped) }));
+    pages = pages.filter(p => p.items.length).flatMap(splitTyped);
     if (!pages.length) { announce('No questions available for that.'); return; }
     const uniq = [], ids = new Set();
     pages.forEach(p => p.items.forEach(q => { if (!ids.has(q.id)) { ids.add(q.id); uniq.push(q); } }));
@@ -900,19 +915,32 @@
       h('summary', null, `${answeredCount} of ${s.uniq.length} answered · jump to an item`),
       h('div', { class: 'ov' }, s.pages.map((p, pi) => h('div', { class: 'ov-ex' },
         h('span', { class: 'ov-l', lang: 'lt' }, `${pi + 1} pratimas`),
-        h('div', { class: 'ov-items' }, p.items.map(it => {
+        h('div', { class: 'ov-items' }, p.items.map((it, k) => {
           const i = s.steps.findIndex(x => x.q === it);
           const done = !!s.answers[it.id];
           return h('button', {
             type: 'button', class: 'ov-b' + (done ? ' done' : '') + (i === s.idx ? ' current' : ''),
-            'aria-label': `Item ${i + 1}, ${done ? 'answered' : 'not answered'}`, 'aria-current': i === s.idx ? 'step' : null,
+            'aria-label': `Item ${pi + 1}${itemLetter(k)}, ${done ? 'answered' : 'not answered'}`, 'aria-current': i === s.idx ? 'step' : null,
             onclick: () => jump(i)
-          }, String(i + 1));
+          }, itemLetter(k));
         }))))));
 
-    const eyebrow = mock
-      ? [h('span', { lang: 'lt' }, `${st.ex + 1} pratimas · ${st.k + 1} iš ${st.n}`), h('span', { class: 'sr-only' }, ` (exercise ${st.ex + 1}, item ${st.k + 1} of ${st.n})`)]
-      : `${groupById[q.group].title} · ${areaTitle(q.area)}`;
+    const exNo = st.ex + 1, itemNo = `${exNo}${itemLetter(st.k)})`;
+    const exHead = h('div', { class: 'exhead' },
+      h('p', { class: 'ex-no' },
+        h('span', { class: 'ex-tag', lang: 'lt' }, `${exNo} pratimas`),
+        h('span', { class: 'ex-of' }, ` Exercise ${exNo} of ${s.pages.length}` + (mock ? '' : ` · ${groupById[q.group].title} · ${areaTitle(q.area)}`))),
+      h('h1', { class: 'ex-h', id: 'ex-h', tabindex: '-1', lang: 'lt' }, page.instr),
+      h('p', { class: 'gloss' }, page.gloss),
+      st.n > 1 && h('p', { class: 'ex-same' },
+        `The same instruction for all ${st.n} items: `,
+        h('span', { class: 'ex-dots', 'aria-hidden': 'true' }, Array.from({ length: st.n }, (_, k) =>
+          h('span', { class: 'ex-dot' + (k === st.k ? ' current' : '') + (k < st.k || (mock && s.answers[page.items[k].id]) ? ' done' : '') }, `${exNo}${itemLetter(k)}`))),
+        h('span', { class: 'sr-only' }, `this is item ${itemNo}`)));
+    const itemDiv = h('div', { class: 'item t-' + q.type, 'data-qid': q.id }, w.node, keys);
+    const promptEl = itemDiv.querySelector('.qprompt');
+    const mark = h('span', { class: 'item-no', lang: 'en' }, itemNo + ' ');
+    if (promptEl) promptEl.prepend(mark); else itemDiv.prepend(h('p', { class: 'qprompt' }, mark));
 
     mount(
       h('div', { class: 'ttop' },
@@ -921,12 +949,10 @@
         h('span', { class: 'count' }, counter)),
       overview,
       h('section', { class: 'step', 'aria-labelledby': 'ex-h' },
-        h('p', { class: 'ex-no' }, eyebrow),
-        h('h1', { class: 'ex-h', id: 'ex-h', tabindex: '-1', lang: 'lt' }, q.typedFrom ? 'Įrašykite tinkamą žodį.' : page.instr),
-        h('p', { class: 'gloss' }, q.typedFrom ? (/^Choose /.test(page.gloss) ? page.gloss.replace(/^Choose /, 'Write ') : 'Type the missing word.') : page.gloss),
+        exHead,
         page.text && h('div', { class: 'reading', lang: 'lt' }, page.text),
         page.bank && h('p', { class: 'wbank', lang: 'lt' }, page.bank.map(x => h('span', null, x))),
-        h('div', { class: 'item t-' + q.type, 'data-qid': q.id }, w.node, keys)),
+        itemDiv),
       spacer,
       bar
     );

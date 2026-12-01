@@ -466,3 +466,15 @@ h3 { color: var(--ink); }
 .check.switch { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: .8rem 1rem; margin: 0 0 1rem; }
 .check.switch .fine { font-weight: 400; }
 .card .check.switch { border: 0; padding: 0; }
+
+/* ---------- exercise header: one instruction for every item of a pratimas ---------- */
+.exhead { background: var(--accent-bg); border: 2px solid var(--accent-line); border-radius: 16px; padding: .85rem 1rem .9rem; margin: 0 0 1.2rem; }
+.exhead .ex-no { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; color: var(--muted); text-transform: none; letter-spacing: 0; font-size: .85rem; font-weight: 500; margin: 0 0 .45rem; }
+.ex-tag { background: var(--primary); color: var(--primary-ink); font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; padding: .15rem .55rem; border-radius: 6px; }
+.exhead .gloss { margin-bottom: 0; }
+.ex-same { margin: .6rem 0 0; padding-top: .55rem; border-top: 1px solid var(--accent-line); font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.ex-dots { display: inline-flex; flex-wrap: wrap; gap: .25rem; }
+.ex-dot { min-width: 1.9rem; text-align: center; padding: .05rem .3rem; border-radius: 6px; border: 1.5px solid var(--accent-line); background: var(--card); font-size: .78rem; font-weight: 700; color: var(--muted); }
+.ex-dot.done { border-color: var(--accent); color: var(--accent); }
+.ex-dot.current { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.item-no { color: var(--accent); font-weight: 800; margin-right: .15em; }
