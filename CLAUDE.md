@@ -1,0 +1,110 @@
+# Project brief: Lithuanian A1.1 practice site (v2)
+
+Read this fully before changing anything. It is the agreed plan from a long planning conversation with the user.
+
+## Goal
+
+A static practice site for the user's **Lithuanian A1.1 written exam on 9 December 2026**. It should feel like the workbook exercises, score the user, explain every mistake, send them to the right revision card, and show at the end whether **Žodynas (vocabulary)** or **Gramatika (grammar)** is their weaker side.
+
+Hosting: GitHub Pages. **No backend, no build step, no frameworks.** Plain HTML, CSS and JavaScript. Scores live in `localStorage`.
+
+The exam has **no audio part**. Do not build listening features, pictures, or free-writing tasks.
+
+## Starting point
+
+A working v1 already exists (unzip `lithuanian-a1-practice.zip` into the repo root; that folder is `lt-a1/`):
+
+- `index.html`, `style.css`, `app.js` (about 700 lines, vanilla JS, hash routing)
+- `data/qlib.js`: helpers `m` (multiple choice), `f` (type the answer), `o` (word order), `x` (match pairs)
+- `data/questions-1.js`, `data/questions-2.js`: 289 loose questions across 23 topics
+- `data/topics.js`: 23 revision cards (HTML) plus chapter groups
+- `README.md`
+
+v1 already has: mock test (30 questions, no feedback until the end, back/forward), practice by topic with instant feedback, weak-spots mode, retry-missed loop, results page with mistakes and explanations, history chart and table, export/import, strict-spelling setting, on-screen ą č ę ė į š ų ū ž keys. Reuse as much as possible. v1 was tested with Playwright; keep it working.
+
+## What to change
+
+### 1. Tag every question with group, area, topic
+
+Add `group` and `area` to every item (topic stays, it drives revision cards). A card can feed both groups; the tag lives on the item, not the topic.
+
+**Žodynas**: phrases and greetings · numbers · time words (days, seasons, frequency) · family and people (incl. nationalities) · describing words (adjectives) · food and market · verb meanings
+
+**Gramatika**
+- verbs: būti/nebūti, present-tense endings, ne- negation, imperative
+- cases: vocative, genitive, locative, accusative, į vs pas, accusative vs genitive after negatives
+- agreement and plurals: gender, plural nouns and adjectives, numbers by gender, comparatives
+- pronouns and questions: personal and possessive pronouns, šis/tas, man patinka, koks/kokia
+- sentence building
+
+Pronunciation and spelling: small extra area (put under Gramatika as "sounds and spelling", or its own tiny group; pick one and keep it consistent).
+
+Note: many current topics mix both groups (e.g. "days": *pirmadienis = Monday* is Žodynas, *antradienį* "on Tuesday" is Gramatika/cases). Tag per item.
+
+### 2. Exercise-based test format (like the workbook)
+
+The user's teacher said the exam is similar to the workbook exercises: short numbered exercises with a Lithuanian instruction, e.g. *Įrašykite tinkamą žodį*, *Sujunkite sakinio dalis*, *Parašykite tinkamą formą*, 4 to 8 items each.
+
+- Introduce an **exercise** as a unit: `{id, instruction (Lithuanian + short English gloss), group/area tags, items[]}`. Items keep the existing types (mcq, fill, order, match).
+- Add types as needed: **odd one out**, **choose the right word**, **clue-to-word** (replaces crosswords), **short text with true/false** (Teisingas / Neteisingas; reading text plus 3 to 4 statements).
+- **Mock test**: about 8 exercises, roughly 40 items, weighted about **60% Gramatika / 40% Žodynas** (make the ratio a constant at the top of `app.js`). No feedback until the end; the user can go back and change answers.
+- Each item scores individually. Show the exercise instruction and number items inside the exercise (1., 2., 3.) on one screen where sensible, so it feels like a workbook page. Keep it usable on a phone.
+- **All content must be freshly written** in the workbook style. **Do not build a "redo the workbook exercises" mode** (the user explicitly declined it) and do not copy the user's own solved exercises as test items.
+
+### 3. Practice modes (keep, adapt to groups)
+
+- Practise by area or topic (instant feedback).
+- Weak spots (items previously wrong).
+- Retry missed (missed items plus a few fresh ones from the same topics; misses repeat until right; score is first-try).
+- Every wrong answer shows: the user's answer, the correct answer, a short explanation, and a link to the matching revision card (opens in a new tab during a test so state is not lost).
+
+### 4. Group feedback on the results page
+
+- Show overall score plus **Žodynas vs Gramatika** side by side (two bars with numbers, not colour alone).
+- Say which group is weaker **only if the gap is about 10 points or more**; otherwise say "balanced". Make the threshold a constant.
+- Inside the weaker group, name the lowest area, labelled "based on N questions" (a 40-item test has only a few per area, so do not over-read it).
+- Next steps: links to that area's revision cards and a practice round for it.
+- Keep: topics to revise, list of mistakes with explanations.
+
+### 5. History
+
+- Store per attempt: date, mode, total, correct, time, and correct/total per group and per area (plus per topic as now).
+- Chart: overall and per-group lines for mock tests; practice rounds as separate hollow points. Keep it legible on a 390 px wide phone.
+- Add a long-term "where am I weaker" reading from **all attempts combined** on the History page (less noisy than one test).
+- Keep export/import backup. Old v1 history has no group data: **start fresh** (bump the storage keys to `.v2`; do not try to migrate).
+
+### 6. Home screen
+
+List topics under the two headings (Žodynas, Gramatika with its four sub-areas) instead of by chapter. Keep the countdown to 9 December and the mock-test button.
+
+## Content rules (important)
+
+- Use only what the course covers (A1.1, chapters 1 to 7). The revision cards in `data/topics.js` are the source of truth. Do not introduce grammar the user has not been taught.
+- You are writing Lithuanian. **Double-check every form** and diacritic. If you are unsure of a form, leave the item out and list it in a `TODO-CHECK.md` for the user's teacher rather than guessing.
+- Known disagreements in the user's notes (use the safer form or avoid, and list them in `TODO-CHECK.md`):
+  - genitive of *moteris* (notes say *moteries*; standard is *moters*): avoid as a test item
+  - *norėti* takes the genitive (homework in lessons 20 and 21), although a lesson 19 note says accusative: use the genitive
+  - notes list "17 septyniasdešimt" (that is 70; 17 is *septyniolika*), and *vasarį* for "in summer" (should be *vasarą*): v1 already uses the correct forms
+- Lesson 15 does not exist in the notes. Nothing to cover.
+- Every item needs a short, specific "why" explanation (HTML `<b>`/`<i>` allowed) that teaches the rule, not just the answer.
+
+## Design and accessibility (keep v1's choices)
+
+Baltic palette (ink blue-grey, linen background, amber accent, pine/brick for right/wrong), Fraunces + Public Sans with system fallbacks. No decoration for its own sake. Right/wrong must never be colour-only. Visible focus, keyboard operable, respects reduced motion, works at 390 px wide.
+
+## Suggested order of work
+
+1. Add `group` and `area` to the existing 289 items (extend `data/qlib.js` helpers so the tag is passed once per block rather than per line). Write a validation script that fails on missing tags, duplicate ids, or mcq answers not in options.
+2. Add the exercise model and the new item types; write fresh exercise-style content so every area has at least 2 exercises.
+3. Rebuild the test screen for exercises, then the group feedback on the results page.
+4. Update home, history (group lines, long-term reading) and storage keys to `.v2`.
+5. Extend the Playwright check (see v1's flow: mock test, results, retry loop, history, revise cards, typing ą/ė, no console errors) and run it several times, since mock tests are randomised. Playwright confirm dialogs must be accepted in the test.
+6. Update `README.md` (GitHub Pages steps, how to add an exercise, how groups and tags work).
+
+## Definition of done
+
+- Works by opening `index.html` directly and on GitHub Pages.
+- Mock test returns a score with a Žodynas vs Gramatika comparison and a correct "weaker group" message, including the "balanced" case.
+- Every wrong answer has an explanation and a revision link.
+- No console errors except blocked external fonts when offline.
+- `TODO-CHECK.md` lists every Lithuanian form or rule you were not fully sure of.
