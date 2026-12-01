@@ -529,7 +529,7 @@
             return h('li', null,
               h('a', { href: '#/revise/' + t }, topicTitle(t)),
               h('span', { class: 'topic-sub' }, ` ${n} items`),
-              h('button', { class: 'btn tiny ghost', type: 'button', 'aria-label': `Practise ${topicTitle(t)} (${a.title})`, onclick: () => startSession('topic', pickTopic(t, a.id), `Topic: ${topicTitle(t)} · ${a.title}`) }, 'Practise'));
+              h('button', { class: 'btn small ghost', type: 'button', 'aria-label': `Practise ${topicTitle(t)} (${a.title})`, onclick: () => startSession('topic', pickTopic(t, a.id), `Topic: ${topicTitle(t)} · ${a.title}`) }, 'Practise'));
           })));
       })));
 
