@@ -9,6 +9,7 @@
   const MOCK_ITEMS = 40;                     // items in a mock test
   const MOCK_EXERCISES = 8;                  // exercises (workbook pages) in a mock test
   const MOCK_GRAMMAR_SHARE = 0.6;            // share of mock items from Gramatika; the rest is Žodynas
+  const MOCK_FRESH_POOL = 2;                 // a mock draws only from unseen items while at least this × its size are left
   const WEAKER_GAP = 10;                     // points between the groups before one is called "weaker"
   const PRACTICE_SIZE = 12;                  // items in a practice round (area or topic)
   const WEAK_SIZE = 15;                      // items in a weak-spots round
@@ -234,8 +235,13 @@
     return shuffle(pages);
   }
 
+  // Draws from the least-seen items first: only once fewer than MOCK_FRESH_POOL × target unseen items are left
+  // does a mock reuse items, and then the ones seen least often.
   function pickMockGroup(group, nEx, target) {
-    const cands = units(q => q.group === group, { mock: true })
+    const pool = QUESTIONS.filter(q => q.group === group && q.type !== 'match');
+    const levels = [...new Set(pool.map(seenCount))].sort((a, b) => a - b);
+    const maxSeen = levels.find(L => pool.filter(q => seenCount(q) <= L).length >= target * MOCK_FRESH_POOL);
+    const cands = units(q => q.group === group && (maxSeen == null || seenCount(q) <= maxSeen), { mock: true })
       .map(u => ({ u, k: unitFreshness(u) })).sort((a, b) => a.k - b.k).map(x => x.u);
     const chosen = [], used = new Set();
     for (const u of cands) { if (chosen.length >= nEx) break; if (!used.has(u.area)) { chosen.push(u); used.add(u.area); } }
