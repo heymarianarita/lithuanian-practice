@@ -90,7 +90,7 @@ List topics under the two headings (Žodynas, Gramatika with its four sub-areas)
 
 ## Design and accessibility (keep v1's choices)
 
-Bold, Duolingo-like but not childish (the user replaced the original Baltic theme): white background and cards with grey edges, bright green primary buttons with dark text, blue for selected and for Žodynas, orange for Gramatika, green/red for right/wrong. One sans-serif font only: Inter, with system fallbacks. No streaks, XP or levels. No decoration for its own sake. Right/wrong must never be colour-only. Visible focus, keyboard operable, respects reduced motion, works at 390 px wide.
+Bold, Duolingo-like but not childish (the user replaced the original Baltic theme): "Plum" palette (chosen by the user from `tools/palettes.html`): soft lavender background, white cards, violet primary buttons with white text and violet for selected, cyan for Žodynas, pink for Gramatika, green/red for right/wrong. Colours are role-named variables in `:root` of `style.css` (`--primary`, `--accent`, `--vocab`, `--gram`, `--right-*`, `--wrong-*`); change the palette there. One sans-serif font only: Inter, with system fallbacks. No streaks, XP or levels. No decoration for its own sake. Right/wrong must never be colour-only. Visible focus, keyboard operable, respects reduced motion, works at 390 px wide.
 
 ## Suggested order of work
 

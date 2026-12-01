@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette options</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font: 400 15px/1.5 Inter, system-ui, sans-serif; background: #ddd; }
+  .pal { padding: 22px; width: 860px; box-sizing: border-box; background: var(--bg); color: var(--ink); margin: 0 0 4px; }
+  .head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .head h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .head p { margin: 0; color: var(--muted); }
+  .sw { display: flex; gap: 6px; margin-bottom: 16px; }
+  .sw span { width: 54px; height: 28px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); font-size: 10px; display: grid; place-items: end start; padding: 2px 4px; color: rgba(0,0,0,.55); box-sizing: border-box; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 16px; }
+  .eyebrow { color: var(--accent2-ink); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 4px; }
+  h3 { margin: 0 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+  .muted { color: var(--muted); margin: 0 0 12px; font-size: 13px; }
+  .btn { display: inline-block; font-weight: 700; border-radius: 12px; padding: 11px 20px; border: 2px solid var(--line); background: var(--card); color: var(--ink); box-shadow: 0 3px 0 var(--line); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); box-shadow: 0 4px 0 var(--primary-dark); }
+  .btn.wide { display: block; text-align: center; }
+  .q { font-weight: 700; font-size: 17px; margin: 0 0 10px; }
+  .blank { display: inline-block; min-width: 46px; border-bottom: 3px solid var(--line-dark); color: var(--select-ink); text-align: center; }
+  .opt { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 2px solid var(--line); border-radius: 13px; box-shadow: 0 3px 0 var(--line); margin-bottom: 8px; background: var(--card); }
+  .k { width: 22px; height: 22px; border: 1.5px solid var(--line); border-radius: 6px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .opt.sel { border-color: var(--select-line); background: var(--select-bg); box-shadow: 0 3px 0 var(--select-line); color: var(--select-ink); }
+  .opt.right { border-color: var(--right-line); background: var(--right-bg); box-shadow: 0 3px 0 var(--right-line); color: var(--right-ink); }
+  .opt.wrong { border-color: var(--wrong-line); background: var(--wrong-bg); box-shadow: 0 3px 0 var(--wrong-line); color: var(--wrong-ink); }
+  .opt .tag { margin-left: auto; font-size: 12px; font-weight: 700; }
+  .fb { border-radius: 14px; padding: 12px 14px; border: 2px solid var(--wrong-line); background: var(--wrong-bg); }
+  .fb b.h { color: var(--wrong-ink); font-size: 18px; display: block; margin-bottom: 4px; }
+  .fb p { margin: 0 0 8px; font-size: 13px; }
+  .fb a { color: var(--link); }
+  .fb .btn.primary { background: var(--wrong-btn); border-color: var(--wrong-btn); color: var(--wrong-btn-ink); box-shadow: 0 4px 0 var(--wrong-btn-dark); }
+  .fb.ok { border-color: var(--right-line); background: var(--right-bg); margin-bottom: 10px; }
+  .fb.ok b.h { color: var(--right-ink); }
+  .bar { margin: 6px 0 10px; }
+  .bar .l { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+  .track { height: 11px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+  .track span { display: block; height: 100%; }
+  .z .track span { background: var(--group-z); width: 62%; }
+  .g .track span { background: var(--group-g); width: 85%; background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(0,0,0,.14) 6px 9px); }
+  .prog { height: 12px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+  .prog span { display: block; height: 100%; width: 40%; background: var(--progress); border-radius: 99px; }
+  .nav { display: flex; gap: 6px; margin-bottom: 12px; }
+  .nav span { padding: 4px 10px; border-radius: 99px; font-weight: 500; font-size: 13px; }
+  .nav .on { background: var(--select-bg); color: var(--select-ink); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = [
+  { id: 'current', name: '0. Current', note: 'bright green, white (for comparison)',
+    bg: '#ffffff', card: '#ffffff', line: '#e5e5e5', lineDark: '#cfcfcf', ink: '#2b2b2b', muted: '#6b6b6b',
+    primary: '#58cc02', primaryDark: '#46a302', primaryInk: '#163300', accent2Ink: '#b35f00',
+    selectLine: '#84d8ff', selectBg: '#ddf4ff', selectInk: '#1270b8', link: '#1270b8',
+    rightLine: '#58cc02', rightBg: '#d7ffb8', rightInk: '#2b7a0b', wrongLine: '#ff8a8a', wrongBg: '#ffdfe0', wrongInk: '#c62f2f',
+    wrongBtn: '#ff4b4b', wrongBtnDark: '#d33131', wrongBtnInk: '#fff', groupZ: '#1cb0f6', groupG: '#ff9600', progress: '#58cc02' },
+  { id: 'ocean', name: '1. Ocean', note: 'cool slate, confident blue, calm',
+    bg: '#f8fafc', card: '#ffffff', line: '#e2e8f0', lineDark: '#cbd5e1', ink: '#0f172a', muted: '#64748b',
+    primary: '#2563eb', primaryDark: '#1d4ed8', primaryInk: '#ffffff', accent2Ink: '#b45309',
+    selectLine: '#93c5fd', selectBg: '#eff6ff', selectInk: '#1d4ed8', link: '#1d4ed8',
+    rightLine: '#4ade80', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fca5a5', wrongBg: '#fee2e2', wrongInk: '#b91c1c',
+    wrongBtn: '#dc2626', wrongBtnDark: '#b91c1c', wrongBtnInk: '#fff', groupZ: '#0ea5e9', groupG: '#f59e0b', progress: '#2563eb' },
+  { id: 'forest', name: '2. Forest and sand', note: 'warm off-white, deep green, terracotta',
+    bg: '#faf7f2', card: '#ffffff', line: '#e8e1d6', lineDark: '#d6ccbc', ink: '#1f2a24', muted: '#6b6a60',
+    primary: '#2f6b4f', primaryDark: '#22513b', primaryInk: '#ffffff', accent2Ink: '#a7431c',
+    selectLine: '#a9c1d9', selectBg: '#eef3f8', selectInk: '#2b4d6e', link: '#22604a',
+    rightLine: '#6fbf8e', rightBg: '#e3f3e8', rightInk: '#1e5b3a', wrongLine: '#e7a08b', wrongBg: '#fbe9e3', wrongInk: '#a7341c',
+    wrongBtn: '#c2410c', wrongBtnDark: '#9a3412', wrongBtnInk: '#fff', groupZ: '#0f766e', groupG: '#d97706', progress: '#2f6b4f' },
+  { id: 'plum', name: '3. Plum', note: 'soft lavender, rich violet, pink',
+    bg: '#faf8fd', card: '#ffffff', line: '#e9e3f3', lineDark: '#d5cbe6', ink: '#24193a', muted: '#6e6482',
+    primary: '#6d28d9', primaryDark: '#5b21b6', primaryInk: '#ffffff', accent2Ink: '#be185d',
+    selectLine: '#c4b5fd', selectBg: '#f3efff', selectInk: '#5b21b6', link: '#5b21b6',
+    rightLine: '#6ee7a8', rightBg: '#dcfce7', rightInk: '#166534', wrongLine: '#fda4af', wrongBg: '#ffe4e6', wrongInk: '#be123c',
+    wrongBtn: '#e11d48', wrongBtnDark: '#be123c', wrongBtnInk: '#fff', groupZ: '#0891b2', groupG: '#db2777', progress: '#7c3aed' },
+  { id: 'coral', name: '4. Graphite and coral', note: 'stone grey, warm coral, a little editorial',
+    bg: '#f5f5f4', card: '#ffffff', line: '#e7e5e4', lineDark: '#d6d3d1', ink: '#1c1917', muted: '#6b6560',
+    primary: '#ff7a59', primaryDark: '#e0563a', primaryInk: '#1c1917', accent2Ink: '#c2410c',
+    selectLine: '#a5b4fc', selectBg: '#eef2ff', selectInk: '#3730a3', link: '#3730a3',
+    rightLine: '#86c99a', rightBg: '#e6f4ea', rightInk: '#1f6b3a', wrongLine: '#f4a39a', wrongBg: '#fdecea', wrongInk: '#b4271b',
+    wrongBtn: '#1c1917', wrongBtnDark: '#000000', wrongBtnInk: '#fff', groupZ: '#4f46e5', groupG: '#ff7a59', progress: '#ff7a59' },
+  { id: 'baltic', name: '5. Baltic amber', note: 'Lithuanian flag tones, toned down: amber, green, deep red',
+    bg: '#fbfaf6', card: '#ffffff', line: '#ebe6da', lineDark: '#d9d1bf', ink: '#1d2420', muted: '#6a6a60',
+    primary: '#fdb913', primaryDark: '#d39400', primaryInk: '#1d2420', accent2Ink: '#8a5a00',
+    selectLine: '#9db8d6', selectBg: '#edf2f8', selectInk: '#24446b', link: '#006a44',
+    rightLine: '#4fa57a', rightBg: '#e2f2e8', rightInk: '#005c3a', wrongLine: '#d98a8a', wrongBg: '#f9e6e6', wrongInk: '#a3211f',
+    wrongBtn: '#c1272d', wrongBtnDark: '#931d22', wrongBtnInk: '#fff', groupZ: '#006a44', groupG: '#fdb913', progress: '#006a44' },
+  { id: 'night', name: '6. Midnight (dark)', note: 'dark background, light text, sky blue',
+    bg: '#0f172a', card: '#1e293b', line: '#334155', lineDark: '#475569', ink: '#e2e8f0', muted: '#94a3b8',
+    primary: '#38bdf8', primaryDark: '#0284c7', primaryInk: '#082f49', accent2Ink: '#fbbf24',
+    selectLine: '#38bdf8', selectBg: '#0c4a6e', selectInk: '#e0f2fe', link: '#7dd3fc',
+    rightLine: '#4ade80', rightBg: '#14532d', rightInk: '#bbf7d0', wrongLine: '#f87171', wrongBg: '#450a0a', wrongInk: '#fecaca',
+    wrongBtn: '#f87171', wrongBtnDark: '#dc2626', wrongBtnInk: '#450a0a', groupZ: '#38bdf8', groupG: '#fbbf24', progress: '#38bdf8' }
+];
+const kebab = k => '--' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+const only = new URLSearchParams(location.search).get('p');
+document.getElementById('root').innerHTML = P.filter(p => !only || p.id === only).map(p => {
+  const vars = Object.entries(p).filter(([k]) => !['id', 'name', 'note'].includes(k)).map(([k, v]) => `${kebab(k)}:${v}`).join(';');
+  const sw = ['bg', 'ink', 'primary', 'selectBg', 'rightBg', 'wrongBg', 'groupZ', 'groupG'].map(k => `<span style="background:${p[k]}">${k}</span>`).join('');
+  return `<section class="pal" id="${p.id}" style="${vars}">
+    <div class="head"><h2>${p.name}</h2><p>${p.note}</p></div>
+    <div class="sw">${sw}</div>
+    <div class="grid">
+      <div>
+        <div class="nav"><span class="on">Home</span><span>Revise</span><span>History</span></div>
+        <div class="card" style="margin-bottom:14px">
+          <p class="eyebrow">8 days until the final test · 9 December</p>
+          <h3>Take another mock test</h3>
+          <p class="muted">About 8 workbook-style exercises, 40 items: 60% Gramatika, 40% Žodynas.</p>
+          <span class="btn primary">Start a new mock test</span>
+        </div>
+        <div class="card">
+          <b>Your last mock test</b>
+          <div class="bar z"><div class="l"><span>Žodynas (vocabulary)</span><span>62%</span></div><div class="track"><span></span></div></div>
+          <div class="bar g"><div class="l"><span>Gramatika (grammar)</span><span>85%</span></div><div class="track"><span></span></div></div>
+          <b>Žodynas is your weaker side.</b>
+        </div>
+      </div>
+      <div>
+        <div class="prog"><span></span></div>
+        <p class="eyebrow">Gramatika · Cases</p>
+        <p class="q">Tu eini <span class="blank">pas</span> brolį.</p>
+        <div class="opt sel"><span class="k">1</span>pas</div>
+        <div class="opt"><span class="k">2</span>į</div>
+        <div class="opt right"><span class="k">3</span>į<span class="tag">✓ right</span></div>
+        <div class="opt wrong"><span class="k">4</span>iš<span class="tag">✗ yours</span></div>
+        <div class="fb ok"><b class="h">✓ Correct</b></div>
+        <div class="fb"><b class="h">✗ Not quite</b><p>Correct answer: <b>į</b> · Places → į + accusative. <a href="#">Revise: Motion verbs</a></p><span class="btn primary wide">Continue</span></div>
+      </div>
+    </div>
+  </section>`;
+}).join('');
+</script>
+</body>
+</html>
