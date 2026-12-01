@@ -1,6 +1,6 @@
 # Lithuanian A1.1 practice
 
-A static practice site for the A1.1 written exam (9 December 2026). Plain HTML, CSS and JavaScript: no build step, no backend, no frameworks. Scores stay in your browser.
+A static practice site for the A1.1 written exam (9 December 2026). Plain HTML, CSS and JavaScript: no build step, no frameworks. Scores stay in your browser, and you can optionally sign in to sync them between devices (see "Sign in and sync").
 
 ## Put it on GitHub Pages
 
@@ -26,7 +26,30 @@ Every round shows one item per screen, with its exercise instruction on top. Num
 
 ## Your scores
 
-Scores are saved in `localStorage` under keys ending in `.v2`. They stay on the device and browser you used and do not sync between phone and laptop. Use **History → Export backup** to save a file, and **Import backup** to load it elsewhere. Backups from the first version of the site cannot be imported because they have no group data.
+Scores are saved in `localStorage` under keys ending in `.v2`. Without signing in they stay on the device and browser you used. Use **History → Export backup** to save a file, and **Import backup** to load it elsewhere. Backups from the first version of the site cannot be imported because they have no group data.
+
+## Sign in and sync (optional)
+
+Signing in saves your progress to an account so the phone and the laptop share it. It uses [Supabase](https://supabase.com) (free plan): you sign in with your email and a 6-digit code, no password. Until `sync-config.js` is filled in, the site stays local-only and the **Sign in** page says sign-in is not switched on.
+
+How syncing works: the site syncs when you open it, after every finished round and after a settings change. Attempts from both devices are combined (nothing is overwritten). For per-question counts the device that has seen the question more often wins. **Delete all data** while signed in also clears the account. Signing out keeps your progress on the device.
+
+One-time setup (about 10 minutes):
+
+1. Create a free account at supabase.com and a **New project** (any name, any region close to you; save the database password somewhere, the site does not need it).
+2. Open **SQL Editor → New query**, paste the contents of `supabase/setup.sql`, and click **Run**. It creates one `progress` table that only lets each person read and write their own row.
+3. Open **Project Settings → API** (or **Connect**). Copy the **Project URL** and the **publishable** key (older projects call it the `anon` `public` key) into `sync-config.js`:
+   ```js
+   window.LT_SYNC_CONFIG = { url: 'https://xxxx.supabase.co', key: 'sb_publishable_...' };
+   ```
+   This key is safe to publish on GitHub Pages; the table rules from step 2 protect the data. Never put the `service_role` / secret key here.
+4. Open **Authentication → Emails → Templates**. In both **Magic Link** and **Confirm signup**, add the code to the message body, for example `<p>Your code: <b>{{ .Token }}</b></p>`, and save. (Without this, the email only has a link, and the site asks for the code.)
+5. Open **Authentication → URL Configuration** and set **Site URL** to your GitHub Pages address.
+6. Upload the changed `sync-config.js`, open the site, click **Sign in**, enter your email and the code.
+
+Optional: after you have signed in once, turn off **Authentication → Sign In / Providers → Allow new users to sign up**, so nobody else can create an account in your project.
+
+Notes: Supabase's built-in email sender only sends a few emails per hour, which is plenty for one person. Free projects pause after a week without use; open the Supabase dashboard to wake it up. The site loads the Supabase library from jsDelivr only when sync is configured.
 
 ## Groups, areas and topics
 

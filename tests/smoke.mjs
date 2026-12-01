@@ -14,9 +14,10 @@ fs.mkdirSync(OUT, { recursive: true });
 let failures = 0;
 const ok = (cond, msg) => { if (cond) console.log('  ✓ ' + msg); else { failures++; console.log('  ✗ ' + msg); } };
 
-async function newPage(browser, width = 1000) {
+async function newPage(browser, width = 1000, init) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true });
   const page = await ctx.newPage();
+  if (init) await page.addInitScript(init);
   page.errors = [];
   page.on('dialog', d => d.accept());
   page.on('pageerror', e => page.errors.push('pageerror: ' + e.message));
@@ -288,8 +289,24 @@ async function run(browser, r) {
   }
   ok(cardsOk === topics.length, `revise: ${cardsOk} of ${topics.length} cards open`);
 
+  // Sign-in is off until sync-config.js is filled in
+  await page.goto(URL + '#/account');
+  ok(/not switched on yet/.test(await page.locator('#app').innerText()), 'account: explains that sign-in is not set up');
+  const merge = await page.evaluate(() => {
+    const m = window.LT_APP.mergeData;
+    const e = id => ({ id, mode: 'mock', total: 1, correct: 1 });
+    const a = { version: 2, history: [e(1), e(2)], stats: { x: { seen: 2, correct: 1, last: 5 } }, settings: { strict: false }, settingsAt: 10, resetAt: 0 };
+    const b = { version: 2, history: [e(2), e(3)], stats: { x: { seen: 3, correct: 3, last: 4 }, y: { seen: 1, correct: 0, last: 1 } }, settings: { strict: true }, settingsAt: 20, resetAt: 0 };
+    const r1 = m(a, b);
+    const r2 = m(a, Object.assign({}, b, { resetAt: 3 }));
+    return [r1.history.map(x => x.id).join(), r1.stats.x.seen, r1.settings.strict, r2.history.map(x => x.id).join(), Object.keys(r2.stats).join()];
+  });
+  ok(merge.join('|') === '1,2,3|3|true|3|x', `sync merge rules (${merge.join('|')})`);
+
   ok(page.errors.length === 0, 'no console errors' + (page.errors.length ? ': ' + page.errors.slice(0, 3).join(' | ') : ''));
   await page.context().close();
+
+  await syncFlow(browser, shots);
 
   // 8. Phone width
   const phone = await newPage(browser, 390);
@@ -315,6 +332,77 @@ async function run(browser, r) {
   if (shots) await phone.screenshot({ path: path.join(OUT, 'phone-history.png'), fullPage: true });
   ok(phone.errors.length === 0, 'phone: no console errors' + (phone.errors.length ? ': ' + phone.errors.slice(0, 3).join(' | ') : ''));
   await phone.context().close();
+}
+
+// Sign-in and sync against an in-memory stand-in for Supabase (same interface as sync.js).
+function fakeCloud() {
+  const cloud = { user: null, sent: null, saves: 0, row: { version: 2, settingsAt: 0, resetAt: 0, stats: {}, settings: { strict: false, typeGaps: true },
+    history: [{ id: 1000, t: '2026-11-20T10:00:00.000Z', mode: 'mock', label: 'Mock test', total: 40, correct: 30, pct: 75, secs: 600, missed: [],
+      byGroup: { zodynas: [12, 16], gramatika: [18, 24] }, byArea: {}, byTopic: {} }] } };
+  const listeners = [];
+  const copy = x => JSON.parse(JSON.stringify(x));
+  const fake = {
+    configured: true,
+    user: async () => cloud.user,
+    onAuth: async cb => { listeners.push(cb); setTimeout(() => cb(cloud.user, 'INITIAL_SESSION'), 0); },
+    sendCode: async email => { cloud.sent = email; },
+    verifyCode: async (email, code) => {
+      if (code !== '123456') throw new Error('Token has expired or is invalid');
+      cloud.user = { id: 'u1', email };
+      setTimeout(() => listeners.forEach(f => f(cloud.user, 'SIGNED_IN')), 0);
+      return cloud.user;
+    },
+    signOut: async () => { cloud.user = null; listeners.forEach(f => f(null, 'SIGNED_OUT')); },
+    load: async () => copy(cloud.row),
+    save: async b => { cloud.saves++; cloud.row = copy(b); }
+  };
+  window.__cloud = cloud;
+  Object.defineProperty(window, 'LT_SYNC', { get: () => fake, set: () => {} });
+}
+
+async function syncFlow(browser, shots) {
+  const page = await newPage(browser, 1000, fakeCloud);
+  const cloud = () => page.evaluate(() => window.__cloud);
+  await page.goto(URL + '#/account');
+  ok((await page.locator('.nav a[data-nav="account"]').innerText()) === 'Sign in', 'sync: nav shows "Sign in"');
+  await page.locator('#acc-email').fill('not-an-email');
+  await page.getByRole('button', { name: 'Send me a code' }).click();
+  ok(/Enter your email/.test(await page.locator('#app').innerText()), 'sync: rejects a bad email');
+  await page.locator('#acc-email').fill('mariana@example.com');
+  await page.getByRole('button', { name: 'Send me a code' }).click();
+  await page.waitForSelector('#acc-code');
+  ok((await cloud()).sent === 'mariana@example.com', 'sync: code requested for the email');
+  if (shots) await page.screenshot({ path: path.join(OUT, 'account-code.png') });
+  await page.locator('#acc-code').fill('111111');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForSelector('[role="alert"]');
+  ok(/invalid/i.test(await page.locator('[role="alert"]').innerText()), 'sync: wrong code shows the error');
+  await page.locator('#acc-code').fill('123456');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForFunction(() => /Synced at/.test((document.getElementById('sync-status') || {}).textContent || ''));
+  ok((await page.locator('h1').innerText()) === 'Account', 'sync: signed in');
+  ok((await page.locator('.nav a[data-nav="account"]').innerText()) === 'Account', 'sync: nav shows "Account"');
+  const localLen = await page.evaluate(() => JSON.parse(localStorage.getItem('ltA1.history.v2')).length);
+  ok(localLen === 1, `sync: attempt from the other device arrived (${localLen})`);
+  if (shots) await page.screenshot({ path: path.join(OUT, 'account-signed-in.png') });
+
+  await page.goto(URL + '#/');
+  await page.locator('.check.switch input').first().uncheck();
+  await page.waitForFunction(() => window.__cloud.row.settings.typeGaps === false, null, { timeout: 5000 }).catch(() => {});
+  ok((await cloud()).row.settings.typeGaps === false, 'sync: a settings change reaches the account');
+
+  await page.goto(URL + '#/history');
+  await page.getByRole('button', { name: 'Delete all data' }).click();
+  await page.waitForFunction(() => window.__cloud.row.history.length === 0, null, { timeout: 5000 }).catch(() => {});
+  const c = await cloud();
+  ok(c.row.history.length === 0 && c.row.resetAt > 0, 'sync: "Delete all data" clears the account too');
+
+  await page.goto(URL + '#/account');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForSelector('#acc-email');
+  ok((await page.locator('.nav a[data-nav="account"]').innerText()) === 'Sign in', 'sync: signed out');
+  ok(page.errors.length === 0, 'sync: no console errors' + (page.errors.length ? ': ' + page.errors.slice(0, 3).join(' | ') : ''));
+  await page.context().close();
 }
 
 const browser = await chromium.launch();

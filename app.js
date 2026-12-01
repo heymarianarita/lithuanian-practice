@@ -15,7 +15,7 @@
   const PAGE_MAX = { match: 2, order: 4 };   // items per page for loose questions (others: DEFAULT_PAGE_MAX)
   const DEFAULT_PAGE_MAX = 6;
   const HOME_TOPIC_MIN = 4;                  // a topic is listed under an area on Home once it has this many items there
-  const KEYS = { hist: 'ltA1.history.v2', stats: 'ltA1.qstats.v2', set: 'ltA1.settings.v2' };
+  const KEYS = { hist: 'ltA1.history.v2', stats: 'ltA1.qstats.v2', set: 'ltA1.settings.v2', sync: 'ltA1.sync.v2' };
 
   /* ---------- data ---------- */
   const QUESTIONS = window.LT_QUESTIONS || [];
@@ -63,9 +63,102 @@
   let history = store.get(KEYS.hist, []);
   let stats = store.get(KEYS.stats, {});
   let settings = Object.assign({ strict: false, typeGaps: true }, store.get(KEYS.set, {}));
+  // settingsAt: when settings last changed (newer wins on sync); resetAt: "Delete all data" time,
+  // so attempts and item stats from before it are dropped on every device.
+  let syncMeta = Object.assign({ settingsAt: 0, resetAt: 0 }, store.get(KEYS.sync, {}));
   let session = null;
 
-  const saveAll = () => { store.set(KEYS.hist, history); store.set(KEYS.stats, stats); store.set(KEYS.set, settings); };
+  const saveAll = () => {
+    store.set(KEYS.hist, history); store.set(KEYS.stats, stats); store.set(KEYS.set, settings); store.set(KEYS.sync, syncMeta);
+  };
+  const saveSettings = () => { syncMeta.settingsAt = Date.now(); saveAll(); queueSync(); };
+
+  /* ---------- sign-in and sync (optional, see sync.js) ---------- */
+  const SYNC = window.LT_SYNC || { configured: false };
+  const acct = { user: null, status: 'idle', at: null, error: '' };   // status: idle | syncing | ok | error
+
+  const blob = () => ({ version: 2, history, stats, settings, settingsAt: syncMeta.settingsAt, resetAt: syncMeta.resetAt });
+
+  // Attempts are merged by id. For an item's stats the device that has seen it more often wins,
+  // so practice on two devices between syncs can undercount, but never double-counts.
+  function mergeData(a, b) {
+    if (!b || b.version !== 2) return a;
+    const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+    const byId = new Map();
+    [].concat(a.history || [], b.history || []).forEach(e => { if (e.id >= resetAt && !byId.has(e.id)) byId.set(e.id, e); });
+    const mergedStats = {};
+    [a.stats || {}, b.stats || {}].forEach(src => Object.entries(src).forEach(([id, st]) => {
+      if ((st.last || 0) < resetAt) return;
+      const cur = mergedStats[id];
+      if (!cur || st.seen > cur.seen || (st.seen === cur.seen && (st.last || 0) > (cur.last || 0))) mergedStats[id] = st;
+    }));
+    const newer = (b.settingsAt || 0) > (a.settingsAt || 0) ? b : a;
+    return {
+      version: 2, resetAt,
+      history: [...byId.values()].sort((x, y) => x.id - y.id),
+      stats: mergedStats,
+      settings: Object.assign({}, a.settings, newer.settings),
+      settingsAt: Math.max(a.settingsAt || 0, b.settingsAt || 0)
+    };
+  }
+
+  let syncTimer = null, syncing = null;
+  function queueSync() {
+    if (!acct.user) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(syncNow, 1500);
+  }
+  async function syncNow() {
+    if (!acct.user) return;
+    if (syncing) return syncing;
+    acct.status = 'syncing'; acct.error = ''; refreshAccountBits();
+    syncing = (async () => {
+      try {
+        const before = JSON.stringify([history, stats, settings]);
+        const merged = mergeData(blob(), await SYNC.load());
+        history = merged.history; stats = merged.stats; settings = Object.assign(settings, merged.settings);
+        syncMeta = { settingsAt: merged.settingsAt, resetAt: merged.resetAt };
+        saveAll();
+        await SYNC.save(blob());
+        acct.status = 'ok'; acct.at = new Date();
+        if (JSON.stringify([history, stats, settings]) !== before) rerenderIfIdle();
+      } catch (e) {
+        acct.status = 'error';
+        acct.error = e && e.message === 'offline' ? 'Could not reach the sync service. Check your connection.' : 'Sync failed' + (e && e.message ? `: ${e.message}` : '.');
+      } finally {
+        syncing = null;
+        refreshAccountBits();
+      }
+    })();
+    return syncing;
+  }
+  function rerenderIfIdle() {
+    const name = location.hash.replace(/^#\/?/, '').split('/')[0];
+    if (!session || session.done) { if (['', 'history', 'account'].includes(name)) route(); }
+  }
+  function refreshAccountBits() {
+    const link = document.querySelector('.nav a[data-nav="account"]');
+    if (link) link.textContent = acct.user ? 'Account' : 'Sign in';
+    const st = document.getElementById('sync-status');
+    if (st) st.replaceWith(syncStatus());
+  }
+  function syncStatus() {
+    const txt = acct.status === 'syncing' ? 'Syncing…'
+      : acct.status === 'error' ? acct.error
+      : acct.at ? `Synced at ${acct.at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.` : 'Not synced yet.';
+    return h('p', { id: 'sync-status', class: 'sync-status' + (acct.status === 'error' ? ' bad' : ''), role: 'status' }, txt);
+  }
+  function startSync() {
+    if (!SYNC.configured) return;
+    SYNC.onAuth((u, event) => {
+      const was = acct.user && acct.user.id;
+      acct.user = u;
+      refreshAccountBits();
+      if (u && u.id !== was) syncNow();
+      if (!u && was) { acct.status = 'idle'; acct.at = null; rerenderIfIdle(); }
+      if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') rerenderIfIdle();
+    }).catch(() => { acct.status = 'error'; acct.error = 'Could not reach the sync service. Check your connection.'; refreshAccountBits(); });
+  }
 
   /* ---------- small helpers ---------- */
   function h(tag, attrs, ...kids) {
@@ -383,6 +476,7 @@
     }, t);
     history.push(entry);
     saveAll();
+    queueSync();
     s.result = Object.assign({ prevMock }, entry);
     s.done = true;
     go('#/results');
@@ -483,6 +577,7 @@
     if (name === 'results' && session && session.done) return viewResults();
     if (name === 'revise') { mark('revise'); return arg ? viewCard(decodeURIComponent(arg)) : viewReviseIndex(); }
     if (name === 'history') { mark('history'); return viewHistory(); }
+    if (name === 'account') { mark('account'); return viewAccount(); }
     mark('home');
     return viewHome();
   }
@@ -551,7 +646,7 @@
 
   function typeToggle() {
     return h('label', { class: 'check switch' },
-      h('input', { type: 'checkbox', checked: settings.typeGaps ? true : null, onchange: ev => { settings.typeGaps = ev.target.checked; saveAll(); announce(settings.typeGaps ? 'Typing on.' : 'Typing off.'); } }),
+      h('input', { type: 'checkbox', checked: settings.typeGaps ? true : null, onchange: ev => { settings.typeGaps = ev.target.checked; saveSettings(); announce(settings.typeGaps ? 'Typing on.' : 'Typing off.'); } }),
       h('span', null, h('strong', null, 'Type the answer instead of choosing'), h('br'),
         h('span', { class: 'fine' }, 'Gap sentences (Tu eini ___ brolį.) ask you to type the word, in practice and in the mock test. Odd one out, true or false and matching stay as choices.')));
   }
@@ -1100,7 +1195,7 @@
           if (d.version !== 2) { alert('That backup is from the first version of this site. Its scores have no Žodynas / Gramatika data, so v2 starts fresh instead.'); return; }
           if (!confirm(`Replace your current data with this file (${d.history.length} attempts)?`)) return;
           history = d.history; stats = d.stats; if (d.settings) settings = Object.assign(settings, d.settings);
-          saveAll(); viewHistory(); announce('Imported.');
+          saveAll(); queueSync(); viewHistory(); announce('Imported.');
         } catch (e) { alert('That file does not look like an export from this site.'); }
       };
       rd.readAsText(f);
@@ -1152,17 +1247,103 @@
       h('div', { class: 'card' },
         typeToggle(),
         h('label', { class: 'check' },
-          h('input', { type: 'checkbox', checked: settings.strict ? true : null, onchange: ev => { settings.strict = ev.target.checked; saveAll(); } }),
+          h('input', { type: 'checkbox', checked: settings.strict ? true : null, onchange: ev => { settings.strict = ev.target.checked; saveSettings(); } }),
           h('span', null, 'Strict spelling: typed answers must include letters like ą, č, ė exactly. When off, a missing mark inside a word still counts (you are shown the right spelling), but a missing mark on the last letter does not, because it usually changes the case (Palanga vs Palangą).')),
         h('p', { class: 'fine' }, storageOK
-          ? 'Your scores are saved in this browser only. They do not move between phone and laptop, so export a backup file now and then.'
+          ? (acct.user ? 'You are signed in, so your scores sync to your account. A backup file is still a good extra copy.'
+            : 'Your scores are saved in this browser only. Sign in (top right) to sync them between phone and laptop, or export a backup file now and then.')
           : 'Saving is blocked in this browser, so nothing is stored between visits.'),
         h('div', { class: 'cta-row' },
           h('button', { class: 'btn', type: 'button', onclick: () => download(`lithuanian-a1-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ version: 2, history, stats, settings }, null, 2)) }, 'Export backup'),
           h('label', { class: 'btn ghost', for: 'imp', tabindex: '0', onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } } }, 'Import backup'),
           file,
-          h('button', { class: 'btn danger', type: 'button', onclick: () => { if (confirm('Delete all your scores and progress on this device? This cannot be undone.')) { history = []; stats = {}; saveAll(); viewHistory(); } } }, 'Delete all data')))
+          h('button', { class: 'btn danger', type: 'button', onclick: () => {
+            const msg = acct.user ? 'Delete all your scores and progress, on this device and in your account? This cannot be undone.' : 'Delete all your scores and progress on this device? This cannot be undone.';
+            if (confirm(msg)) { history = []; stats = {}; syncMeta.resetAt = Date.now(); saveAll(); syncNow(); viewHistory(); }
+          } }, 'Delete all data')))
     );
+  }
+
+  /* ---------- Account (sign in to sync) ---------- */
+  let signin = { step: 'email', email: '', busy: false, error: '', info: '' };
+
+  function viewAccount() {
+    const intro = h('p', { class: 'lede' }, 'Signing in only saves your progress to your account, so you can carry on from your phone or another computer. Without signing in, everything still works and stays in this browser.');
+    if (!SYNC.configured) {
+      return mount(h('h1', { tabindex: '-1' }, 'Sign in'), intro,
+        h('div', { class: 'card' },
+          h('p', null, h('strong', null, 'Sign-in is not switched on yet.')),
+          h('p', { class: 'fine' }, 'It needs a free Supabase project. The steps are in README.md under “Sign in and sync”; once sync-config.js has the project address and key, this page shows a sign-in form.')));
+    }
+    if (acct.user) {
+      return mount(h('h1', { tabindex: '-1' }, 'Account'),
+        h('div', { class: 'card account' },
+          h('p', null, 'Signed in as ', h('strong', null, acct.user.email || 'you'), '.'),
+          syncStatus(),
+          h('p', { class: 'fine' }, `This device has ${plural(history.length, 'attempt')}. Progress syncs after every round and when you open the site.`),
+          h('div', { class: 'cta-row' },
+            h('button', { class: 'btn primary', type: 'button', onclick: () => syncNow() }, 'Sync now'),
+            h('button', { class: 'btn', type: 'button', onclick: async ev => {
+              ev.target.disabled = true;
+              try { await syncNow(); await SYNC.signOut(); } catch (e) { /* signed out locally anyway */ }
+              acct.user = null; acct.status = 'idle'; acct.at = null; signin = { step: 'email', email: '', busy: false, error: '', info: '' };
+              refreshAccountBits(); viewAccount(); announce('Signed out. Your progress stays on this device.');
+            } }, 'Sign out')),
+          h('p', { class: 'fine' }, 'Signing out keeps your progress on this device.')));
+    }
+
+    const err = signin.error && h('p', { class: 'sync-status bad', role: 'alert' }, signin.error);
+    const info = signin.info && h('p', { class: 'fine', role: 'status' }, signin.info);
+    const run = async (fn) => {
+      signin.busy = true; signin.error = ''; viewAccount();
+      try { await fn(); } catch (e) {
+        signin.error = e && e.message === 'offline' ? 'Could not reach the sign-in service. Check your connection.' : (e && e.message) || 'Something went wrong. Try again.';
+      }
+      signin.busy = false;
+      if (!acct.user) viewAccount();
+    };
+
+    if (signin.step === 'email') {
+      const email = h('input', { class: 'field', id: 'acc-email', type: 'email', autocomplete: 'email', inputmode: 'email', required: true, value: signin.email || null, placeholder: 'you@example.com' });
+      const form = h('form', { class: 'card account', novalidate: true, onsubmit: ev => {
+        ev.preventDefault();
+        const v = email.value.trim();
+        signin.email = v;
+        if (!/^\S+@\S+\.\S+$/.test(v)) { signin.error = 'Enter your email address.'; viewAccount(); return; }
+        run(async () => { await SYNC.sendCode(v); signin.step = 'code'; signin.info = `We sent a code to ${v}. It can take a minute; check your spam folder too.`; });
+      } },
+        h('label', { for: 'acc-email' }, h('strong', null, 'Your email')),
+        email,
+        h('p', { class: 'fine' }, 'We email you a short code. No password needed.'),
+        err,
+        h('button', { class: 'btn primary', type: 'submit', disabled: signin.busy || null }, signin.busy ? 'Sending…' : 'Send me a code'));
+      mount(h('h1', { tabindex: '-1' }, 'Sign in'), intro, form);
+      if (!signin.busy) email.focus();
+      return;
+    }
+
+    const code = h('input', { class: 'field code', id: 'acc-code', type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9]*', maxlength: '10', required: true, placeholder: '123456' });
+    const form = h('form', { class: 'card account', novalidate: true, onsubmit: ev => {
+      ev.preventDefault();
+      const v = code.value.replace(/\D/g, '');
+      if (v.length < 6) { signin.error = 'Enter the code from the email.'; viewAccount(); return; }
+      run(async () => {
+        const u = await SYNC.verifyCode(signin.email, v);
+        acct.user = u; signin = { step: 'email', email: '', busy: false, error: '', info: '' };
+        refreshAccountBits(); viewAccount(); announce('Signed in.');
+        syncNow();
+      });
+    } },
+      info,
+      h('label', { for: 'acc-code' }, h('strong', null, 'Code from the email')),
+      code,
+      err,
+      h('div', { class: 'cta-row' },
+        h('button', { class: 'btn primary', type: 'submit', disabled: signin.busy || null }, signin.busy ? 'Checking…' : 'Sign in'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { signin = { step: 'email', email: signin.email, busy: false, error: '', info: '' }; viewAccount(); } }, 'Use a different email')),
+      h('p', { class: 'fine' }, 'If the email has a link instead of a code, the sign-in email template still needs the code added (README.md, step 4).'));
+    mount(h('h1', { tabindex: '-1' }, 'Sign in'), intro, form);
+    if (!signin.busy) code.focus();
   }
 
   /* ---------- boot ---------- */
@@ -1179,6 +1360,7 @@
     window.addEventListener('beforeunload', ev => { if (session && !session.done) { ev.preventDefault(); ev.returnValue = ''; } });
     route();
   }
-  window.LT_APP = { groupReading, check, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
+  window.LT_APP = { groupReading, check, mergeData, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
   boot();
+  startSync();
 })();

@@ -1,0 +1,8 @@
+/* Sign-in and sync settings. Leave both empty to keep the site local-only (no sign-in).
+   Fill them in from Supabase: Project Settings > API (see "Sign in and sync" in README.md).
+   The publishable (anon) key is meant to be public; the database rules in supabase/setup.sql
+   make sure each person can only read and write their own progress. */
+window.LT_SYNC_CONFIG = {
+  url: '',   // e.g. 'https://abcdefghijkl.supabase.co'
+  key: ''    // the publishable / anon key
+};

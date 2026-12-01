@@ -480,3 +480,13 @@ h3 { color: var(--ink); }
 .ex-dot.done { border-color: var(--accent); color: var(--accent); }
 .ex-dot.current { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
 .item-no { color: var(--accent); font-weight: 800; margin-right: .15em; }
+
+/* ---------- account ---------- */
+.account { display: grid; gap: .6rem; justify-items: start; }
+.account > * { margin: 0; }
+.field { width: 100%; max-width: 26rem; font: 500 1.1rem var(--body); padding: .6rem .8rem; border: 2px solid var(--line-dark); border-radius: var(--r); background: var(--card); color: var(--ink); }
+.field:focus { border-color: var(--accent-line); outline: none; box-shadow: 0 0 0 3px var(--accent-bg); }
+.field.code { max-width: 12rem; letter-spacing: .25em; font-weight: 700; }
+.sync-status { font-size: .95rem; color: var(--muted); }
+.sync-status.bad { color: var(--wrong-ink); font-weight: 500; }
+@media (max-width: 26rem) { .nav { gap: 0; } .nav a { padding: .35rem .5rem; font-size: .95rem; } }

@@ -6,7 +6,9 @@ Read this fully before changing anything. It is the agreed plan from a long plan
 
 A static practice site for the user's **Lithuanian A1.1 written exam on 9 December 2026**. It should feel like the workbook exercises, score the user, explain every mistake, send them to the right revision card, and show at the end whether **Žodynas (vocabulary)** or **Gramatika (grammar)** is their weaker side.
 
-Hosting: GitHub Pages. **No backend, no build step, no frameworks.** Plain HTML, CSS and JavaScript. Scores live in `localStorage`.
+Hosting: GitHub Pages. **No backend of our own, no build step, no frameworks.** Plain HTML, CSS and JavaScript. Scores live in `localStorage`.
+
+Exception agreed with the user: optional sign-in to sync progress between devices, via Supabase (email + one-time code). It lives in `sync.js` + `sync-config.js` (empty by default = local-only site, no outside requests) and `supabase/setup.sql`; merge rules are `mergeData` in `app.js`. The site must keep working fully without signing in.
 
 The exam has **no audio part**. Do not build listening features, pictures, or free-writing tasks.
 
