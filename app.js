@@ -504,7 +504,7 @@
         h('h1', { tabindex: '-1' }, 'Lithuanian A1.1 practice'),
         countdown && h('p', { class: 'lede' }, countdown),
         h('div', { class: 'cta-row' },
-          h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('mock', pickMock(), 'Mock test') }, `Take a mock test (${MOCK_EXERCISES} exercises, ${MOCK_ITEMS} items)`),
+          h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('mock', pickMock(), 'Mock test') }, `Take a mock test (about ${MOCK_EXERCISES} exercises, ${MOCK_ITEMS} items)`),
           h('button', { class: 'btn', type: 'button', disabled: !weak.length, onclick: () => startSession('weak', pagesFromItems(pickWeak()), 'Weak spots') }, 'Review weak spots')),
         h('p', { class: 'fine' }, `The mock test is laid out like the workbook: short exercises with a Lithuanian instruction, about ${share('gramatika')}% grammar and ${share('zodynas')}% vocabulary, no answers until the end. `,
           weak.length ? `Weak spots picks up to ${WEAK_SIZE} items you got wrong before.` : 'Weak spots unlocks after your first attempt.')),
