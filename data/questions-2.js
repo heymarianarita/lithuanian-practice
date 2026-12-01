@@ -1,8 +1,10 @@
 /* Questions, part 2: numbers, time, family, objects, adjectives, food. */
 (function () {
-  const { m, f, o, x } = window.LT;
+  let m, f, o, x;
+  const tag = (group, area) => ({ m, f, o, x } = window.LT.at(group, area));
 
   /* ---------- numbers ---------- */
+  tag('zodynas', 'numbers');
   f('numbers', 'Write in Lithuanian: 7', 'septyni', `7 = <b>septyni</b>.`);
   f('numbers', 'Write in Lithuanian: 9', 'devyni', `9 = <b>devyni</b>.`);
   f('numbers', 'Write in Lithuanian: 10', 'dešimt', `10 = <b>dešimt</b>.`);
@@ -22,10 +24,12 @@
     `Masculine forms: vienas, du, trys, keturi, penki, šeši, septyni, aštuoni, devyni, dešimt.`);
 
   /* ---------- days and frequency ---------- */
+  tag('zodynas', 'time');
   x('days', 'Match each day to its English name.',
     [['pirmadienis', 'Monday'], ['antradienis', 'Tuesday'], ['trečiadienis', 'Wednesday'], ['ketvirtadienis', 'Thursday'],
      ['penktadienis', 'Friday'], ['šeštadienis', 'Saturday'], ['sekmadienis', 'Sunday']],
     `The week runs pirmadienis (Monday) to sekmadienis (Sunday). <i>Savaitgalis</i> is the weekend.`);
+  tag('gramatika', 'cases');
   f('days', 'Susitinkame ___. (antradienis — on Tuesday)', 'antradienį', `"On a day" uses the accusative: antradienis → <b>antradienį</b>.`);
   f('days', '___ aš nedirbu. (Pirmadienis — on Monday)', 'pirmadienį', `Accusative: -is → <b>-į</b>.`);
   f('days', '___ aš važiuoju į ežerą. (Penktadienis — on Friday)', 'penktadienį', `penktadienis → <b>penktadienį</b>.`);
@@ -34,32 +38,40 @@
   f('days', 'Žiema = winter. "In winter" is:', 'žiemą', `Seasons take the accusative: žiema → <b>žiemą</b>.`);
   f('days', 'Pavasaris = spring. "In spring" is:', 'pavasarį', `pavasaris → <b>pavasarį</b>.`);
   f('days', 'Vasara = summer. "In summer" is:', 'vasarą', `vasara → <b>vasarą</b>. (Vasaris is February, so vasarį would mean "in February".)`);
+  tag('zodynas', 'time');
   x('days', 'Match the frequency word.',
     [['visada', 'always'], ['dažnai', 'often'], ['kartais', 'sometimes'], ['retai', 'rarely'], ['niekada', 'never'], ['kasdien', 'every day']],
     `Frequency words answer <i>Kada?</i>. <b>Niekada</b> must be followed by a negated verb.`);
+  tag('gramatika', 'verbs');
   m('days', 'Which sentence means "I never work"?', 'Niekada nedirbu', ['Niekada dirbu', 'Niekada nedirba', 'Niekada dirbi'],
     `<b>Niekada</b> always goes with <b>ne-</b>: niekada nedirbu.`);
+  tag('zodynas', 'time');
   m('days', 'What does "Niekada neinu" mean?', 'I never go', ['I always go', 'I sometimes go', 'I am going home'],
     `Niekada = never; neinu = I do not go.`);
   m('days', 'Which word means "today"?', 'šiandien', ['rytoj', 'kasdien', 'kartais'],
     `<b>Šiandien</b> = today, <b>rytoj</b> = tomorrow.`);
   m('days', 'What does "po to" mean?', 'after that', ['before that', 'together', 'far from here'],
     `<b>Po to</b> = after that: <i>Einu į parką ir po to į banką.</i>`);
+  tag('gramatika', 'sentence');
   o('days', 'Build the sentence: On Friday I go to the lake.', ['Penktadienį aš važiuoju į ežerą', 'Aš penktadienį važiuoju į ežerą'],
     `Day (accusative) + verb + <b>į</b> + destination (accusative).`);
 
   /* ---------- clock and time of day ---------- */
+  tag('zodynas', 'time');
   m('clock', 'What does "Kelinta dabar valanda?" ask?', 'What time is it now?', ['At what time do we meet?', 'What day is it?', 'How many hours?'],
     `<b>Kelinta dabar valanda?</b> = what time is it now? To ask "at what time", use <i>Kelintą valandą?</i>`);
   m('clock', 'Which question means "At what time?"', 'Kelintą valandą?', ['Kelinta dabar valanda?', 'Kokia diena?', 'Kur tu eini?'],
     `<b>Kelintą valandą?</b> (accusative) = at what time?`);
+  tag('zodynas', 'numbers');
   f('clock', 'Dabar yra ___ valanda. (5)', 'penkta', `Hours are ordinals in the feminine: 5 = <b>penkta</b>.`);
   f('clock', 'Dabar yra ___ valanda. (8)', 'aštunta', `8 = <b>aštunta</b>.`);
   f('clock', 'Dabar yra ___ valanda. (13)', 'trylikta', `13 = <b>trylikta</b>.`);
   f('clock', 'Dabar yra ___ valanda. (18)', 'aštuoniolikta', `18 = <b>aštuoniolikta</b>.`);
   f('clock', 'Dabar yra ___ valanda. (21)', 'dvidešimt pirma', `21 = <b>dvidešimt pirma</b>.`);
+  tag('gramatika', 'cases');
   f('clock', 'Susitinkame ___ valandą. (3 o\'clock)', 'trečią', `"At" an hour uses the accusative: trečia → <b>trečią</b>.`);
   f('clock', 'Susitinkame ___ valandą. (4 o\'clock)', 'ketvirtą', `ketvirta → <b>ketvirtą</b>.`);
+  tag('zodynas', 'time');
   f('clock', '11:30 is ___ dvyliktos. (half)', 'pusė', `<b>Pusė</b> + genitive of the next hour: pusė dvyliktos = 11:30.`);
   m('clock', '"Susitinkame pusę aštuntos." When do they meet?', '7:30', ['8:30', '8:00', '6:30'],
     `<b>Pusė aštuntos</b> = half of the eighth hour = 7:30 (like pusė dvyliktos = 11:30).`);
@@ -72,6 +84,7 @@
     `Basic time words from chapter 4.`);
 
   /* ---------- family ---------- */
+  tag('zodynas', 'people');
   x('family', 'Match the family word to its meaning.',
     [['sesuo', 'sister'], ['brolis', 'brother'], ['senelė', 'grandmother'], ['anūkas', 'grandson'], ['teta', 'aunt'], ['dėdė', 'uncle']],
     `Family vocabulary from lesson 12.`);
@@ -93,10 +106,12 @@
     `<b>Žmogus</b> = person. Vyras = man/husband, vaikinas = young man, vaikas = child.`);
   m('family', 'Which word means "dog"?', 'šuo', ['katė', 'vaikas', 'žmogus'],
     `<b>Šuo</b> = dog, <b>katė</b> = cat.`);
+  tag('gramatika', 'pronouns');
   f('family', '___ mergaitė yra mano sesuo. (this — feminine)', 'ši', `Feminine "this" = <b>ši</b> (masculine: šis; plurals: šie, šios).`);
   f('family', '___ vyras yra mano tėtis. (this — masculine)', 'šis', `Masculine "this" = <b>šis</b>.`);
 
   /* ---------- verbs with objects (acc / gen) ---------- */
+  tag('gramatika', 'cases');
   f('svo', 'Aš turiu ___. (telefonas)', 'telefoną', `Positive sentence → accusative: -as → <b>-ą</b>.`);
   f('svo', 'Aš neturiu ___. (telefonas)', 'telefono', `Negative sentence → genitive: -as → <b>-o</b>.`);
   f('svo', 'Turiu ___. (brolis)', 'brolį', `Positive → accusative: brolis → <b>brolį</b>.`);
@@ -117,16 +132,20 @@
     `Positive sentences take the accusative: <i>Aš turiu telefoną.</i>`);
   m('svo', 'Which case do these verbs take in a negative sentence?', 'genitive (ko?)', ['accusative (ką?)', 'locative (kur?)', 'nominative (kas?)'],
     `Negative sentences take the genitive: <i>Aš neturiu telefono.</i>`);
+  tag('zodynas', 'verbmeaning');
   m('svo', 'Which verb is used only for people, your country and pets?', 'mylėti', ['turėti', 'žiūrėti', 'mėgti'],
     `<b>Mylėti</b> (to love) is for people, your country and pets.`);
+  tag('gramatika', 'cases');
   m('svo', 'Which sentence means "I watch a film"?', 'Aš žiūriu filmą', ['Aš žiūriu į filmą', 'Aš žiūriu filmo', 'Aš žiūriu filmas'],
     `Watching screen media takes the accusative. Looking <i>at</i> a person or picture takes <b>į</b> + accusative.`);
   m('svo', 'Which sentence means "I look at the picture"?', 'Aš žiūriu į paveikslą', ['Aš žiūriu paveikslą', 'Aš žiūriu paveikslo', 'Aš žiūriu paveikslas'],
     `Looking at a physical object or person → <b>į</b> + accusative.`);
+  tag('gramatika', 'sentence');
   o('svo', 'Build the sentence: I do not have a phone.', ['Aš neturiu telefono'],
     `Negative → genitive: <i>telefono</i>.`);
 
   /* ---------- plural ---------- */
+  tag('gramatika', 'agreement');
   f('plural', 'tėvas → ___ (plural)', 'tėvai', `-as → <b>-ai</b>.`);
   f('plural', 'draugas → ___ (plural)', 'draugai', `-as → <b>-ai</b>.`);
   f('plural', 'brolis → ___ (plural)', 'broliai', `-is → <b>-iai</b>.`);
@@ -146,6 +165,7 @@
     `Masculine <i>keturi</i> → feminine <b>keturios</b>.`);
 
   /* ---------- adjectives ---------- */
+  tag('gramatika', 'agreement');
   m('adjectives', 'Tomas yra ___. (tall)', 'aukštas', ['aukšta', 'aukšti', 'aukštos'],
     `Tomas is a man → masculine singular <b>-as</b>.`);
   m('adjectives', 'Lina yra ___. (friendly)', 'draugiška', ['draugiškas', 'draugiški', 'draugiškos'],
@@ -159,11 +179,13 @@
   f('adjectives', 'vidurinis → ___ (masculine plural)', 'viduriniai', `Masc. plural: -is → <b>-iai</b>.`);
   f('adjectives', 'gera → ___ (feminine plural)', 'geros', `Fem. plural: -a → <b>-os</b>.`);
   f('adjectives', 'graži → ___ (feminine plural)', 'gražios', `Fem. plural: -i → <b>-ios</b>.`);
-  f('adjectives', 'vidurinė → ___ (feminine plural)', 'vidurinės', `Fem. plural: -ė → <b>-ės</b>.`);
+  f('adjectives', 'vidurinė → ___ (feminine plural)', 'vidurinės',     `Fem. plural: -ė → <b>-ės</b>.`);
+  tag('gramatika', 'pronouns');
   m('adjectives', 'Which fits "___ vaikai?" (What are the children like?)', 'Kokie', ['Koks', 'Kokia', 'Kokios'],
     `Plural masculine → <b>kokie</b>. (Koks/kokia are singular; kokios is feminine plural.)`);
   m('adjectives', 'Which fits "___ moterys?" (What are the women like?)', 'Kokios', ['Kokie', 'Kokia', 'Koks'],
     `Plural feminine → <b>kokios</b>.`);
+  tag('gramatika', 'agreement');
   m('adjectives', 'What does "jaunesnis" mean?', 'younger', ['youngest', 'older', 'oldest'],
     `jaun-as + <b>-esnis</b> = younger. The superlative is <i>jauniausias</i>.`);
   m('adjectives', 'What does "vyriausias" mean?', 'oldest', ['older', 'youngest', 'younger'],
@@ -171,11 +193,13 @@
   f('adjectives', 'Lina yra ___ už Joną. (younger — feminine)', 'jaunesnė', `Comparative feminine: <b>jaunesnė</b> (masculine jaunesnis).`);
   m('adjectives', 'After "už" (than), which case follows?', 'accusative (ką?)', ['genitive (ko?)', 'locative (kur?)', 'vocative'],
     `The pattern is <i>jaunesnis už (ką?)</i> → accusative.`);
+  tag('zodynas', 'adjectives');
   x('adjectives', 'Match the adjective to its meaning.',
     [['tylus', 'quiet'], ['triukšmingas', 'noisy'], ['piktas', 'angry'], ['rimtas', 'serious'], ['laimingas', 'happy']],
     `New adjectives from lesson 17.`);
 
   /* ---------- possessives and demonstratives ---------- */
+  tag('gramatika', 'pronouns');
   f('possessives', 'Koks ___ vardas? (your — informal)', 'tavo', `tu → <b>tavo</b>.`);
   f('possessives', '___ vardas yra Mariana. (my)', 'mano', `aš → <b>mano</b>.`);
   f('possessives', '___ vardas yra Antanas. (his)', 'jo', `jis → <b>jo</b>.`);
@@ -194,12 +218,14 @@
     `Possessives never change form.`);
 
   /* ---------- patikti, mėgti, norėti ---------- */
+  tag('gramatika', 'pronouns');
   x('likes', 'Match the person to "(it) is pleasing to …".',
     [['man', 'to me'], ['tau', 'to you'], ['jam', 'to him'], ['jai', 'to her'], ['mums', 'to us'], ['jums', 'to you (pl.)'], ['jiems', 'to them (m.)'], ['joms', 'to them (f.)']],
     `<b>Patikti</b> uses the dative (kam?): man patinka, tau patinka, jam patinka…`);
   f('likes', '___ patinka kava. (to him)', 'jam', `jis → <b>jam</b>.`);
   f('likes', '___ patinka arbata. (to us)', 'mums', `mes → <b>mums</b>.`);
-  f('likes', 'Man ___ šis pyragas. (patikti)', 'patinka', `<b>Man patinka</b> + the thing you like.`);
+  f('likes', 'Man ___ šis pyragas. (patikti)', 'patinka',     `<b>Man patinka</b> + the thing you like.`);
+  tag('gramatika', 'cases');
   f('likes', 'Aš noriu ___. (kava)', 'kavos', `<b>Norėti</b> takes the genitive: kava → <b>kavos</b>.`);
   f('likes', 'Mes norime ___. (pienas)', 'pieno', `Genitive: -as → <b>-o</b>.`);
   f('likes', 'Aš noriu ___. (vanduo)', 'vandens', `Exception: vanduo → <b>vandens</b> (genitive).`);
@@ -207,17 +233,22 @@
   f('likes', 'Aš mėgstu ___. (žuvis)', 'žuvį', `Positive <b>mėgti</b> takes the accusative: žuvis → <b>žuvį</b>.`);
   f('likes', 'Aš nemėgstu ___. (grietinė)', 'grietinės', `Negative → genitive: grietinė → <b>grietinės</b>.`);
   f('likes', 'Jie geria ___. (vanduo)', 'vandenį', `Accusative of vanduo is <b>vandenį</b>.`);
-  f('likes', 'Mano duktė nevalgo ___. (mėsa)', 'mėsos', `Negative → genitive: mėsa → <b>mėsos</b>.`);
+  f('likes', 'Mano duktė nevalgo ___. (mėsa)', 'mėsos',     `Negative → genitive: mėsa → <b>mėsos</b>.`);
+  tag('gramatika', 'pronouns');
   m('likes', 'Which verb means "to like" and takes kam? (dative)?', 'patikti', ['mėgti', 'norėti', 'valgyti'],
     `<b>Patikti</b>: <i>Man patinka</i>. Mėgti takes ką?: <i>Aš mėgstu</i>.`);
+  tag('zodynas', 'verbmeaning');
   m('likes', 'When do you say "mėgti" rather than "patikti"?', 'When you like something consistently', ['When you try something for the first time', 'Only in negative sentences', 'Only for people'],
     `On a first try you say <i>patinka</i>. Once you like it consistently, you <i>mėgsti</i>.`);
+  tag('gramatika', 'cases');
   m('likes', 'Which sentence means "I want coffee"?', 'Aš noriu kavos', ['Aš noriu kavą', 'Aš noriu kava', 'Aš noriu kavai'],
     `Norėti → genitive: <i>kavos</i>.`);
+  tag('gramatika', 'sentence');
   o('likes', 'Build the sentence: I like this cake.', ['Man patinka šis pyragas', 'Šis pyragas man patinka'],
     `<b>Man patinka</b> + the nominative thing you like.`);
 
   /* ---------- imperative ---------- */
+  tag('gramatika', 'verbs');
   f('imperative', 'Jonai, ___ arbatos! (gerti — you, singular)', 'gerk', `Gerti: tu <b>gerk</b>, mes gerkime, jūs gerkite.`);
   f('imperative', 'Andriau, ___ pyrago! (imti — you, singular)', 'imk', `Imti: tu <b>imk</b>, mes imkime, jūs imkite.`);
   f('imperative', 'Mantai, ___ duoną. (paduoti — you, singular)', 'paduok', `Paduoti: tu <b>paduok</b>, mes paduokime, jūs paduokite.`);
@@ -229,6 +260,7 @@
   f('imperative', 'Draugai, ___ į parką! (važiuoti — you, plural)', 'važiuokite', `Važiuoti: tu važiuok, mes važiuokime, jūs <b>važiuokite</b>.`);
   m('imperative', 'Which means "let\'s go"?', 'eikime', ['eik', 'eikite', 'einu'],
     `Eiti: tu eik, mes <b>eikime</b>, jūs eikite.`);
+  tag('gramatika', 'cases');
   m('imperative', 'Which means "Andrew, pass me some pie"?', 'Andriau, paduok pyrago', ['Andriau, paduok pyragą', 'Andriau, paduok pyragas', 'Andriau, paduoti pyrago'],
     `The genitive (<i>pyrago</i>) means an indefinite amount, "some". The accusative (<i>pyragą</i>) means the whole piece.`);
   m('imperative', 'Which means "Marija, take one bun"?', 'Marija, imk bandelę', ['Marija, imk bandelės', 'Marija, imk bandelė', 'Marija, imk bandeles'],
@@ -239,24 +271,29 @@
     `The "some" genitive is for things you can divide, like food and drink. A book cannot be divided, so use the accusative.`);
 
   /* ---------- food and meals vocabulary ---------- */
+  tag('zodynas', 'food');
   x('foodvocab', 'Match the market words.',
     [['turgus', 'market'], ['pardavėjas', 'seller'], ['kaina', 'price'], ['daržovės', 'vegetables'], ['agurkas', 'cucumber'], ['maišelis', 'bag']],
     `Market vocabulary from lesson 21.`);
+  tag('zodynas', 'verbmeaning');
   x('foodvocab', 'Match the verb to its meaning.',
     [['pusryčiauti', 'to have breakfast'], ['pietauti', 'to have dinner'], ['vakarieniauti', 'to have supper'], ['gerti', 'to drink'], ['valgyti', 'to eat'], ['ragauti', 'to taste']],
     `Meal verbs and food verbs from lessons 19–20.`);
+  tag('zodynas', 'food');
   m('foodvocab', 'Which word is the opposite of "alkanas" (hungry)?', 'sotus', ['virtas', 'kepta', 'didelė'],
     `<b>Sotus</b> = full. It describes people only, not things.`);
   m('foodvocab', 'What does "kepta vištiena" mean?', 'roast chicken', ['a boiled egg', 'a big bun', 'a hungry girl'],
     `<b>Kepta</b> = roasted/baked, <b>vištiena</b> = chicken.`);
   m('foodvocab', 'What does "virtas kiaušinis" mean?', 'a boiled egg', ['roast chicken', 'a big bun', 'a full man'],
     `<b>Virtas</b> = boiled, <b>kiaušinis</b> = egg.`);
+  tag('zodynas', 'time');
   m('foodvocab', 'What does "paprastai" mean?', 'usually', ['never', 'tomorrow', 'together'],
     `<b>Paprastai</b> = usually.`);
   m('foodvocab', 'Which is "November"?', 'lapkritis', ['gruodis', 'pavasaris', 'vakaras'],
     `<b>Lapkritis</b> = November, <b>gruodis</b> = December.`);
   m('foodvocab', 'Which is "December"?', 'gruodis', ['lapkritis', 'pavasaris', 'rytas'],
     `<b>Gruodis</b> = December.`);
+  tag('zodynas', 'verbmeaning');
   m('foodvocab', 'Which means "to put in" (the verb įdėti)?', 'to put', ['to pour', 'to take', 'to taste'],
     `<b>Įdėti</b> = to put (in). <i>Įpilti</i> = to pour in. The prefix <b>į-</b> adds the sense of "in".`);
   m('foodvocab', 'Which verb means "to pour in"?', 'įpilti', ['įdėti', 'imti', 'ragauti'],

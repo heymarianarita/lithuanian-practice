@@ -1,0 +1,34 @@
+# Things to check with the teacher
+
+These are Lithuanian forms or rules in the practice site that I was not fully sure of, or where the course notes disagree with each other. Each line says what the site does now. If the teacher corrects something, the item is easy to find by searching for the word in `data/`.
+
+## Disagreements in the notes
+
+- **Genitive of *moteris*.** The notes say *moteries*; the standard form is *moters*. The site never asks for this form. The plural *moterys* and phrases like *ta moteris* or *aštuonios moterys* are still used.
+- ***norėti* + case.** A lesson 19 note says accusative, but the homework in lessons 20 and 21 uses the genitive. The site uses the **genitive** (*noriu kavos*).
+- **"17 septyniasdešimt"** in the notes: 70 is *septyniasdešimt* and 17 is *septyniolika*. The site uses *septyniolika* for 17.
+- ***vasarį* for "in summer"**: *vasarį* means "in February". The site uses *vasarą* for "in summer".
+- **Lesson 15** is missing from the notes, so nothing from it is covered.
+- **Imperative card: "įdėk (įdek)".** The site only uses *įdėk*.
+
+## Forms used that are not on the revision cards
+
+They follow rules the cards teach, but the words themselves do not appear there:
+
+- Comparatives *aukštesnis*, *mažesnis*, and *linksmesnis* (exercise `g-agr-4`). The card only shows *jaunesnis* and *vyresnis/vyresnė*. Is *-esnis / -esnė* plus *už* + accusative in scope for the exam?
+- *ispanė* (a Spanish woman) and *Ji kalba ispaniškai* in the reading `z-ppl-1`.
+- *kalbėkite* and *paduok man sūrį* (`g-vrb-4`): imperative of verbs that are not in the card's table.
+- *žuvies* (genitive of *žuvis*) and *televizoriaus* (genitive of *televizorius*) after a negative verb (`g-cas-3`).
+- *Panevėžyje* (locative of *Panevėžys*, `g-cas-1`). The card has the genitive *Panevėžio* and the accusative *Panevėžį*.
+
+## Meanings worth confirming
+
+- ***dukterėčia***: the site says "brother's daughter = niece" (`z-ppl-2`). Is the same word also used for a sister's daughter in the course?
+- ***pietauti***: the card says "to have dinner" (the midday meal). The site glosses it as "the midday meal" and "to have dinner".
+- ***žemas*** given as the opposite of *aukštas* for people ("short"). The card lists it this way; some speakers prefer *žemo ūgio*.
+- ***Labukas***: the site treats it as an informal greeting only following the phrases card, and never as a goodbye (`z-phr-2`).
+
+## How the site marks answers
+
+- **Word order.** The usual alternatives are accepted, e.g. *Ar tu kalbi lietuviškai?* and *Ar tu lietuviškai kalbi?*. If the exam accepts only one order, the extra alternatives in `data/exercises-gramatika.js` (`g-sen-*`) and in the `o(...)` items should be removed.
+- **Spelling.** A missing mark in the middle of a word (e.g. *zuvis* for *žuvis*) counts as right, with a note, unless strict spelling is turned on in Settings. A wrong or missing mark on the last letter (e.g. *knyga* for *knygą*) always counts as wrong, because it changes the case. Items in the "sounds and spelling" exercises always need exact letters. Does the real exam take marks off for a missing mark?

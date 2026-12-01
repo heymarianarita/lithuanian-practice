@@ -1,4 +1,4 @@
-/* Lithuanian A1.1 practice. Plain JavaScript, no build step, no backend.
+/* Lithuanian A1.1 practice (v2). Plain JavaScript, no build step, no backend.
    Scores live in this browser's localStorage. Use Export on the History page to back them up. */
 (function () {
   'use strict';
@@ -6,18 +6,48 @@
   /* ---------- configuration ---------- */
   const EXAM_DATE = new Date(2026, 11, 9);   // final test: 9 December 2026
   const EXAM_LABEL = '9 December';
-  const MOCK_SIZE = 30;
-  const TOPIC_SIZE = 12;
-  const WEAK_SIZE = 15;
-  const KEYS = { hist: 'ltA1.history.v1', stats: 'ltA1.qstats.v1', set: 'ltA1.settings.v1' };
+  const MOCK_ITEMS = 40;                     // items in a mock test
+  const MOCK_EXERCISES = 8;                  // exercises (workbook pages) in a mock test
+  const MOCK_GRAMMAR_SHARE = 0.6;            // share of mock items from Gramatika; the rest is Žodynas
+  const WEAKER_GAP = 10;                     // points between the groups before one is called "weaker"
+  const PRACTICE_SIZE = 12;                  // items in a practice round (area or topic)
+  const WEAK_SIZE = 15;                      // items in a weak-spots round
+  const RETRY_EXTRA = 6;                     // fresh items added to a retry round
+  const PAGE_MAX = { match: 2, order: 4 };   // items per page for loose questions (others: DEFAULT_PAGE_MAX)
+  const DEFAULT_PAGE_MAX = 6;
+  const HOME_TOPIC_MIN = 4;                  // a topic is listed under an area on Home once it has this many items there
+  const KEYS = { hist: 'ltA1.history.v2', stats: 'ltA1.qstats.v2', set: 'ltA1.settings.v2' };
 
   /* ---------- data ---------- */
   const QUESTIONS = window.LT_QUESTIONS || [];
+  const EXERCISES = window.LT_EXERCISES || [];
   const TOPICS = window.LT_TOPICS || [];
-  const GROUPS = window.LT_GROUPS || [];
+  const CHAPTERS = window.LT_CHAPTERS || [];
+  const GROUPS = window.LT_GROUP_DEFS || [];
+  const AREAS = window.LT_AREAS || [];
   const topicById = Object.fromEntries(TOPICS.map(t => [t.id, t]));
   const qById = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+  const exById = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
+  const areaById = Object.fromEntries(AREAS.map(a => [a.id, a]));
+  const groupById = Object.fromEntries(GROUPS.map(g => [g.id, g]));
   const topicTitle = id => (topicById[id] ? topicById[id].title : id);
+  const areaTitle = id => (areaById[id] ? areaById[id].title : id);
+  const groupName = id => (groupById[id] ? `${groupById[id].title} (${groupById[id].en})` : id);
+  const areasOf = g => AREAS.filter(a => a.group === g);
+
+  const TYPE_INSTR = {
+    mcq: ['Pasirinkite tinkamą atsakymą.', 'Choose the right answer.'],
+    choose: ['Pasirinkite tinkamą žodį.', 'Choose the right word.'],
+    odd: ['Raskite žodį, kuris netinka.', 'Find the word that does not belong.'],
+    tf: ['Teisingas ar neteisingas?', 'True or false?'],
+    fill: ['Parašykite tinkamą formą.', 'Write the right word or form.'],
+    clue: ['Atspėkite žodį.', 'Guess the word from the clue.'],
+    pair: ['Sujunkite.', 'Match the pairs.'],
+    match: ['Sujunkite.', 'Match the pairs.'],
+    order: ['Sudėkite žodžius į sakinį.', 'Put the words in order.']
+  };
+  const CHOICE_TYPES = new Set(['mcq', 'choose', 'odd', 'tf', 'pair']);
+  const TEXT_TYPES = new Set(['fill', 'clue']);
 
   /* ---------- storage (falls back to memory if the browser blocks it) ---------- */
   const mem = {};
@@ -65,33 +95,37 @@
     return r;
   }
   const pct = (c, n) => (n ? Math.round((100 * c) / n) : 0);
+  const sum = arr => arr.reduce((a, b) => a + b, 0);
   const fmtTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const fmtDate = iso => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const band = p => (p >= 85 ? 'high' : p >= 60 ? 'mid' : 'low');
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
+  const itemIndex = q => Number(String(q.id).split('-').pop()) || 0;
 
   const strip = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const norm = s => s.normalize('NFC').toLowerCase().replace(/[.,!?;:"“”„]/g, '').replace(/\s+/g, ' ').trim();
+  const sameEndings = (a, b) => {
+    const wa = a.split(' '), wb = b.split(' ');
+    return wa.length === wb.length && wa.every((w, i) => w.slice(-1) === wb[i].slice(-1));
+  };
 
   /* ---------- checking answers ---------- */
   function check(q, resp) {
-    if (resp == null) return { ok: false };
-    if (q.type === 'mcq') return { ok: resp === q.answer };
-    if (q.type === 'fill') {
+    if (resp == null || resp === '') return { ok: false };
+    if (CHOICE_TYPES.has(q.type)) return { ok: resp === q.answer };
+    if (TEXT_TYPES.has(q.type)) {
       const r = norm(resp);
       if (q.answers.some(a => norm(a) === r)) return { ok: true };
-      if (!settings.strict) {
-        const hit = q.answers.find(a => strip(norm(a)) === strip(r));
-        if (hit) return { ok: true, note: `Spelling: write it as “${hit}”. Letters with marks count in the real test.` };
+      const near = q.answers.find(a => strip(norm(a)) === strip(r));
+      if (near) {
+        // A missing mark in the middle of a word is a spelling slip; on the last letter it usually changes the case.
+        if (!settings.strict && !q.strict && sameEndings(norm(near), r)) return { ok: true, note: `Spelling: write it as “${near}”. Letters with marks count in the real test.` };
+        return { ok: false, note: `Only the marks on the letters are off. They matter here: write “${near}”.` };
       }
       return { ok: false };
     }
-    if (q.type === 'order') {
-      const r = norm(resp.join(' '));
-      return { ok: q.answers.some(a => norm(a) === r) };
-    }
-    if (q.type === 'match') {
-      return { ok: resp.length === q.pairs.length && q.pairs.every((p, i) => resp[i] === p[1]) };
-    }
+    if (q.type === 'order') return { ok: q.answers.some(a => norm(a) === norm(resp.join(' '))) };
+    if (q.type === 'match') return { ok: resp.length === q.pairs.length && q.pairs.every((p, i) => resp[i] === p[1]) };
     return { ok: false };
   }
 
@@ -102,21 +136,30 @@
     return String(resp);
   }
   function correctNode(q) {
-    if (q.type === 'mcq') return h('strong', null, q.answer);
-    if (q.type === 'fill') return h('strong', null, q.answers.join(' / '));
-    if (q.type === 'order') return h('strong', null, q.answers[0]);
-    return h('ul', { class: 'pairs' }, q.pairs.map(p => h('li', null, h('strong', null, p[0]), ' = ', p[1])));
+    if (TEXT_TYPES.has(q.type)) return h('strong', { lang: 'lt' }, q.answers.join(' / '));
+    if (q.type === 'order') return h('strong', { lang: 'lt' }, q.answers[0]);
+    if (q.type === 'match') return h('ul', { class: 'pairs' }, q.pairs.map(p => h('li', null, h('strong', null, p[0]), ' = ', p[1])));
+    if (q.type === 'pair') return h('strong', null, `${q.q} ${q.answer}`);
+    return h('strong', null, q.answer);
+  }
+  function promptText(q) {
+    if (q.type === 'odd') return 'Odd one out: ' + q.options.join(', ');
+    if (q.type === 'pair') return /…$/.test(q.q) ? q.q : `${q.q} …`;
+    if (q.type === 'tf') return `True or false: ${q.q}`;
+    if (q.type === 'match') return q.q;
+    return q.q.replace(/___/g, '____');
   }
 
   /* ---------- question stats ---------- */
-  function topicMastery(id) {
-    let seen = 0, correct = 0;
+  function mastery(filter) {
+    let seen = 0, correct = 0, n = 0;
     for (const q of QUESTIONS) {
-      if (q.topic !== id) continue;
+      if (!filter(q)) continue;
+      n++;
       const st = stats[q.id];
       if (st) { seen += st.seen; correct += st.correct; }
     }
-    return { seen, correct, pct: pct(correct, seen) };
+    return { n, seen, correct, pct: pct(correct, seen) };
   }
   function recordFirst(q, ok) {
     const st = stats[q.id] || (stats[q.id] = { seen: 0, correct: 0, lastWrong: false });
@@ -125,28 +168,115 @@
     st.last = Date.now();
   }
   function recordLater(q, ok) { if (ok && stats[q.id]) stats[q.id].lastWrong = false; }
+  const seenCount = q => (stats[q.id] ? stats[q.id].seen : 0);
 
-  /* ---------- building question sets ---------- */
+  /* ---------- pages (one exercise = one screen) ---------- */
   function sortedBySeen(list) {
-    return list.map(q => ({ q, k: (stats[q.id] ? stats[q.id].seen : 0) + Math.random() }))
-      .sort((a, b) => a.k - b.k).map(x => x.q);
+    return list.map(q => ({ q, k: seenCount(q) + Math.random() })).sort((a, b) => a.k - b.k).map(x => x.q);
+  }
+  function makePage(src, items) {
+    const [instr, gloss] = src ? [src.instr, src.gloss] : TYPE_INSTR[items[0].type];
+    const ordered = items.some(q => q.fixedOrder) ? items.slice().sort((a, b) => itemIndex(a) - itemIndex(b)) : shuffle(items);
+    return { src: src ? src.id : null, instr, gloss, text: src ? src.text : null, bank: src ? src.bank : null, items: ordered };
+  }
+  function chunk(list, max) {
+    const n = Math.ceil(list.length / max), size = Math.ceil(list.length / n), out = [];
+    for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+    return out;
+  }
+  // Groups loose items by type and exercise items by their exercise, so each page has one instruction.
+  function pagesFromItems(items) {
+    const buckets = new Map();
+    items.forEach(q => { const k = q.ex || '~' + q.type; if (!buckets.has(k)) buckets.set(k, []); buckets.get(k).push(q); });
+    const pages = [];
+    for (const [k, qs] of buckets) {
+      const max = exById[k] ? 8 : (PAGE_MAX[qs[0].type] || DEFAULT_PAGE_MAX);
+      chunk(qs, max).forEach(c => pages.push(makePage(exById[k] || null, c)));
+    }
+    return shuffle(pages);
+  }
+
+  // A unit is a candidate page: an authored exercise, or a handful of loose questions of one area and type.
+  function units(filter, { mock = false } = {}) {
+    const out = [];
+    for (const e of EXERCISES) {
+      const its = e.items.filter(filter);
+      if (its.length) out.push({ src: e, area: e.area, items: its, whole: its.some(q => q.fixedOrder), gen: false });
+    }
+    const byKey = {};
+    QUESTIONS.filter(q => !q.ex && filter(q) && !(mock && q.type === 'match')).forEach(q => {
+      const k = q.area + '|' + q.type; (byKey[k] = byKey[k] || []).push(q);
+    });
+    for (const k of Object.keys(byKey)) {
+      const qs = sortedBySeen(byKey[k]);
+      const max = PAGE_MAX[qs[0].type] || DEFAULT_PAGE_MAX;
+      chunk(qs, max).forEach(c => { if (!mock || c.length >= 3) out.push({ src: null, area: c[0].area, items: c, whole: false, gen: true }); });
+    }
+    return out;
+  }
+  const unitFreshness = u => sum(u.items.map(seenCount)) / u.items.length + Math.random() * 1.5 + (u.gen ? 1 : 0);
+  function subset(items, n) {
+    if (n >= items.length) return items;
+    const keep = new Set(sortedBySeen(items).slice(0, n));
+    return items.filter(q => keep.has(q));
+  }
+
+  function pickUnits(list, size) {
+    const sorted = list.map(u => ({ u, k: unitFreshness(u) })).sort((a, b) => a.k - b.k).map(x => x.u);
+    const pages = [];
+    let n = 0;
+    for (const u of sorted) {
+      if (n >= size) break;
+      const take = subset(u.items, u.whole ? u.items.length : Math.min(DEFAULT_PAGE_MAX, Math.max(3, size - n)));
+      pages.push(makePage(u.src, take));
+      n += take.length;
+    }
+    return shuffle(pages);
+  }
+
+  function pickMockGroup(group, nEx, target) {
+    const cands = units(q => q.group === group, { mock: true })
+      .map(u => ({ u, k: unitFreshness(u) })).sort((a, b) => a.k - b.k).map(x => x.u);
+    const chosen = [], used = new Set();
+    for (const u of cands) { if (chosen.length >= nEx) break; if (!used.has(u.area)) { chosen.push(u); used.add(u.area); } }
+    for (const u of cands) { if (chosen.length >= nEx) break; if (!chosen.includes(u)) chosen.push(u); }
+    const per = Math.ceil(target / Math.max(1, chosen.length));
+    const counts = chosen.map(u => (u.whole ? u.items.length : Math.min(u.items.length, per)));
+    let total = sum(counts);
+    const trim = () => {
+      while (total > target) {
+        let best = -1;
+        counts.forEach((c, i) => { if (!chosen[i].whole && c > 3 && (best < 0 || c > counts[best])) best = i; });
+        if (best < 0) break;
+        counts[best]--; total--;
+      }
+    };
+    trim();
+    while (total < target) {
+      let best = -1;
+      counts.forEach((c, i) => { if (!chosen[i].whole && c < chosen[i].items.length && (best < 0 || c < counts[best])) best = i; });
+      if (best >= 0) { counts[best]++; total++; continue; }
+      const next = cands.find(u => !chosen.includes(u) && !u.whole);
+      if (!next) break;
+      chosen.push(next);
+      const c = Math.min(next.items.length, Math.max(3, target - total));
+      counts.push(c); total += c;
+      trim();
+    }
+    if (total > target) {
+      // Two fixed-length reading texts can leave no room to trim: drop one for an ordinary exercise.
+      const r = chosen.findIndex(u => u.whole);
+      const alt = cands.find(u => !chosen.includes(u) && !u.whole && u.items.length >= counts[r] - (total - target));
+      if (r >= 0 && alt) { const c = counts[r] - (total - target); chosen[r] = alt; counts[r] = c; total = target; }
+    }
+    return chosen.map((u, i) => makePage(u.src, subset(u.items, counts[i])));
   }
   function pickMock() {
-    const byTopic = {};
-    QUESTIONS.forEach(q => (byTopic[q.topic] = byTopic[q.topic] || []).push(q));
-    const pools = shuffle(Object.keys(byTopic)).map(t => sortedBySeen(byTopic[t]));
-    const out = [];
-    for (let round = 0; out.length < MOCK_SIZE; round++) {
-      let added = false;
-      for (const pool of pools) {
-        if (out.length >= MOCK_SIZE) break;
-        if (pool[round]) { out.push(pool[round]); added = true; }
-      }
-      if (!added) break;
-    }
-    return shuffle(out);
+    const nG = Math.round(MOCK_EXERCISES * MOCK_GRAMMAR_SHARE), tG = Math.round(MOCK_ITEMS * MOCK_GRAMMAR_SHARE);
+    return shuffle(pickMockGroup('gramatika', nG, tG).concat(pickMockGroup('zodynas', MOCK_EXERCISES - nG, MOCK_ITEMS - tG)));
   }
-  const pickTopic = id => sortedBySeen(QUESTIONS.filter(q => q.topic === id)).slice(0, TOPIC_SIZE);
+  const pickArea = id => pickUnits(units(q => q.area === id), PRACTICE_SIZE);
+  const pickTopic = (id, area) => pickUnits(units(q => q.topic === id && (!area || q.area === area)), PRACTICE_SIZE);
   function pickWeak() {
     const scored = QUESTIONS.map(q => {
       const st = stats[q.id];
@@ -159,24 +289,37 @@
   function pickRetry(prev) {
     const missed = prev.missed.map(id => qById[id]).filter(Boolean);
     const have = new Set(missed.map(q => q.id));
-    const weakTopics = [...new Set(missed.map(q => q.topic))];
     const extra = [];
-    for (const t of weakTopics) {
+    for (const t of [...new Set(missed.map(q => q.topic))]) {
+      if (extra.length >= RETRY_EXTRA) break;
       const cand = sortedBySeen(QUESTIONS.filter(q => q.topic === t && !have.has(q.id)))[0];
-      if (cand && extra.length < 6) extra.push(cand);
+      if (cand) { extra.push(cand); have.add(cand.id); }
     }
-    return shuffle(missed.concat(extra));
+    return pagesFromItems(missed.concat(extra));
   }
 
   /* ---------- session ---------- */
-  function startSession(mode, qs, title, meta) {
-    if (!qs.length) { announce('No questions available for that.'); return; }
+  function startSession(mode, pages, title, meta) {
+    pages = pages.filter(p => p.items.length);
+    if (!pages.length) { announce('No questions available for that.'); return; }
+    const uniq = [], ids = new Set();
+    pages.forEach(p => p.items.forEach(q => { if (!ids.has(q.id)) { ids.add(q.id); uniq.push(q); } }));
     session = {
-      mode, title, meta: meta || {}, instant: mode !== 'mock', queue: qs.slice(), uniq: qs.slice(), idx: 0,
-      answers: {}, first: {}, firstResp: {}, tries: {}, orders: {}, started: Date.now(), done: false, result: null, saved: false
+      mode, title, meta: meta || {}, instant: mode !== 'mock', pages, uniq, idx: 0,
+      answers: {}, first: {}, firstResp: {}, right: {}, orders: {}, started: Date.now(), done: false, result: null
     };
-    location.hash = '#/test';
-    if (location.hash === '#/test') route();
+    go('#/test');
+  }
+  // Changing the hash fires hashchange, which renders; only render directly when the hash is already there.
+  function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+
+  function tally(items, okFn) {
+    const by = key => {
+      const out = {};
+      items.forEach(q => { const t = out[q[key]] || (out[q[key]] = [0, 0]); t[1]++; if (okFn(q)) t[0]++; });
+      return out;
+    };
+    return { byGroup: by('group'), byArea: by('area'), byTopic: by('topic') };
   }
 
   function finish() {
@@ -192,23 +335,91 @@
     }
     const total = s.uniq.length;
     const correct = s.uniq.filter(q => s.first[q.id]).length;
-    const byTopic = {};
-    s.uniq.forEach(q => {
-      const t = byTopic[q.topic] || (byTopic[q.topic] = [0, 0]);
-      t[1]++; if (s.first[q.id]) t[0]++;
-    });
-    const missed = s.uniq.filter(q => !s.first[q.id]).map(q => q.id);
+    const t = tally(s.uniq, q => s.first[q.id]);
     const prevMock = history.filter(e => e.mode === 'mock').slice(-1)[0] || null;
-    const entry = {
+    const entry = Object.assign({
       id: Date.now(), t: new Date().toISOString(), mode: s.mode, label: s.title,
-      total, correct, pct: pct(correct, total), secs: Math.round((Date.now() - s.started) / 1000), byTopic, missed
-    };
+      total, correct, pct: pct(correct, total), secs: Math.round((Date.now() - s.started) / 1000),
+      missed: s.uniq.filter(q => !s.first[q.id]).map(q => q.id)
+    }, t);
     history.push(entry);
     saveAll();
     s.result = Object.assign({ prevMock }, entry);
     s.done = true;
-    location.hash = '#/results';
-    if (location.hash === '#/results') route();
+    go('#/results');
+  }
+
+  /* ---------- Žodynas vs Gramatika reading ---------- */
+  // Returns { kind: 'none' | 'single' | 'balanced' | 'weaker', ... } for a byGroup / byArea tally.
+  function groupReading(byGroup, byArea) {
+    const present = GROUPS.filter(g => byGroup[g.id] && byGroup[g.id][1] > 0);
+    if (!present.length) return { kind: 'none' };
+    const p = Object.fromEntries(present.map(g => [g.id, pct(byGroup[g.id][0], byGroup[g.id][1])]));
+    const lowestIn = gid => Object.entries(byArea || {})
+      .filter(([a, v]) => areaById[a] && areaById[a].group === gid && v[1] > 0)
+      .map(([a, v]) => ({ area: a, c: v[0], n: v[1], pct: pct(v[0], v[1]) }))
+      .sort((x, y) => x.pct - y.pct || y.n - x.n)[0] || null;
+    if (present.length === 1) return { kind: 'single', group: present[0].id, p, lowest: lowestIn(present[0].id) };
+    const [a, b] = present.map(g => g.id);
+    const gap = Math.abs(p[a] - p[b]);
+    if (gap < WEAKER_GAP) return { kind: 'balanced', p, gap };
+    const weak = p[a] < p[b] ? a : b, strong = weak === a ? b : a;
+    return { kind: 'weaker', weak, strong, p, gap, lowest: lowestIn(weak) };
+  }
+
+  function groupBars(byGroup) {
+    return h('div', { class: 'gbars' }, GROUPS.map(g => {
+      const v = byGroup[g.id];
+      if (!v || !v[1]) return h('div', { class: 'gbar empty' }, h('span', { class: 'gbar-l' }, groupName(g.id)), h('span', { class: 'gbar-n' }, 'no questions this time'));
+      const p = pct(v[0], v[1]);
+      return h('div', { class: 'gbar ' + g.id },
+        h('span', { class: 'gbar-l' }, groupName(g.id)),
+        h('div', { class: 'gbar-track', role: 'img', 'aria-label': `${groupById[g.id].title}: ${v[0]} of ${v[1]}, ${p} percent` }, h('span', { style: `width:${p}%` })),
+        h('span', { class: 'gbar-n' }, h('strong', null, p + '%'), ` ${v[0]} of ${v[1]}`));
+    }));
+  }
+
+  function areaTopics(areaId, preferIds) {
+    const counts = {};
+    QUESTIONS.forEach(q => { if (q.area === areaId) counts[q.topic] = (counts[q.topic] || 0) + 1; });
+    const prefer = new Set(preferIds || []);
+    return Object.keys(counts).sort((a, b) => (prefer.has(b) - prefer.has(a)) || counts[b] - counts[a]);
+  }
+
+  function nextSteps(lowest, missedIds, newTab) {
+    if (!lowest) return null;
+    const missedTopics = (missedIds || []).map(id => qById[id]).filter(q => q && q.area === lowest.area).map(q => q.topic);
+    const topics = areaTopics(lowest.area, missedTopics).slice(0, 4);
+    return h('div', { class: 'next' },
+      h('h3', null, 'Next steps'),
+      h('p', null, 'Revise: ', topics.map((t, i) => [i ? ', ' : '', h('a', { href: '#/revise/' + t, target: newTab ? '_blank' : null }, topicTitle(t))])),
+      h('div', { class: 'cta-row' },
+        h('button', { class: 'btn', type: 'button', onclick: () => startSession('area', pickArea(lowest.area), 'Area: ' + areaTitle(lowest.area)) }, `Practise ${areaTitle(lowest.area)}`)));
+  }
+
+  function verdict(reading, { longTerm = false, missed = [] } = {}) {
+    const G = id => groupById[id].title;
+    const scope = longTerm ? 'across all your attempts' : 'in this round';
+    if (reading.kind === 'none') return null;
+    if (reading.kind === 'single') {
+      return h('div', { class: 'verdict' },
+        h('p', null, `This round only had ${groupName(reading.group)} questions, so there is nothing to compare.`),
+        reading.lowest && h('p', null, `Lowest area: `, h('strong', null, areaTitle(reading.lowest.area)), `, ${reading.lowest.c} of ${reading.lowest.n} right (based on ${plural(reading.lowest.n, 'question')}).`),
+        reading.lowest && reading.lowest.c < reading.lowest.n && nextSteps(reading.lowest, missed, false));
+    }
+    if (reading.kind === 'balanced') {
+      const [a, b] = GROUPS.map(g => g.id);
+      return h('div', { class: 'verdict balanced' },
+        h('p', { class: 'verdict-h' }, 'Balanced.'),
+        h('p', null, `${G(a)} ${reading.p[a]}% and ${G(b)} ${reading.p[b]}% ${scope}: a ${plural(reading.gap, 'point')} gap, under the ${WEAKER_GAP} points it takes to call one side weaker.`));
+    }
+    const lw = reading.lowest;
+    return h('div', { class: 'verdict weaker' },
+      h('p', { class: 'verdict-h' }, `${G(reading.weak)} is your weaker side ${scope}.`),
+      h('p', null, `${groupName(reading.weak)} ${reading.p[reading.weak]}% against ${reading.p[reading.strong]}% for ${G(reading.strong)}: a ${reading.gap}-point gap.`),
+      lw && h('p', null, `Lowest area inside ${G(reading.weak)}: `, h('strong', null, areaTitle(lw.area)), `, ${lw.c} of ${lw.n} right `,
+        h('span', { class: 'based' }, `(based on ${plural(lw.n, 'question')}${!longTerm && lw.n < 8 ? ', so treat it as a hint, not a verdict' : ''})`), '.'),
+      nextSteps(lw, missed, false));
   }
 
   /* ---------- layout / routing ---------- */
@@ -226,7 +437,7 @@
     const mark = n => { const el = document.querySelector(`.nav a[data-nav="${n}"]`); if (el) el.setAttribute('aria-current', 'page'); };
     if (name === 'test' && session && !session.done) return viewTest();
     if (name === 'results' && session && session.done) return viewResults();
-    if (name === 'revise') { mark('revise'); return arg ? viewCard(arg) : viewReviseIndex(); }
+    if (name === 'revise') { mark('revise'); return arg ? viewCard(decodeURIComponent(arg)) : viewReviseIndex(); }
     if (name === 'history') { mark('history'); return viewHistory(); }
     mark('home');
     return viewHome();
@@ -239,6 +450,11 @@
     }
     return true;
   }
+
+  const meter = (m, label) => (m.seen
+    ? [h('div', { class: 'meter ' + band(m.pct), role: 'img', 'aria-label': `${label || ''}${m.pct}% correct` }, h('span', { style: `width:${m.pct}%` })),
+       h('span', { class: 'meter-txt' }, `${m.pct}% of ${m.seen}`)]
+    : h('span', { class: 'meter-txt dim' }, 'Not practised yet'));
 
   /* ---------- Home ---------- */
   function daysToExam() {
@@ -255,32 +471,32 @@
     const best = mocks.length ? Math.max(...mocks.map(e => e.pct)) : null;
     const last = history[history.length - 1];
     const last5 = history.slice(-5);
-    const avg5 = last5.length ? Math.round(last5.reduce((a, e) => a + e.pct, 0) / last5.length) : null;
+    const avg5 = last5.length ? Math.round(sum(last5.map(e => e.pct)) / last5.length) : null;
     const weak = pickWeak();
-
     const stat = (label, value) => h('div', null, h('dt', null, label), h('dd', null, value));
+    const share = g => Math.round(100 * (g === 'gramatika' ? MOCK_GRAMMAR_SHARE : 1 - MOCK_GRAMMAR_SHARE));
 
-    const topicRows = GROUPS.map(g => {
-      const ts = TOPICS.filter(t => t.group === g.id);
-      return h('section', { class: 'group' },
-        h('h3', null, g.title),
-        h('ul', { class: 'topics' }, ts.map(t => {
-          const m = topicMastery(t.id);
-          const n = QUESTIONS.filter(q => q.topic === t.id).length;
-          return h('li', { class: 'topic' },
+    const groupSections = GROUPS.map(g => h('section', { class: 'grp', 'aria-labelledby': 'g-' + g.id },
+      h('h2', { id: 'g-' + g.id }, g.title, ' ', h('span', { class: 'en' }, `(${g.en})`)),
+      h('p', { class: 'fine' }, `About ${share(g.id)}% of a mock test.`),
+      areasOf(g.id).map(a => {
+        const m = mastery(q => q.area === a.id);
+        const topics = areaTopics(a.id).filter(t => QUESTIONS.filter(q => q.area === a.id && q.topic === t).length >= HOME_TOPIC_MIN);
+        return h('section', { class: 'area', 'aria-labelledby': 'a-' + a.id },
+          h('div', { class: 'area-head' },
             h('div', { class: 'topic-main' },
-              h('span', { class: 'topic-name' }, t.title),
-              h('span', { class: 'topic-sub' }, `${t.lessons} · ${n} questions`)),
-            h('div', { class: 'meter-wrap' },
-              m.seen
-                ? [h('div', { class: 'meter ' + band(m.pct), role: 'img', 'aria-label': `${m.pct}% correct` }, h('span', { style: `width:${m.pct}%` })),
-                   h('span', { class: 'meter-txt' }, `${m.pct}% of ${m.seen}`)]
-                : h('span', { class: 'meter-txt dim' }, 'Not practised yet')),
-            h('div', { class: 'topic-actions' },
-              h('button', { class: 'btn small', type: 'button', onclick: () => startSession('topic', pickTopic(t.id), 'Topic: ' + t.title) }, 'Practise'),
-              h('a', { class: 'btn small ghost', href: '#/revise/' + t.id }, 'Revise')));
-        })));
-    });
+              h('h3', { id: 'a-' + a.id }, a.title),
+              h('span', { class: 'topic-sub' }, `${a.desc} · ${m.n} items`)),
+            h('button', { class: 'btn small', type: 'button', onclick: () => startSession('area', pickArea(a.id), 'Area: ' + a.title) }, 'Practise', h('span', { class: 'sr-only' }, ' ' + a.title)),
+            h('div', { class: 'meter-wrap' }, meter(m, a.title + ': '))),
+          h('ul', { class: 'tlist' }, topics.map(t => {
+            const n = QUESTIONS.filter(q => q.area === a.id && q.topic === t).length;
+            return h('li', null,
+              h('a', { href: '#/revise/' + t }, topicTitle(t)),
+              h('span', { class: 'topic-sub' }, ` ${n} items`),
+              h('button', { class: 'btn tiny ghost', type: 'button', 'aria-label': `Practise ${topicTitle(t)} (${a.title})`, onclick: () => startSession('topic', pickTopic(t, a.id), `Topic: ${topicTitle(t)} · ${a.title}`) }, 'Practise'));
+          })));
+      })));
 
     mount(
       !storageOK && h('p', { class: 'banner' }, 'This browser is blocking saved data, so your scores will be lost when you close the page. Try a normal (non-private) window.'),
@@ -288,19 +504,17 @@
         h('h1', { tabindex: '-1' }, 'Lithuanian A1.1 practice'),
         countdown && h('p', { class: 'lede' }, countdown),
         h('div', { class: 'cta-row' },
-          h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('mock', pickMock(), 'Mock test') }, `Take a mock test (${Math.min(MOCK_SIZE, QUESTIONS.length)} questions)`),
-          h('button', { class: 'btn', type: 'button', disabled: !weak.length, onclick: () => startSession('weak', weak, 'Weak spots') }, 'Review weak spots')),
-        h('p', { class: 'fine' }, weak.length
-          ? `The mock test mixes every topic and shows no answers until the end. Weak spots picks ${Math.min(WEAK_SIZE, weak.length)} questions you got wrong before.`
-          : 'The mock test mixes every topic and shows no answers until the end. Weak spots unlocks after your first attempt.')),
+          h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('mock', pickMock(), 'Mock test') }, `Take a mock test (${MOCK_EXERCISES} exercises, ${MOCK_ITEMS} items)`),
+          h('button', { class: 'btn', type: 'button', disabled: !weak.length, onclick: () => startSession('weak', pagesFromItems(pickWeak()), 'Weak spots') }, 'Review weak spots')),
+        h('p', { class: 'fine' }, `The mock test is laid out like the workbook: short exercises with a Lithuanian instruction, about ${share('gramatika')}% grammar and ${share('zodynas')}% vocabulary, no answers until the end. `,
+          weak.length ? `Weak spots picks up to ${WEAK_SIZE} items you got wrong before.` : 'Weak spots unlocks after your first attempt.')),
       history.length > 0 && h('dl', { class: 'stats' },
         stat('Attempts', history.length),
         stat('Last score', last.pct + '%'),
         stat('Best mock test', best == null ? '–' : best + '%'),
         stat('Average of last 5', avg5 + '%')),
-      h('h2', null, 'Practise by topic'),
-      h('p', { class: 'fine' }, 'Practice mode tells you straight away whether you were right and why.'),
-      topicRows
+      h('p', { class: 'fine practise-note' }, 'Practice rounds tell you straight away whether you were right and why. Practise a whole area, or one topic inside it; topic names open the revision card.'),
+      groupSections
     );
   }
 
@@ -309,9 +523,9 @@
     mount(
       h('h1', { tabindex: '-1' }, 'Revise'),
       h('p', { class: 'lede' }, 'One card per topic, built from your lessons and the two cheatsheets.'),
-      GROUPS.map(g => h('section', { class: 'group' },
-        h('h3', null, g.title),
-        h('ul', { class: 'plain' }, TOPICS.filter(t => t.group === g.id).map(t =>
+      CHAPTERS.map(c => h('section', { class: 'group' },
+        h('h3', null, c.title),
+        h('ul', { class: 'plain' }, TOPICS.filter(t => t.chapter === c.id).map(t =>
           h('li', null, h('a', { href: '#/revise/' + t.id }, t.title), h('span', { class: 'topic-sub' }, ' ' + t.lessons))))))
     );
   }
@@ -319,12 +533,14 @@
   function viewCard(id) {
     const t = topicById[id];
     if (!t) return viewReviseIndex();
-    const m = topicMastery(id);
+    const m = mastery(q => q.topic === id);
     const i = TOPICS.indexOf(t);
+    const feeds = AREAS.filter(a => QUESTIONS.some(q => q.topic === id && q.area === a.id));
     mount(
       h('p', { class: 'crumb' }, h('a', { href: '#/revise' }, 'All topics')),
       h('h1', { tabindex: '-1' }, t.title),
       h('p', { class: 'topic-sub' }, `${t.lessons}${m.seen ? ` · you are at ${m.pct}% on this topic` : ''}`),
+      h('p', { class: 'feeds' }, 'Tested in: ', feeds.map((a, k) => [k ? ' · ' : '', h('span', { class: 'chip ' + a.group }, `${groupById[a.group].title}: ${a.title}`)])),
       h('div', { class: 'card prose', html: t.html }),
       h('div', { class: 'cta-row' },
         h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('topic', pickTopic(id), 'Topic: ' + t.title) }, 'Practise this topic')),
@@ -334,14 +550,7 @@
     );
   }
 
-  /* ---------- Test ---------- */
-  function promptNode(q) {
-    const parts = q.q.split('___');
-    const kids = [];
-    parts.forEach((p, i) => { kids.push(p); if (i < parts.length - 1) kids.push(h('span', { class: 'blank', 'aria-label': 'blank' })); });
-    return h('p', { class: 'prompt' }, kids);
-  }
-
+  /* ---------- Test: item widgets ---------- */
   function insertAt(inp, ch) {
     const s = inp.selectionStart == null ? inp.value.length : inp.selectionStart;
     const e = inp.selectionEnd == null ? s : inp.selectionEnd;
@@ -350,19 +559,54 @@
     inp.focus();
     inp.dispatchEvent(new Event('input'));
   }
+  const uid = () => Math.random().toString(36).slice(2, 9);
 
-  function widgetMcq(q, s, resp) {
-    const opts = s.orders[q.id] || (s.orders[q.id] = shuffle(q.options));
-    const name = 'o' + Math.random().toString(36).slice(2);
+  function blankPrompt(text, fill) {
+    const parts = text.split('___');
+    const kids = [];
+    parts.forEach((p, i) => { kids.push(p); if (i < parts.length - 1) kids.push(i === 0 && fill ? fill : h('span', { class: 'blank', 'aria-hidden': 'true' })); });
+    return kids;
+  }
+
+  function widgetChoice(q, page, s, resp, ctx) {
+    let opts;
+    if (q.type === 'pair') {
+      const rights = page.items.filter(x => x.type === 'pair').map(x => x.answer);
+      opts = page.pairOpts || (page.pairOpts = shuffle(rights.length >= 3 ? rights : q.pool));
+      const sel = h('select', { 'aria-label': `Item ${ctx.n}: ${q.q}`, lang: 'lt' }, h('option', { value: '' }, 'Choose…'), opts.map(r => h('option', { value: r }, r)));
+      if (resp) sel.value = resp;
+      const row = h('div', { class: 'mrow' }, h('span', { class: 'ml', lang: 'lt' }, q.q), sel);
+      return {
+        node: row,
+        get: () => sel.value || null,
+        lock: () => { sel.disabled = true; row.classList.add(sel.value === q.answer ? 'is-right' : 'is-wrong'); },
+        focus: () => sel.focus(),
+        onChange: fn => sel.addEventListener('change', fn)
+      };
+    }
+    opts = q.fixedOrder ? q.options : (s.orders[q.id] || (s.orders[q.id] = shuffle(q.options)));
+    const name = 'r' + uid();
     const inputs = [];
-    const node = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Choose an answer' }, opts.map(o => {
+    let blank = null;
+    let prompt = null;
+    if (q.type === 'choose') {
+      blank = h('span', { class: 'blank chosen', 'aria-hidden': 'true' });
+      prompt = h('p', { class: 'iprompt', lang: 'lt' }, blankPrompt(q.q, blank));
+    } else if (q.q) {
+      prompt = h('p', { class: 'iprompt', lang: q.type === 'tf' ? 'lt' : null }, q.q);
+    }
+    const showBlank = () => { if (blank) { const c = inputs.find(i => i.checked); blank.textContent = c ? c.value : ''; } };
+    const row = q.type !== 'mcq';
+    const group = h('div', { class: 'opts' + (row ? ' row' : ''), role: 'radiogroup', 'aria-label': `Item ${ctx.n}${q.type === 'odd' ? ': which word does not belong?' : ''}` }, opts.map(o => {
       const inp = h('input', { type: 'radio', name, value: o });
       if (resp === o) inp.checked = true;
       inputs.push(inp);
-      return h('label', { class: 'opt' }, inp, h('span', null, o));
+      inp.addEventListener('change', showBlank);
+      return h('label', { class: 'opt', lang: q.type === 'mcq' ? null : 'lt' }, inp, h('span', null, o));
     }));
+    showBlank();
     return {
-      node,
+      node: [prompt, group],
       get: () => { const c = inputs.find(i => i.checked); return c ? c.value : null; },
       lock: () => inputs.forEach(i => {
         i.disabled = true;
@@ -374,25 +618,35 @@
     };
   }
 
-  function widgetFill(q, resp, onEnter) {
-    const inp = h('input', { type: 'text', class: 'fill', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', lang: 'lt', 'aria-label': 'Your answer' });
+  function clueHint(q) {
+    const a = q.answers[0];
+    const words = a.split(' ');
+    return words.length > 1 ? `(${words.length} words)` : `(${a.length} letters)`;
+  }
+
+  function widgetText(q, page, resp, ctx) {
+    const inp = h('input', {
+      type: 'text', class: 'fill', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', lang: 'lt',
+      'aria-label': `Item ${ctx.n}: your answer`, size: q.strict ? 3 : 12
+    });
     inp.value = resp || '';
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } });
-    const keys = h('div', { class: 'dia', role: 'group', 'aria-label': 'Lithuanian letters' },
-      'ąčęėįšųūž'.split('').map(ch => h('button', {
-        type: 'button', class: 'key', 'aria-label': 'Insert ' + ch,
-        onmousedown: e => e.preventDefault(), onclick: () => insertAt(inp, ch)
-      }, ch)));
+    inp.addEventListener('focus', () => { page.lastInput = inp; });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.onEnter(inp); } });
+    const inline = q.q.includes('___');
+    const prompt = inline
+      ? h('p', { class: 'iprompt' }, blankPrompt(q.q, inp))
+      : [h('p', { class: 'iprompt' }, q.q, q.type === 'clue' && [' ', h('span', { class: 'hint-len' }, clueHint(q))]), inp];
     return {
-      node: h('div', { class: 'fillwrap' }, inp, keys),
+      node: h('div', { class: 'textitem' + (inline ? ' inline' : '') }, prompt),
+      input: inp,
       get: () => (inp.value.trim() ? inp.value.trim() : null),
-      lock: () => { inp.readOnly = true; keys.querySelectorAll('button').forEach(b => { b.disabled = true; }); },
+      lock: res => { inp.readOnly = true; inp.classList.add(res && res.ok ? 'is-right' : 'is-wrong'); },
       focus: () => inp.focus(),
       onChange: fn => inp.addEventListener('input', fn)
     };
   }
 
-  function widgetOrder(q, s, resp) {
+  function widgetOrder(q, s, resp, ctx) {
     const words = q.answers[0].replace(/[.!?]+$/, '').split(' ');
     let tiles = s.orders[q.id];
     if (!tiles) {
@@ -406,138 +660,194 @@
       resp.forEach(w => { const i = tiles.findIndex((t, k) => t === w && !used.has(k)); if (i >= 0) { used.add(i); placed.push(i); } });
     }
     let locked = false;
-    const line = h('div', { class: 'line', 'aria-label': 'Your sentence' });
-    const bank = h('div', { class: 'bank', 'aria-label': 'Word bank' });
+    const line = h('div', { class: 'line', role: 'group', 'aria-label': `Item ${ctx.n}: your sentence` });
+    const bank = h('div', { class: 'bank', role: 'group', 'aria-label': `Item ${ctx.n}: word bank` });
     const listeners = [];
     function draw(focus) {
-      line.replaceChildren(...placed.map(i => h('button', { type: 'button', class: 'tile placed', onclick: () => { if (locked) return; placed = placed.filter(x => x !== i); draw('line'); } }, tiles[i])));
+      line.replaceChildren(...placed.map(i => h('button', { type: 'button', class: 'tile placed', lang: 'lt', onclick: () => { if (locked) return; placed = placed.filter(x => x !== i); draw('line'); } }, tiles[i])));
       if (!placed.length) line.append(h('span', { class: 'hint' }, 'Tap the words to build the sentence'));
       bank.replaceChildren(...tiles.map((t, i) => placed.includes(i)
         ? h('span', { class: 'tile ghost', 'aria-hidden': 'true' }, t)
-        : h('button', { type: 'button', class: 'tile', onclick: () => { if (locked) return; placed.push(i); draw('bank'); } }, t)));
+        : h('button', { type: 'button', class: 'tile', lang: 'lt', onclick: () => { if (locked) return; placed.push(i); draw('bank'); } }, t)));
       if (focus === 'bank') { const b = bank.querySelector('button'); if (b) b.focus(); }
       if (focus === 'line') { const b = line.querySelector('button') || bank.querySelector('button'); if (b) b.focus(); }
       listeners.forEach(fn => fn());
     }
     draw();
     return {
-      node: h('div', { class: 'order' }, line, bank,
-        h('button', { type: 'button', class: 'btn small ghost', onclick: () => { if (locked) return; placed = []; draw('bank'); } }, 'Clear')),
+      node: [h('p', { class: 'iprompt' }, q.q.replace(/^Build the sentence: /, '')), h('div', { class: 'order' }, line, bank,
+        h('button', { type: 'button', class: 'btn tiny ghost', onclick: () => { if (locked) return; placed = []; draw('bank'); } }, 'Clear'))],
       get: () => (placed.length ? placed.map(i => tiles[i]) : null),
       full: () => placed.length === tiles.length,
-      lock: () => { locked = true; line.classList.add('locked'); },
+      lock: res => { locked = true; line.classList.add('locked', res && res.ok ? 'is-right' : 'is-wrong'); },
       focus: () => { const b = bank.querySelector('button'); if (b) b.focus(); },
       onChange: fn => listeners.push(fn)
     };
   }
 
-  function widgetMatch(q, s, resp) {
+  function widgetMatch(q, s, resp, ctx) {
     const rights = s.orders[q.id] || (s.orders[q.id] = shuffle(q.pairs.map(p => p[1])));
     const selects = q.pairs.map((p, i) => {
-      const sel = h('select', { 'aria-label': 'Meaning of ' + p[0] }, h('option', { value: '' }, 'Choose…'), rights.map(r => h('option', { value: r }, r)));
+      const sel = h('select', { 'aria-label': `Item ${ctx.n}: ${p[0]}` }, h('option', { value: '' }, 'Choose…'), rights.map(r => h('option', { value: r }, r)));
       if (resp && resp[i]) sel.value = resp[i];
       return sel;
     });
-    const rows = q.pairs.map((p, i) => h('div', { class: 'mrow' }, h('span', { class: 'ml' }, p[0]), selects[i]));
+    const rows = q.pairs.map((p, i) => h('div', { class: 'mrow' }, h('span', { class: 'ml', lang: 'lt' }, p[0]), selects[i]));
     return {
-      node: h('div', { class: 'match' }, rows),
+      node: [h('p', { class: 'iprompt' }, q.q), h('div', { class: 'match' }, rows)],
       get: () => (selects.some(x => x.value) ? selects.map(x => x.value) : null),
       full: () => selects.every(x => x.value),
       lock: () => selects.forEach((sel, i) => {
         sel.disabled = true;
         const ok = sel.value === q.pairs[i][1];
         rows[i].classList.add(ok ? 'is-right' : 'is-wrong');
-        if (!ok) rows[i].append(h('span', { class: 'fix' }, 'Correct: ' + q.pairs[i][1]));
       }),
       focus: () => selects[0].focus(),
       onChange: fn => selects.forEach(x => x.addEventListener('change', fn))
     };
   }
 
-  function buildWidget(q, s, resp, onEnter) {
-    if (q.type === 'mcq') return widgetMcq(q, s, resp);
-    if (q.type === 'fill') return widgetFill(q, resp, onEnter);
-    if (q.type === 'order') return widgetOrder(q, s, resp);
-    return widgetMatch(q, s, resp);
+  function buildWidget(q, page, s, resp, ctx) {
+    if (CHOICE_TYPES.has(q.type)) return widgetChoice(q, page, s, resp, ctx);
+    if (TEXT_TYPES.has(q.type)) return widgetText(q, page, resp, ctx);
+    if (q.type === 'order') return widgetOrder(q, s, resp, ctx);
+    return widgetMatch(q, s, resp, ctx);
   }
+  const isAnswered = w => (w.full ? w.full() : w.get() != null);
 
+  /* ---------- Test: page view ---------- */
   function viewTest() {
     const s = session;
-    const q = s.queue[s.idx];
-    const prior = s.instant ? null : s.answers[q.id];
-    const isLast = s.idx === s.queue.length - 1;
+    const page = s.pages[s.idx];
+    const isLast = s.idx === s.pages.length - 1;
     let checked = false;
 
     const msg = h('p', { class: 'msg', role: 'status' });
-    const fbSlot = h('div', { class: 'fb-slot', 'aria-live': 'polite' });
     const actions = h('div', { class: 'actions' });
-    let widget;
+    const fbSlots = page.items.map(() => h('div', { class: 'fb-slot' }));
+    const widgets = [];
 
-    const left = (() => {
-      if (s.mode !== 'retry') return null;
-      return new Set(s.queue.slice(s.idx).map(x => x.id)).size;
-    })();
+    const answeredTotal = () => s.uniq.filter(q => s.answers[q.id]).length;
+    const left = s.mode === 'retry' ? s.uniq.filter(q => !s.right[q.id]).length : 0;
     const progressText = s.mode === 'retry'
-      ? `${left} to get right`
-      : `Question ${s.idx + 1} of ${s.queue.length}`;
+      ? `${plural(left, 'item')} to get right`
+      : s.mode === 'mock'
+        ? `Exercise ${s.idx + 1} of ${s.pages.length} · ${answeredTotal()} of ${s.uniq.length} items answered`
+        : `Page ${s.idx + 1} of ${s.pages.length}`;
     const progressPct = s.mode === 'retry'
       ? Math.round(100 * (1 - left / Math.max(1, s.uniq.length)))
-      : Math.round(100 * s.idx / s.queue.length);
+      : Math.round(100 * s.idx / s.pages.length);
 
     function saveCurrent() {
       if (s.mode !== 'mock') return;
-      const r = widget.get();
-      if (r == null) delete s.answers[q.id]; else s.answers[q.id] = { response: r };
+      page.items.forEach((q, i) => {
+        const r = widgets[i].get();
+        if (r == null) delete s.answers[q.id]; else s.answers[q.id] = { response: r };
+      });
     }
     function go(to) { saveCurrent(); s.idx = to; viewTest(); }
 
-    function submitInstant() {
+    function onEnter(inp) {
+      const inputs = widgets.map(w => w.input).filter(Boolean);
+      const k = inputs.indexOf(inp);
+      if (k >= 0 && k < inputs.length - 1) inputs[k + 1].focus();
+      else if (s.instant) checkPage(); else nextExam();
+    }
+
+    function checkPage() {
       if (checked) return;
-      const r = widget.get();
-      const ready = widget.full ? widget.full() : r != null;
-      if (r == null || !ready) { msg.textContent = q.type === 'order' ? 'Use every word first.' : q.type === 'match' ? 'Match every item first.' : q.type === 'fill' ? 'Type your answer first.' : 'Choose an answer first.'; return; }
+      const missing = widgets.findIndex(w => !isAnswered(w));
+      if (missing >= 0) {
+        const n = widgets.filter(w => !isAnswered(w)).length;
+        msg.textContent = `Answer every item first (${n} left). Word-order items need every word.`;
+        widgets[missing].focus();
+        return;
+      }
       msg.textContent = '';
       checked = true;
-      const res = check(q, r);
-      if (!(q.id in s.first)) { s.first[q.id] = res.ok; s.firstResp[q.id] = r; recordFirst(q, res.ok); }
-      else recordLater(q, res.ok);
-      s.answers[q.id] = { response: r };
+      const wrong = [];
+      page.items.forEach((q, i) => {
+        const r = widgets[i].get();
+        const res = check(q, r);
+        if (!(q.id in s.first)) { s.first[q.id] = res.ok; s.firstResp[q.id] = r; recordFirst(q, res.ok); }
+        else recordLater(q, res.ok);
+        s.right[q.id] = res.ok;
+        s.answers[q.id] = { response: r };
+        widgets[i].lock(res);
+        fbSlots[i].replaceChildren(feedback(q, r, res));
+        if (!res.ok) wrong.push(q);
+      });
       saveAll();
-      if (!res.ok && s.mode === 'retry' && (s.tries[q.id] || 0) < 2) { s.tries[q.id] = (s.tries[q.id] || 0) + 1; s.queue.push(q); }
-      widget.lock();
-      fbSlot.replaceChildren(feedback(q, r, res));
-      announce(res.ok ? 'Correct.' : 'Not quite.');
-      actions.replaceChildren(h('button', { class: 'btn primary', type: 'button', id: 'next', onclick: () => { s.idx++; if (s.idx >= s.queue.length) finish(); else viewTest(); } },
-        s.idx + 1 >= s.queue.length ? 'See results' : 'Next question'));
+      if (s.mode === 'retry' && wrong.length) s.pages.push(...pagesFromItems(wrong));
+      const ok = page.items.length - wrong.length;
+      const summary = `${ok} of ${page.items.length} right on this page.`;
+      announce(summary);
+      const last = s.idx + 1 >= s.pages.length;
+      actions.replaceChildren(
+        h('p', { class: 'page-score' }, summary, s.mode === 'retry' && wrong.length ? ' The ones you missed come back later.' : ''),
+        h('button', { class: 'btn primary', type: 'button', id: 'next', onclick: () => { s.idx++; if (s.idx >= s.pages.length) finish(); else viewTest(); } },
+          last ? 'See results' : 'Next page'));
       const nb = document.getElementById('next'); if (nb) nb.focus();
     }
 
     function nextExam() {
       saveCurrent();
       if (isLast) {
-        const unanswered = s.queue.filter(x => !s.answers[x.id]).length;
-        if (unanswered && !confirm(`You left ${unanswered} question${unanswered > 1 ? 's' : ''} unanswered. Finish anyway?`)) return;
+        const unanswered = s.uniq.filter(x => !s.answers[x.id]).length;
+        if (unanswered && !confirm(`You left ${plural(unanswered, 'item')} unanswered. Finish anyway?`)) return;
         finish();
       } else { s.idx++; viewTest(); }
     }
 
-    widget = buildWidget(q, s, prior && prior.response, s.instant ? submitInstant : nextExam);
-    if (widget.onChange) widget.onChange(() => { msg.textContent = ''; });
+    const hasText = page.items.some(q => TEXT_TYPES.has(q.type));
+    const list = h('ol', { class: 'items' }, page.items.map((q, i) => {
+      const prior = s.instant ? null : s.answers[q.id];
+      const w = buildWidget(q, page, s, prior && prior.response, { n: i + 1, onEnter });
+      widgets.push(w);
+      if (w.onChange) w.onChange(() => { msg.textContent = ''; });
+      return h('li', { class: 'item t-' + q.type, 'data-qid': q.id },
+        s.instant && h('p', { class: 'qtopic' }, `${groupById[q.group].title} · ${areaTitle(q.area)} · ${topicTitle(q.topic)}`),
+        w.node, fbSlots[i]);
+    }));
+
+    const keys = hasText && h('div', { class: 'dia', role: 'group', 'aria-label': 'Lithuanian letters: insert into the last answer box you used' },
+      'ąčęėįšųūž'.split('').map(ch => h('button', {
+        type: 'button', class: 'key', 'aria-label': 'Insert ' + ch,
+        onmousedown: e => e.preventDefault(),
+        onclick: () => {
+          const target = page.lastInput && document.contains(page.lastInput) && !page.lastInput.readOnly ? page.lastInput : widgets.map(w => w.input).find(x => x && !x.readOnly);
+          if (target) insertAt(target, ch);
+        }
+      }, ch)));
+
+    if (keys) {
+      // The letter keys sit under whichever answer box is in use, so they stay next to it on a phone.
+      const place = inp => { const li = inp.closest('li.item'); if (li && keys.parentNode !== li) li.insertBefore(keys, li.querySelector('.fb-slot')); };
+      const inputs = widgets.map(w => w.input).filter(Boolean);
+      inputs.forEach(inp => inp.addEventListener('focus', () => place(inp)));
+      place(inputs[0]);
+    }
 
     if (s.instant) {
-      actions.append(h('button', { class: 'btn primary', type: 'button', onclick: submitInstant }, 'Check answer'));
+      actions.append(h('button', { class: 'btn primary', type: 'button', onclick: checkPage }, 'Check answers'));
     } else {
       actions.append(
         h('button', { class: 'btn ghost', type: 'button', disabled: s.idx === 0, onclick: () => go(s.idx - 1) }, 'Previous'),
-        h('button', { class: 'btn primary', type: 'button', onclick: nextExam }, isLast ? 'Finish and see score' : 'Next'));
+        h('button', { class: 'btn primary', type: 'button', onclick: nextExam }, isLast ? 'Finish and see score' : 'Next exercise'));
     }
 
-    const dots = !s.instant && h('ol', { class: 'dots', 'aria-label': 'Jump to question' }, s.queue.map((x, i) =>
-      h('li', null, h('button', {
-        type: 'button', class: 'dot' + (i === s.idx ? ' current' : '') + (s.answers[x.id] ? ' done' : ''),
-        'aria-label': `Question ${i + 1}${s.answers[x.id] ? ', answered' : ', not answered'}`, 'aria-current': i === s.idx ? 'step' : null,
+    const dots = !s.instant && h('ol', { class: 'dots', 'aria-label': 'Jump to exercise' }, s.pages.map((p, i) => {
+      const n = p.items.filter(q => s.answers[q.id]).length;
+      const state = n === 0 ? 'not started' : n === p.items.length ? 'all answered' : `${n} of ${p.items.length} answered`;
+      return h('li', null, h('button', {
+        type: 'button', class: 'dot' + (i === s.idx ? ' current' : '') + (n === p.items.length ? ' done' : n ? ' part' : ''),
+        'aria-label': `Exercise ${i + 1}, ${state}`, 'aria-current': i === s.idx ? 'step' : null,
         onclick: () => go(i)
-      }, String(i + 1)))));
+      }, String(i + 1)));
+    }));
+
+    const text = page.text && h('div', { class: 'reading', lang: 'lt' }, page.text);
+    const bank = page.bank && h('p', { class: 'wbank', lang: 'lt' }, page.bank.map(w => h('span', null, w)));
 
     mount(
       h('div', { class: 'test-top' },
@@ -546,26 +856,39 @@
       h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(progressPct), 'aria-label': 'Progress' }, h('span', { style: `width:${progressPct}%` })),
       h('p', { class: 'progress-txt' }, progressText),
       dots,
-      h('section', { class: 'qcard' },
-        s.instant && h('p', { class: 'qtopic' }, topicTitle(q.topic)),
-        h('h1', { class: 'sr-only', tabindex: '-1' }, progressText),
-        promptNode(q),
-        widget.node,
-        msg),
-      fbSlot,
+      h('section', { class: 'exercise', 'aria-labelledby': 'ex-h' },
+        h('p', { class: 'ex-no', lang: 'lt' }, `${s.idx + 1} pratimas`, h('span', { class: 'sr-only' }, ' (exercise)')),
+        h('h1', { class: 'ex-h', id: 'ex-h', tabindex: '-1', lang: 'lt' }, page.instr),
+        h('p', { class: 'gloss' }, page.gloss),
+        text, bank, list, msg),
       actions
     );
-    setTimeout(() => { if (widget.focus && q.type !== 'order') widget.focus(); }, 0);
+    const first = widgets.find(w => !isAnswered(w)) || widgets[0];
+    setTimeout(() => {
+      if (first && first.input) first.input.focus({ preventScroll: true });
+      else { const hd = document.getElementById('ex-h'); if (hd) hd.focus({ preventScroll: true }); }
+    }, 0);
+  }
+
+  function revisePara(q, newTab) {
+    return h('p', { class: 'rev' }, 'Revise: ', h('a', { href: '#/revise/' + q.topic, target: newTab ? '_blank' : null, rel: newTab ? 'noopener' : null },
+      topicTitle(q.topic) + (newTab ? ' (opens in a new tab)' : '')));
   }
 
   function feedback(q, resp, res) {
-    return h('div', { class: 'fb ' + (res.ok ? 'ok' : 'bad') },
-      h('p', { class: 'fb-h' }, res.ok ? 'Correct.' : 'Not quite.'),
-      !res.ok && h('p', null, 'You answered: ', h('em', null, showResponse(q, resp))),
-      !res.ok && h('div', { class: 'ans' }, 'Correct answer: ', correctNode(q)),
+    if (res.ok) {
+      return h('div', { class: 'fb ok' },
+        h('p', { class: 'fb-h' }, h('span', { 'aria-hidden': 'true' }, '✓ '), 'Correct.'),
+        res.note && h('p', { class: 'note' }, res.note),
+        h('details', null, h('summary', null, 'Why'), h('p', { class: 'why', html: q.why })));
+    }
+    return h('div', { class: 'fb bad' },
+      h('p', { class: 'fb-h' }, h('span', { 'aria-hidden': 'true' }, '✗ '), 'Not quite.'),
+      h('p', null, 'You answered: ', h('em', { lang: 'lt' }, showResponse(q, resp))),
+      h('div', { class: 'ans' }, 'Correct answer: ', correctNode(q)),
       res.note && h('p', { class: 'note' }, res.note),
       h('p', { class: 'why', html: q.why }),
-      !res.ok && h('p', null, 'Revise: ', h('a', { href: '#/revise/' + q.topic, target: '_blank', rel: 'noopener' }, topicTitle(q.topic) + ' (opens in a new tab)')));
+      revisePara(q, true));
   }
 
   /* ---------- Results ---------- */
@@ -582,9 +905,9 @@
       const d = r.pct - r.prevMock.pct;
       compare = d === 0 ? `Same as your previous mock test (${r.prevMock.pct}%).` : `${d > 0 ? 'Up' : 'Down'} ${Math.abs(d)} points from your previous mock test (${r.prevMock.pct}%).`;
     }
-    const headline = r.pct >= 85 ? 'Strong result.' : r.pct >= 70 ? 'Solid, with a few gaps to close.' : r.pct >= 50 ? 'Getting there. Revise the topics below, then try again.' : 'Start with the topics below, then retry the questions you missed.';
-
+    const headline = r.pct >= 85 ? 'Strong result.' : r.pct >= 70 ? 'Solid, with a few gaps to close.' : r.pct >= 50 ? 'Getting there. Revise the topics below, then try again.' : 'Start with the topics below, then retry the items you missed.';
     const missed = r.missed.map(id => qById[id]).filter(Boolean);
+    const reading = groupReading(r.byGroup, r.byArea);
 
     mount(
       h('section', { class: 'result-head' },
@@ -593,9 +916,13 @@
           h('h1', { tabindex: '-1' }, `${r.correct} out of ${r.total}`),
           h('p', { class: 'lede' }, headline),
           compare && h('p', { class: 'fine' }, compare),
-          h('p', { class: 'fine' }, `${r.label} · ${fmtTime(r.secs)}`))),
+          h('p', { class: 'fine' }, `${r.label} · ${fmtTime(r.secs)}${s.mode === 'retry' ? ' · scored on your first try at each item' : ''}`))),
+      h('section', { class: 'card groups', 'aria-labelledby': 'grp-h' },
+        h('h2', { id: 'grp-h' }, 'Žodynas and Gramatika'),
+        groupBars(r.byGroup),
+        verdict(reading, { missed: r.missed })),
       h('div', { class: 'cta-row' },
-        missed.length > 0 && h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('retry', pickRetry(r), 'Retry: missed questions') }, 'Practise the questions I missed'),
+        missed.length > 0 && h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('retry', pickRetry(r), 'Retry: missed items') }, 'Practise the items I missed'),
         h('button', { class: 'btn', type: 'button', onclick: () => { session = null; location.hash = '#/'; } }, 'Back to home')),
       weakTopics.length > 0 && h('section', null,
         h('h2', null, 'Topics to revise'),
@@ -611,42 +938,74 @@
   }
 
   function reviewItem(q, resp, open) {
+    const src = q.ex && exById[q.ex];
     return h('details', { class: 'review', open: open ? true : null },
-      h('summary', null, q.q.replace(/___/g, '____')),
-      h('p', null, 'You answered: ', h('em', null, showResponse(q, resp))),
+      h('summary', null, h('span', { lang: 'lt' }, promptText(q)), h('span', { class: 'chip ' + q.group }, groupById[q.group].title)),
+      src && h('p', { class: 'fine' }, h('span', { lang: 'lt' }, src.instr), ` (${src.gloss})`),
+      h('p', null, 'You answered: ', h('em', { lang: 'lt' }, showResponse(q, resp))),
       h('div', { class: 'ans' }, 'Correct answer: ', correctNode(q)),
       h('p', { class: 'why', html: q.why }),
-      h('p', null, 'Revise: ', h('a', { href: '#/revise/' + q.topic }, topicTitle(q.topic))));
+      revisePara(q, false));
   }
 
   /* ---------- History ---------- */
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  function marker(kind, cx, cy, title) {
+    const t = title ? `<title>${esc(title)}</title>` : '';
+    if (kind === 'zodynas') return `<rect class="mk-z" x="${(cx - 4).toFixed(1)}" y="${(cy - 4).toFixed(1)}" width="8" height="8">${t}</rect>`;
+    if (kind === 'gramatika') return `<path class="mk-g" d="M${cx.toFixed(1)} ${(cy - 5).toFixed(1)} l5 8.5 h-10 z">${t}</path>`;
+    if (kind === 'prac') return `<circle class="mk-p" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4">${t}</circle>`;
+    return `<circle class="mk-o" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5">${t}</circle>`;
+  }
   function chartSvg(entries) {
-    const W = 480, H = 280, L = 44, R = 14, T = 14, B = 32;
+    const W = 360, H = 230, L = 38, R = 12, T = 12, B = 26;
     const x = i => (entries.length === 1 ? L + (W - L - R) / 2 : L + ((W - L - R) * i) / (entries.length - 1));
     const y = p => T + (H - T - B) * (1 - p / 100);
     let g = '';
-    [0, 25, 50, 75, 100].forEach(v => { g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ylab" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`; });
-    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const mockPts = entries.map((e, i) => ({ e, i })).filter(o => o.e.mode === 'mock');
-    const line = mockPts.length > 1 ? `<polyline class="line-mock" points="${mockPts.map(o => `${x(o.i).toFixed(1)},${y(o.e.pct).toFixed(1)}`).join(' ')}"/>` : '';
-    const step = Math.ceil(entries.length / 12);
-    let dots = '', xl = '';
+    [0, 25, 50, 75, 100].forEach(v => { g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ylab" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`; });
+    const mocks = entries.map((e, i) => ({ e, i })).filter(o => o.e.mode === 'mock');
+    const gp = (e, gid) => (e.byGroup && e.byGroup[gid] && e.byGroup[gid][1] ? pct(e.byGroup[gid][0], e.byGroup[gid][1]) : null);
+    const poly = (cls, val) => {
+      const pts = mocks.map(o => ({ i: o.i, v: val(o.e) })).filter(o => o.v != null);
+      return pts.length > 1 ? `<polyline class="${cls}" points="${pts.map(o => `${x(o.i).toFixed(1)},${y(o.v).toFixed(1)}`).join(' ')}"/>` : '';
+    };
+    let lines = poly('ln-z', e => gp(e, 'zodynas')) + poly('ln-g', e => gp(e, 'gramatika')) + poly('ln-o', e => e.pct);
+    let dots = '';
     entries.forEach((e, i) => {
-      const cls = e.mode === 'mock' ? 'pt-mock' : 'pt-prac';
-      dots += `<circle class="${cls}" cx="${x(i).toFixed(1)}" cy="${y(e.pct).toFixed(1)}" r="${e.mode === 'mock' ? 5 : 4}"><title>${fmtDate(e.t)}: ${e.pct}% (${esc(e.label)})</title></circle>`;
-      if (i % step === 0 || i === entries.length - 1) xl += `<text class="xlab" x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`;
+      if (e.mode !== 'mock') { dots += marker('prac', x(i), y(e.pct), `${fmtDate(e.t)}: ${e.pct}% (${e.label})`); return; }
+      ['zodynas', 'gramatika'].forEach(gid => { const v = gp(e, gid); if (v != null) dots += marker(gid, x(i), y(v), `${fmtDate(e.t)}: ${groupById[gid].title} ${v}%`); });
+      dots += marker('overall', x(i), y(e.pct), `${fmtDate(e.t)}: mock test ${e.pct}% overall`);
     });
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of your scores over ${entries.length} attempts"><title>Scores over time</title>${g}${line}${dots}${xl}</svg>`;
+    const step = Math.ceil(entries.length / 8);
+    let xl = '';
+    entries.forEach((e, i) => { if (i % step === 0 || i === entries.length - 1) xl += `<text class="xlab" x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`; });
+    const last = mocks[mocks.length - 1];
+    const desc = last ? `Latest mock test: ${last.e.pct}% overall, Žodynas ${gp(last.e, 'zodynas')}%, Gramatika ${gp(last.e, 'gramatika')}%.` : 'No mock tests yet, only practice rounds.';
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart of ${entries.length} attempts. ${esc(desc)}"><title>Scores over time</title>${g}${lines}${dots}${xl}</svg>`;
   }
+  const legendSwatch = (cls, mk) => `<svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true">${cls ? `<line class="${cls}" x1="1" x2="33" y1="7" y2="7"/>` : ''}${marker(mk, 17, 7)}</svg>`;
 
   function download(name, text) {
     const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
     document.body.append(a); a.click(); a.remove();
   }
 
+  function combined(entries) {
+    const out = { byGroup: {}, byArea: {} };
+    entries.forEach(e => ['byGroup', 'byArea'].forEach(k => Object.entries(e[k] || {}).forEach(([id, v]) => {
+      const t = out[k][id] || (out[k][id] = [0, 0]); t[0] += v[0]; t[1] += v[1];
+    })));
+    return out;
+  }
+
   function viewHistory() {
     const rows = history.slice().reverse();
-    const topicRows = TOPICS.map(t => ({ t, m: topicMastery(t.id) })).filter(o => o.m.seen).sort((a, b) => a.m.pct - b.m.pct);
+    const all = combined(history);
+    const longReading = groupReading(all.byGroup, all.byArea);
+    const gcell = (e, gid) => {
+      const v = e.byGroup && e.byGroup[gid];
+      return v && v[1] ? `${v[0]}/${v[1]}` : '–';
+    };
 
     const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr-only', id: 'imp', onchange: ev => {
       const f = ev.target.files[0]; if (!f) return;
@@ -655,12 +1014,14 @@
         try {
           const d = JSON.parse(rd.result);
           if (!Array.isArray(d.history) || typeof d.stats !== 'object') throw new Error('bad');
+          if (d.version !== 2) { alert('That backup is from the first version of this site. Its scores have no Žodynas / Gramatika data, so v2 starts fresh instead.'); return; }
           if (!confirm(`Replace your current data with this file (${d.history.length} attempts)?`)) return;
           history = d.history; stats = d.stats; if (d.settings) settings = Object.assign(settings, d.settings);
           saveAll(); viewHistory(); announce('Imported.');
         } catch (e) { alert('That file does not look like an export from this site.'); }
       };
       rd.readAsText(f);
+      ev.target.value = '';
     } });
 
     mount(
@@ -669,34 +1030,51 @@
         ? h('p', { class: 'lede' }, 'No attempts yet. Take a mock test and your scores will appear here.')
         : [
           h('div', { class: 'card chart', html: chartSvg(history) }),
-          h('p', { class: 'fine legend' }, h('span', { class: 'key-mock' }, 'Filled: mock tests (joined by a line)'), '  ', h('span', { class: 'key-prac' }, 'Hollow: practice rounds')),
+          h('ul', { class: 'legend fine' },
+            h('li', { html: legendSwatch('ln-o', 'overall') + ' Mock test, overall' }),
+            h('li', { html: legendSwatch('ln-z', 'zodynas') + ' Mock test, Žodynas' }),
+            h('li', { html: legendSwatch('ln-g', 'gramatika') + ' Mock test, Gramatika' }),
+            h('li', { html: legendSwatch(null, 'prac') + ' Practice round (overall, not joined)' })),
+          h('section', { class: 'card groups', 'aria-labelledby': 'lt-h' },
+            h('h2', { id: 'lt-h' }, 'Where am I weaker? All attempts combined'),
+            h('p', { class: 'fine' }, `Every first-try answer from ${plural(history.length, 'attempt')} (${sum(Object.values(all.byGroup).map(v => v[1]))} answers), so it is steadier than a single test.`),
+            groupBars(all.byGroup),
+            verdict(longReading, { longTerm: true })),
+          h('h2', null, 'All attempts'),
           h('div', { class: 'scroll' }, h('table', { class: 'tbl wide' },
-            h('thead', null, h('tr', null, ['#', 'When', 'Type', 'Score', '%', 'Time', 'Missed topics'].map(c => h('th', null, c)))),
+            h('thead', null, h('tr', null, ['#', 'When', 'Type', 'Score', '%', 'Žodynas', 'Gramatika', 'Time', 'Missed topics'].map(c => h('th', { scope: 'col' }, c)))),
             h('tbody', null, rows.map(e => {
               const idx = history.indexOf(e) + 1;
               const miss = Object.entries(e.byTopic || {}).filter(([, v]) => v[0] < v[1]).map(([t]) => topicTitle(t));
               return h('tr', null,
                 h('td', null, idx), h('td', null, fmtDate(e.t)), h('td', null, e.label || e.mode),
                 h('td', null, `${e.correct}/${e.total}`), h('td', null, h('strong', { class: 'pc ' + band(e.pct) }, e.pct + '%')),
+                h('td', null, gcell(e, 'zodynas')), h('td', null, gcell(e, 'gramatika')),
                 h('td', null, fmtTime(e.secs || 0)),
                 h('td', null, miss.length ? miss.slice(0, 3).join(', ') + (miss.length > 3 ? ` +${miss.length - 3}` : '') : 'None'));
             })))),
-          h('h2', null, 'Topic accuracy, all attempts'),
-          h('ul', { class: 'topics' }, topicRows.map(({ t, m }) => h('li', { class: 'topic' },
-            h('div', { class: 'topic-main' }, h('span', { class: 'topic-name' }, t.title), h('span', { class: 'topic-sub' }, `${m.correct} of ${m.seen} answers right`)),
-            h('div', { class: 'meter-wrap' }, h('div', { class: 'meter ' + band(m.pct), role: 'img', 'aria-label': `${m.pct}%` }, h('span', { style: `width:${m.pct}%` })), h('span', { class: 'meter-txt' }, m.pct + '%')),
-            h('div', { class: 'topic-actions' }, h('a', { class: 'btn small ghost', href: '#/revise/' + t.id }, 'Revise')))))
+          h('h2', null, 'Area accuracy, all attempts'),
+          GROUPS.map(g => {
+            const list = areasOf(g.id).map(a => ({ a, v: all.byArea[a.id] })).filter(o => o.v && o.v[1]);
+            if (!list.length) return null;
+            return h('section', null,
+              h('h3', null, groupName(g.id)),
+              h('ul', { class: 'topics' }, list.sort((x, y) => pct(x.v[0], x.v[1]) - pct(y.v[0], y.v[1])).map(({ a, v }) => h('li', { class: 'topic' },
+                h('div', { class: 'topic-main' }, h('span', { class: 'topic-name' }, a.title), h('span', { class: 'topic-sub' }, `${v[0]} of ${v[1]} answers right`)),
+                h('div', { class: 'meter-wrap' }, h('div', { class: 'meter ' + band(pct(v[0], v[1])), role: 'img', 'aria-label': `${pct(v[0], v[1])}%` }, h('span', { style: `width:${pct(v[0], v[1])}%` })), h('span', { class: 'meter-txt' }, pct(v[0], v[1]) + '%')),
+                h('div', { class: 'topic-actions' }, h('button', { class: 'btn small ghost', type: 'button', onclick: () => startSession('area', pickArea(a.id), 'Area: ' + a.title) }, 'Practise'))))));
+          })
         ],
       h('h2', null, 'Settings and backup'),
       h('div', { class: 'card' },
         h('label', { class: 'check' },
           h('input', { type: 'checkbox', checked: settings.strict ? true : null, onchange: ev => { settings.strict = ev.target.checked; saveAll(); } }),
-          h('span', null, 'Strict spelling: typed answers must include letters like ą, č, ė exactly. When off, a missing mark still counts as right but you are shown the correct spelling.')),
+          h('span', null, 'Strict spelling: typed answers must include letters like ą, č, ė exactly. When off, a missing mark inside a word still counts (you are shown the right spelling), but a missing mark on the last letter does not, because it usually changes the case (Palanga vs Palangą).')),
         h('p', { class: 'fine' }, storageOK
           ? 'Your scores are saved in this browser only. They do not move between phone and laptop, so export a backup file now and then.'
           : 'Saving is blocked in this browser, so nothing is stored between visits.'),
         h('div', { class: 'cta-row' },
-          h('button', { class: 'btn', type: 'button', onclick: () => download(`lithuanian-a1-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ version: 1, history, stats, settings }, null, 2)) }, 'Export backup'),
+          h('button', { class: 'btn', type: 'button', onclick: () => download(`lithuanian-a1-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ version: 2, history, stats, settings }, null, 2)) }, 'Export backup'),
           h('label', { class: 'btn ghost', for: 'imp', tabindex: '0', onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } } }, 'Import backup'),
           file,
           h('button', { class: 'btn danger', type: 'button', onclick: () => { if (confirm('Delete all your scores and progress on this device? This cannot be undone.')) { history = []; stats = {}; saveAll(); viewHistory(); } } }, 'Delete all data')))
@@ -717,5 +1095,6 @@
     window.addEventListener('beforeunload', ev => { if (session && !session.done) { ev.preventDefault(); ev.returnValue = ''; } });
     route();
   }
+  window.LT_APP = { groupReading, check, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
   boot();
 })();

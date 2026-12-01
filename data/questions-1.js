@@ -1,8 +1,10 @@
 /* Questions, part 1: chapters 1-4 (basics, cases, people and verbs). */
 (function () {
-  const { m, f, o, x } = window.LT;
+  let m, f, o, x;
+  const tag = (group, area) => ({ m, f, o, x } = window.LT.at(group, area));
 
   /* ---------- greetings ---------- */
+  tag('zodynas', 'phrases');
   m('greetings', 'Which greeting do you use at about 13:00?', 'Laba diena', ['Labas rytas', 'Labas vakaras', 'Labanakt'],
     `<b>Laba diena</b> is the daytime greeting. Labas rytas is for the morning, Labas vakaras for the evening, and Labanakt means "good night".`);
   m('greetings', 'Which greeting do you use at about 21:00?', 'Labas vakaras', ['Laba diena', 'Labas rytas', 'Iki pasimatymo'],
@@ -26,6 +28,7 @@
     `Labas/laba agrees with the gender of the noun: rytas and vakaras are masculine, diena is feminine.`);
 
   /* ---------- pronunciation ---------- */
+  tag('gramatika', 'sounds');
   m('pronunciation', 'Which letter is a long "ee", as in "see"?', 'y', ['i', 'į', 'ė'],
     `<b>y</b> is a long "ee". The plain <i>i</i> is short (as in "bit"), <i>į</i> is a nasalised long "ee" and <i>ė</i> is a long "ay".`);
   m('pronunciation', 'Which letter sounds like the "oo" in "moon"?', 'ū', ['u', 'ų', 'o'],
@@ -42,6 +45,7 @@
     `<b>uo</b> is in duona, vanduo and suomė. <i>puiku</i> has ui, <i>laimė</i> has ai and <i>Kaunas</i> has au.`);
 
   /* ---------- pronouns & gender ---------- */
+  tag('gramatika', 'pronouns');
   m('pronouns', 'Which pronoun replaces "Viktorija"?', 'ji', ['jis', 'jos', 'jie'],
     `Viktorija is one woman → <b>ji</b> (she).`);
   m('pronouns', 'Which pronoun replaces "Marija ir Lina"?', 'jos', ['jie', 'ji', 'mes'],
@@ -54,10 +58,12 @@
     `You and I = we → <b>mes</b>.`);
   m('pronouns', 'Which pronoun means both plural "you" and formal "you"?', 'jūs', ['tu', 'jie', 'mes'],
     `<b>Jūs</b> is plural "you" and also the polite form for one person. <i>Tu</i> is informal singular.`);
+  tag('gramatika', 'agreement');
   m('pronouns', 'Which of these names is feminine?', 'Lina', ['Tomas', 'Paulius', 'Balys'],
     `Feminine nouns end in -a or -ė (Lina, Elzė). Masculine ones end in -as, -is, -ys, -us.`);
   m('pronouns', 'Which of these nouns is masculine?', 'Naglis', ['Elzė', 'dėstytoja', 'studentė'],
     `<b>Naglis</b> ends in -is, a masculine ending. Elzė, dėstytoja and studentė are feminine.`);
+  tag('gramatika', 'pronouns');
   f('pronouns', 'Kristina yra lietuvė. ___ kalba lietuviškai. (she)', 'ji',
     `One woman → <b>ji</b>.`);
   x('pronouns', 'Match the pronoun to its meaning.',
@@ -65,6 +71,7 @@
     `Check the table on the revision card for all eight pronouns.`);
 
   /* ---------- būti / nebūti ---------- */
+  tag('gramatika', 'verbs');
   f('buti', 'Aš ___ studentas. (to be)', 'esu', `<b>Būti</b> is irregular: esu, esi, yra, esame, esate, yra.`);
   f('buti', 'Tu ___ iš Londono. (to be)', 'esi', `Tu → <b>esi</b>.`);
   f('buti', 'Jis ___ lietuvis. (to be)', 'yra', `Jis, ji, jie and jos all use <b>yra</b>.`);
@@ -76,12 +83,14 @@
     `Mes nesame. The pattern is ne- + the normal form for būti, except he/she/they, which is <i>nėra</i>.`);
   m('buti', 'How do you negate most Lithuanian verbs?', 'Add the prefix ne- to the verb', ['Add "ne" after the verb', 'Use "nėra" before the verb', 'Change the ending to -o'],
     `Negation is a prefix on the verb: <i>dirbu → nedirbu</i>.`);
+  tag('gramatika', 'sentence');
   f('buti', 'Aš esu lietuvė. ___ jūs? (and you? — contrast)', 'o',
     `<b>O</b> = and/but with a contrast. <i>Ir</i> simply joins things, <i>bet</i> = but.`);
   m('buti', 'Which word means "or" in a statement?', 'arba', ['ar', 'o', 'bet'],
     `<b>arba</b> = or in statements; <b>ar</b> = or in questions (and it starts yes/no questions).`);
 
   /* ---------- question words ---------- */
+  tag('gramatika', 'pronouns');
   f('questions', '___ tavo vardas? (what — vardas is masculine)', 'koks', `Vardas is masculine → <b>koks</b>.`);
   f('questions', '___ tavo pavardė? (what — pavardė is feminine)', 'kokia', `Pavardė is feminine → <b>kokia</b>.`);
   m('questions', 'Which question means "Where are you from?"', 'Iš kur tu esi?', ['Kur tu esi?', 'Kaip tu esi?', 'Kada tu esi?'],
@@ -90,15 +99,18 @@
     `<b>Ar</b> introduces yes/no questions: <i>Ar jūs esate lietuvis?</i>`);
   m('questions', 'Which question word means "When?"', 'Kada', ['Kur', 'Kaip', 'Kas'],
     `<b>Kada</b> = when. Kur = where, Kaip = how, Kas = who/what.`);
+  tag('zodynas', 'people');
   m('questions', 'What does "Kokia tavo tautybė?" ask for?', 'Your nationality', ['Your last name', 'Your address', 'Your phone number'],
     `<b>Tautybė</b> = nationality. Answer: <i>Aš esu vokietis</i> (nationalities are not capitalised).`);
   m('questions', 'Which answer fits "Kokia tavo tautybė?"', 'Aš esu vokietis.', ['Mano vardas yra Karstenas.', 'Aš gyvenu Vilniuje.', 'Aš studijuoju lietuvių kalbą.'],
     `The question asks about nationality, so the answer names one: <i>Aš esu vokietis</i>.`);
+  tag('gramatika', 'pronouns');
   x('questions', 'Match the question word to its meaning.',
     [['Kas', 'who / what'], ['Kaip', 'how'], ['Kur', 'where'], ['Kada', 'when'], ['Iš kur', 'from where'], ['Kelintą valandą', 'at what time']],
     `These are the questions covered so far. Koks/kokia/kokie/kokios = "what kind of", agreeing with the noun.`);
 
-  /* ---------- vocative ---------- */
+  /* ---------- vocative, genitive, locative, accusative ---------- */
+  tag('gramatika', 'cases');
   f('vocative', 'Labas, ___! (Mantas)', 'Mantai', `Vocative: -as → <b>-ai</b>.`);
   f('vocative', 'Laba diena, ___! (Jonas)', 'Jonai', `Vocative: -as → <b>-ai</b>.`);
   f('vocative', 'Ačiū, ___! (Marija)', 'Marija', `Words in -a keep <b>-a</b> in the vocative.`);
@@ -162,14 +174,17 @@
     `<b>Ką?</b> = accusative: direct objects, and destinations after į.`);
 
   /* ---------- motion verbs, į / pas ---------- */
+  tag('zodynas', 'verbmeaning');
   x('motion', 'Match each verb to its meaning.',
     [['eiti', 'to go on foot'], ['važiuoti', 'to go by vehicle'], ['skubėti', 'to hurry'], ['vėluoti', 'to be late'], ['susitikti', 'to meet']],
     `Lithuanian chooses the verb by how you travel: <i>eiti</i> on foot, <i>važiuoti</i> by transport.`);
+  tag('gramatika', 'verbs');
   f('motion', 'Aš ___ į parką. (eiti)', 'einu', `Eiti: einu, eini, eina, einame, einate, eina.`);
   f('motion', 'Tu ___ į banką. (eiti)', 'eini', `Eiti: tu <b>eini</b>.`);
   f('motion', 'Mes ___ į teatrą. (važiuoti)', 'važiuojame', `Važiuoti: važiuoju, važiuoji, važiuoja, <b>važiuojame</b>, važiuojate, važiuoja.`);
   f('motion', 'Jie ___ į universitetą. (skubėti)', 'skuba', `Skubėti: skubu, skubi, skuba, skubame, skubate, <b>skuba</b>.`);
   f('motion', 'Mes ___ prie baro. (susitikti)', 'susitinkame', `Susitikti: susitinku, susitinki, susitinka, <b>susitinkame</b>, susitinkate, susitinka.`);
+  tag('gramatika', 'cases');
   m('motion', 'Which preposition fits? Aš einu ___ banką.', 'į', ['pas', 'prie', 'iš'],
     `Places and things → <b>į</b> + accusative.`);
   m('motion', 'Which preposition fits? Tu važiuoji ___ gydytoją.', 'pas', ['į', 'prie', 'iš'],
@@ -179,12 +194,14 @@
     `<b>Namo</b> is an adverb of direction; it already means "homeward", so no <i>į</i>. "Į namą" would mean into the building.`);
   m('motion', 'Which sentence means "I am in the park" (not moving)?', 'Aš esu parke', ['Aš einu į parką', 'Aš esu į parką', 'Aš einu parke'],
     `Location → locative with no preposition (<i>parke</i>). Direction → į + accusative (<i>į parką</i>).`);
+  tag('gramatika', 'sentence');
   o('motion', 'Build the sentence: I am going to the bank.', ['Aš einu į banką', 'Į banką aš einu'],
     `Motion verbs take <b>į</b> + accusative for places: <i>į banką</i>.`);
   o('motion', 'Build the sentence: I am going to (see) my mum.', ['Aš važiuoju pas mamą', 'Pas mamą aš važiuoju'],
     `<b>Pas</b> + accusative for people: <i>pas mamą</i>.`);
 
   /* ---------- nationalities & languages ---------- */
+  tag('zodynas', 'people');
   x('nationalities', 'Match the nationality to "he speaks …".',
     [['lenkas', 'lenkiškai'], ['prancūzas', 'prancūziškai'], ['ispanas', 'ispaniškai'], ['vokietis', 'vokiškai'], ['portugalas', 'portugališkai'], ['anglas', 'angliškai']],
     `The language adverb ends in <b>-iškai</b> (or -ai/-iai). Memorise vokietis → vokiškai, it is irregular.`);
@@ -195,14 +212,17 @@
   f('nationalities', 'Jis yra švedas. Jis kalba ___.', 'švediškai', `švedas → <b>švediškai</b>.`);
   f('nationalities', 'Ji yra iš Amerikos. Ji yra ___. (American, feminine)', 'amerikietė', `Amerika → <b>amerikietė</b> (feminine). The masculine is amerikietis.`);
   f('nationalities', 'Viktorija yra iš Belgijos. Ji yra ___. (Belgian, feminine)', 'belgė', `Belgija → <b>belgė</b>. The masculine is belgas.`);
+  tag('gramatika', 'sounds');
   m('nationalities', 'Are nationalities capitalised in Lithuanian?', 'No, they use a small letter', ['Yes, always', 'Only for women', 'Only for men'],
     `Nationalities are not capitalised: <i>Aš esu vokietis</i>.`);
+  tag('gramatika', 'sentence');
   m('nationalities', 'Which sentence is correct?', 'Ji kalba angliškai', ['Ji kalba anglas', 'Ji yra angliškai', 'Ji kalba angliška'],
     `After <i>kalbėti</i> you need the language adverb (-iškai), not the person word.`);
   o('nationalities', 'Build the sentence: Karstenas is German.', ['Karstenas yra vokietis', 'Karstenas vokietis yra'],
     `<b>Būti</b> + nationality (not capitalised): <i>Karstenas yra vokietis</i>.`);
 
   /* ---------- present-tense verbs ---------- */
+  tag('gramatika', 'verbs');
   f('verbs', 'Aš ___ angliškai. (kalbėti)', 'kalbu', `Kalbėti: kalbu, kalbi, kalba, kalbame, kalbate, kalba.`);
   f('verbs', 'Ar tu ___ lietuviškai? (kalbėti)', 'kalbi', `Tu → <b>kalbi</b>.`);
   f('verbs', 'Mes ___ lietuviškai. (kalbėti)', 'kalbame', `Mes → <b>kalbame</b>.`);
