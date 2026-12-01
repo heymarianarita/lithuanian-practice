@@ -19,7 +19,7 @@
   });
 
   ex({
-    id: 'z-phr-2', group: Z, area: 'phrases', topic: 'greetings', type: 'choose',
+    id: 'z-phr-2', group: Z, area: 'phrases', topic: 'greetings', type: 'choose', noType: true,
     instr: 'Pasirinkite tinkamą žodį.', gloss: 'Choose the right word for the situation.',
     items: [
       { q: '(9:00) ___, ponia Ona!', a: 'Labas rytas', opts: ['Labas vakaras', 'Labanakt'], why: `In the morning: <b>Labas rytas</b>. <i>Labanakt</i> is only for going to bed.` },

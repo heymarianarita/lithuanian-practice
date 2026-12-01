@@ -58,6 +58,10 @@ ex({
 - `id` must be unique and never change. Item ids are `id-1`, `id-2`, …, and scores are stored by them.
 - Each exercise needs 3–8 items, and each item needs a `why`; `<b>` and `<i>` are allowed in it.
 - An item can override `topic` or `area` (`{ ..., topic: 'likes' }`). The group always comes from the exercise.
+- **Typing.** With "Type the answer instead of choosing" on (the default), `mcq` and `choose` items with a `___` gap are typed rather than picked. For those items:
+  - `noType: true` (on the item or the whole exercise) keeps it as a choice, for when the options are the only clue;
+  - `typeAlts: ['…']` lists other answers that are right once there are no options;
+  - `typeHint: '(2)'` is added to the prompt only when the item is typed.
 
 Item fields by `type`:
 

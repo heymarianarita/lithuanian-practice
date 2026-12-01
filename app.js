@@ -64,7 +64,7 @@
 
   let history = store.get(KEYS.hist, []);
   let stats = store.get(KEYS.stats, {});
-  let settings = Object.assign({ strict: false }, store.get(KEYS.set, {}));
+  let settings = Object.assign({ strict: false, typeGaps: true }, store.get(KEYS.set, {}));
   let session = null;
 
   const saveAll = () => { store.set(KEYS.hist, history); store.set(KEYS.stats, stats); store.set(KEYS.set, settings); };
@@ -317,8 +317,14 @@
   }
 
   /* ---------- session ---------- */
+  // With "type the answer" on, a choice item with a gap becomes a typed item (same id, so stats carry over).
+  const typeable = q => (q.type === 'choose' || q.type === 'mcq') && !q.noType && q.q && q.q.includes('___');
+  const asTyped = q => (settings.typeGaps && typeable(q)
+    ? Object.assign({}, q, { type: 'fill', answers: [q.answer].concat(q.typeAlts || []), typedFrom: q.type, q: q.typeHint ? `${q.q} ${q.typeHint}` : q.q })
+    : q);
+
   function startSession(mode, pages, title, meta) {
-    pages = pages.filter(p => p.items.length);
+    pages = pages.filter(p => p.items.length).map(p => Object.assign({}, p, { items: p.items.map(asTyped) }));
     if (!pages.length) { announce('No questions available for that.'); return; }
     const uniq = [], ids = new Set();
     pages.forEach(p => p.items.forEach(q => { if (!ids.has(q.id)) { ids.add(q.id); uniq.push(q); } }));
@@ -527,6 +533,7 @@
     mount(
       !storageOK && h('p', { class: 'banner' }, 'This browser is blocking saved data, so your scores will be lost when you close the page. Try a normal (non-private) window.'),
       hero,
+      typeToggle(),
       lastMock && lastMockCard(lastMock, mocks[mocks.length - 2]),
       h('section', { class: 'plan', 'aria-labelledby': 'plan-h' },
         h('h2', { id: 'plan-h' }, 'Practise what the test showed'),
@@ -537,6 +544,13 @@
         h('p', { class: 'fine' }, 'Practice rounds tell you straight away whether you were right and why. Topic names open the revision card.'),
         groupSections)
     );
+  }
+
+  function typeToggle() {
+    return h('label', { class: 'check switch' },
+      h('input', { type: 'checkbox', checked: settings.typeGaps ? true : null, onchange: ev => { settings.typeGaps = ev.target.checked; saveAll(); announce(settings.typeGaps ? 'Typing on.' : 'Typing off.'); } }),
+      h('span', null, h('strong', null, 'Type the answer instead of choosing'), h('br'),
+        h('span', { class: 'fine' }, 'Gap sentences (Tu eini ___ brolį.) ask you to type the word, in practice and in the mock test. Odd one out, true or false and matching stay as choices.')));
   }
 
   function lastMockCard(e, prev) {
@@ -908,8 +922,8 @@
       overview,
       h('section', { class: 'step', 'aria-labelledby': 'ex-h' },
         h('p', { class: 'ex-no' }, eyebrow),
-        h('h1', { class: 'ex-h', id: 'ex-h', tabindex: '-1', lang: 'lt' }, page.instr),
-        h('p', { class: 'gloss' }, page.gloss),
+        h('h1', { class: 'ex-h', id: 'ex-h', tabindex: '-1', lang: 'lt' }, q.typedFrom ? 'Įrašykite tinkamą žodį.' : page.instr),
+        h('p', { class: 'gloss' }, q.typedFrom ? (/^Choose /.test(page.gloss) ? page.gloss.replace(/^Choose /, 'Write ') : 'Type the missing word.') : page.gloss),
         page.text && h('div', { class: 'reading', lang: 'lt' }, page.text),
         page.bank && h('p', { class: 'wbank', lang: 'lt' }, page.bank.map(x => h('span', null, x))),
         h('div', { class: 'item t-' + q.type, 'data-qid': q.id }, w.node, keys)),
@@ -1122,6 +1136,7 @@
         ],
       h('h2', null, 'Settings and backup'),
       h('div', { class: 'card' },
+        typeToggle(),
         h('label', { class: 'check' },
           h('input', { type: 'checkbox', checked: settings.strict ? true : null, onchange: ev => { settings.strict = ev.target.checked; saveAll(); } }),
           h('span', null, 'Strict spelling: typed answers must include letters like ą, č, ė exactly. When off, a missing mark inside a word still counts (you are shown the right spelling), but a missing mark on the last letter does not, because it usually changes the case (Palanga vs Palangą).')),

@@ -23,12 +23,12 @@
     id: 'g-vrb-2', group: G, area: 'verbs', topic: 'buti', type: 'choose',
     instr: 'Pasirinkite tinkamą žodį.', gloss: 'Choose the right form of būti / nebūti.',
     items: [
-      { q: 'Aš ___ iš Lietuvos.', a: 'esu', opts: ['yra', 'esi'], why: `aš → <b>esu</b>.` },
-      { q: 'Mes ___ studentai.', a: 'esame', opts: ['esate', 'yra'], why: `mes → <b>esame</b>; jūs → esate.` },
-      { q: 'Jos ___ seserys.', a: 'yra', opts: ['esate', 'esi'], why: `jis, ji, jie and jos all take <b>yra</b>.` },
-      { q: 'Tu ___ vokietis.', a: 'nesi', opts: ['nėra', 'nesu'], why: `Negative of esi → <b>nesi</b>.` },
-      { q: 'Tomas ___ namie.', a: 'nėra', opts: ['nesi', 'nesame'], why: `He/she/they: the negative of yra is <b>nėra</b>.` },
-      { q: 'Ar jūs ___ dėstytoja?', a: 'esate', opts: ['esame', 'esi'], why: `Polite jūs (to one person) still takes <b>esate</b>.` }
+      { q: 'Aš ___ iš Lietuvos.', a: 'esu', opts: ['yra', 'esi'], typeAlts: ['nesu'], why: `aš → <b>esu</b>.` },
+      { q: 'Mes ___ studentai.', a: 'esame', opts: ['esate', 'yra'], typeAlts: ['nesame'], why: `mes → <b>esame</b>; jūs → esate.` },
+      { q: 'Jos ___ seserys.', a: 'yra', opts: ['esate', 'esi'], typeAlts: ['nėra'], why: `jis, ji, jie and jos all take <b>yra</b>.` },
+      { q: 'Tu ___ vokietis.', a: 'nesi', opts: ['nėra', 'nesu'], typeAlts: ['esi'], why: `Negative of esi → <b>nesi</b>.` },
+      { q: 'Tomas ___ namie.', a: 'nėra', opts: ['nesi', 'nesame'], typeAlts: ['yra'], why: `He/she/they: the negative of yra is <b>nėra</b>.` },
+      { q: 'Ar jūs ___ dėstytoja?', a: 'esate', opts: ['esame', 'esi'], typeAlts: ['nesate'], why: `Polite jūs (to one person) still takes <b>esate</b>.` }
     ]
   });
 
@@ -132,7 +132,7 @@
     instr: 'Pasirinkite tinkamą formą.', gloss: 'Some (genitive) or one whole thing (accusative)?',
     items: [
       { q: 'Andriau, paduok ___! (some bread)', a: 'duonos', opts: ['duoną'], why: `An indefinite amount of something you can divide → genitive: <b>duonos</b>.` },
-      { q: 'Imk vieną ___.', a: 'bandelę', opts: ['bandelės'], why: `A precise number ("vieną") → accusative: <b>bandelę</b>.` },
+      { q: 'Imk vieną ___.', a: 'bandelę', opts: ['bandelės'], noType: true, why: `A precise number ("vieną") → accusative: <b>bandelę</b>.` },
       { q: 'Įpilk man ___, prašom. (some milk)', a: 'pieno', opts: ['pieną'], why: `"Some" milk → genitive: <b>pieno</b>.` },
       { q: 'Ragauk ___! (some cheese)', a: 'sūrio', opts: ['sūrį'], why: `"Some" cheese → genitive: <b>sūrio</b>.` },
       { q: 'Paduok man ___. (the book)', a: 'knygą', opts: ['knygos'], why: `A book cannot be divided, so no "some" genitive: accusative <b>knygą</b>.` }
@@ -141,7 +141,7 @@
 
   /* ---------- agreement and plurals ---------- */
   ex({
-    id: 'g-agr-1', group: G, area: 'agreement', topic: 'adjectives', type: 'choose',
+    id: 'g-agr-1', group: G, area: 'agreement', topic: 'adjectives', type: 'choose', noType: true,
     instr: 'Pasirinkite tinkamą būdvardžio formą.', gloss: 'Choose the adjective form that agrees with the noun.',
     items: [
       { q: 'Šis filmas yra ___.', a: 'įdomus', opts: ['įdomi', 'įdomūs'], why: `Filmas is masculine singular → <b>įdomus</b>.` },
@@ -171,12 +171,12 @@
     id: 'g-agr-3', group: G, area: 'agreement', topic: 'plural', type: 'choose',
     instr: 'Pasirinkite tinkamą skaitvardį.', gloss: 'Choose the number form that matches the gender of the noun.',
     items: [
-      { q: 'Čia yra ___ kavinės.', a: 'dvi', opts: ['du'], why: `Kavinė is feminine → <b>dvi</b>.` },
-      { q: 'Ten stovi ___ studentai.', a: 'keturi', opts: ['keturios'], why: `Studentai is masculine → <b>keturi</b>.` },
-      { q: 'Čia yra ___ mergaitės.', a: 'penkios', opts: ['penki'], why: `Mergaitė is feminine → <b>penkios</b>.` },
-      { q: 'Parke yra ___ berniukai.', a: 'šeši', opts: ['šešios'], why: `Berniukas is masculine → <b>šeši</b>.` },
-      { q: 'Ten sėdi ___ moterys.', a: 'aštuonios', opts: ['aštuoni'], why: `Moteris is feminine → <b>aštuonios</b>.` },
-      { q: 'Šeimoje yra ___ seserys.', a: 'septynios', opts: ['septyni'], why: `Sesuo is feminine → <b>septynios</b>.` }
+      { q: 'Čia yra ___ kavinės.', a: 'dvi', opts: ['du'], typeHint: '(2)', why: `Kavinė is feminine → <b>dvi</b>.` },
+      { q: 'Ten stovi ___ studentai.', a: 'keturi', opts: ['keturios'], typeHint: '(4)', why: `Studentai is masculine → <b>keturi</b>.` },
+      { q: 'Čia yra ___ mergaitės.', a: 'penkios', opts: ['penki'], typeHint: '(5)', why: `Mergaitė is feminine → <b>penkios</b>.` },
+      { q: 'Parke yra ___ berniukai.', a: 'šeši', opts: ['šešios'], typeHint: '(6)', why: `Berniukas is masculine → <b>šeši</b>.` },
+      { q: 'Ten sėdi ___ moterys.', a: 'aštuonios', opts: ['aštuoni'], typeHint: '(8)', why: `Moteris is feminine → <b>aštuonios</b>.` },
+      { q: 'Šeimoje yra ___ seserys.', a: 'septynios', opts: ['septyni'], typeHint: '(7)', why: `Sesuo is feminine → <b>septynios</b>.` }
     ]
   });
 
@@ -200,7 +200,7 @@
     items: [
       { q: 'Čia yra Jonas. ___ sesuo gyvena Vilniuje.', a: 'Jo', opts: ['Jos', 'Jų'], why: `Jonas is "he" → <b>jo</b> (his). It does not change for sesuo.` },
       { q: 'Čia yra Lina ir Rūta. ___ tėvai yra lietuviai.', a: 'Jų', opts: ['Jos', 'Jo'], why: `Two people (they) → <b>jų</b> (their).` },
-      { q: '— Kur ___ brolis? — Mano brolis yra namie.', a: 'tavo', opts: ['tu', 'tau'], why: `"Your" (informal) = <b>tavo</b>. Tau = to you (man patinka type).` },
+      { q: '— Kur ___ brolis? — Mano brolis yra namie.', a: 'tavo', opts: ['tu', 'tau'], typeAlts: ['jūsų'], why: `"Your" (informal) = <b>tavo</b>. Tau = to you (man patinka type).` },
       { q: 'Mes gyvename Kaune. ___ namas yra prie parko.', a: 'Mūsų', opts: ['Jūsų', 'Jų'], why: `mes → <b>mūsų</b> (our).` },
       { q: 'Ponia, ar čia ___ telefonas?', a: 'jūsų', opts: ['tavo', 'mūsų'], why: `Polite "your" to ponia → <b>jūsų</b>.` },
       { q: 'Marija turi šunį. ___ šuo yra mažas.', a: 'Jos', opts: ['Jo', 'Jų'], why: `Marija is "she" → <b>jos</b> (her), even though šuo is masculine.` }
@@ -227,10 +227,10 @@
       { q: '___ tavo telefono numeris?', a: 'Koks', opts: ['Kokia', 'Kokie'], why: `Numeris is masculine singular → <b>koks</b>.` },
       { q: '___ šiandien diena?', a: 'Kokia', opts: ['Koks', 'Kokios'], why: `Diena is feminine singular → <b>kokia</b>.` },
       { q: '___ tavo tėvai?', a: 'Kokie', opts: ['Kokios', 'Koks'], why: `Tėvai is masculine plural → <b>kokie</b>.` },
-      { q: '___ kavinė yra prie banko.', a: 'Ši', opts: ['Šis', 'Šios'], why: `Kavinė is feminine singular → <b>ši</b> (this).`, topic: 'possessives' },
-      { q: '___ berniukai yra broliai.', a: 'Tie', opts: ['Tos', 'Tas'], why: `Berniukai is masculine plural → <b>tie</b> (those).`, topic: 'possessives' },
-      { q: '___ moteris yra mano teta.', a: 'Ta', opts: ['Tas', 'Tos'], why: `Moteris is feminine singular → <b>ta</b> (that).`, topic: 'possessives' },
-      { q: '___ mergaitės yra lietuvės.', a: 'Šios', opts: ['Šie', 'Ši'], why: `Mergaitės is feminine plural → <b>šios</b> (these).`, topic: 'possessives' }
+      { q: '___ kavinė yra prie banko.', a: 'Ši', opts: ['Šis', 'Šios'], typeAlts: ['Ta'], why: `Kavinė is feminine singular → <b>ši</b> (this).`, topic: 'possessives' },
+      { q: '___ berniukai yra broliai.', a: 'Tie', opts: ['Tos', 'Tas'], typeAlts: ['Šie'], why: `Berniukai is masculine plural → <b>tie</b> (those).`, topic: 'possessives' },
+      { q: '___ moteris yra mano teta.', a: 'Ta', opts: ['Tas', 'Tos'], typeAlts: ['Ši'], why: `Moteris is feminine singular → <b>ta</b> (that).`, topic: 'possessives' },
+      { q: '___ mergaitės yra lietuvės.', a: 'Šios', opts: ['Šie', 'Ši'], typeAlts: ['Tos'], why: `Mergaitės is feminine plural → <b>šios</b> (these).`, topic: 'possessives' }
     ]
   });
 
@@ -266,7 +266,7 @@
       { q: 'Aš esu lietuvė, ___ tu?', a: 'o', opts: ['ir', 'arba'], why: `<b>O</b> = "and" with a contrast, used to ask back: <i>o tu?</i>` },
       { q: 'Aš kalbu angliškai ___ lietuviškai.', a: 'ir', opts: ['o', 'ar'], why: `<b>Ir</b> simply joins two things: English and Lithuanian.` },
       { q: 'Ar tu geri kavą ___ arbatą?', a: 'ar', opts: ['arba', 'o'], why: `"Or" in a question is <b>ar</b>.` },
-      { q: 'Rytą aš geriu kavą ___ arbatą.', a: 'arba', opts: ['ar', 'o'], why: `"Or" in a statement is <b>arba</b>.` },
+      { q: 'Rytą aš geriu kavą ___ arbatą.', a: 'arba', opts: ['ar', 'o'], noType: true, why: `"Or" in a statement is <b>arba</b>.` },
       { q: 'Aš suprantu lietuviškai, ___ nekalbu.', a: 'bet', opts: ['ar', 'arba'], why: `<b>Bet</b> = but: I understand, but I do not speak.` }
     ]
   });

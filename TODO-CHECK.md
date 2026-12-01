@@ -28,6 +28,16 @@ They follow rules the cards teach, but the words themselves do not appear there:
 - ***žemas*** given as the opposite of *aukštas* for people ("short"). The card lists it this way; some speakers prefer *žemo ūgio*.
 - ***Labukas***: the site treats it as an informal greeting only following the phrases card, and never as a goodbye (`z-phr-2`).
 
+## Extra answers accepted when gap items are typed
+
+When "Type the answer instead of choosing" is on, these items also accept a second answer, because without the options both are correct Lithuanian:
+
+- būti (`g-vrb-2`): *esu / nesu*, *esame / nesame*, *yra / nėra* (twice), *nesi / esi*, *esate / nesate*;
+- *Kur ___ brolis?*: *tavo* or *jūsų*;
+- this/that (`g-pro-3`): *Ši / Ta kavinė*, *Tie / Šie berniukai*, *Ta / Ši moteris*, *Šios / Tos mergaitės*.
+
+These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement exercise `g-agr-1`, *Imk vieną ___*, *Rytą aš geriu kavą ___ arbatą* (where *ir* would also be correct) and the two "married" items.
+
 ## How the site marks answers
 
 - **Word order.** The usual alternatives are accepted, e.g. *Ar tu kalbi lietuviškai?* and *Ar tu lietuviškai kalbi?*. If the exam accepts only one order, the extra alternatives in `data/exercises-gramatika.js` (`g-sen-*`) and in the `o(...)` items should be removed.

@@ -450,3 +450,6 @@ h3 { color: var(--ink); }
 .tbl th, .tbl td { border-color: var(--line); }
 .big-score strong, .stats dd { font-weight: 800; }
 .opts .opt.is-right, .opts .opt.is-wrong { transition: none; }
+.check.switch { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: .8rem 1rem; margin: 0 0 1rem; }
+.check.switch .fine { font-weight: 400; }
+.card .check.switch { border: 0; padding: 0; }

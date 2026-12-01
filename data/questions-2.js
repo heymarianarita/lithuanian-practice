@@ -95,9 +95,9 @@
   m('family', 'Jono duktė turi sūnų. Jonas yra ___.', 'senelis', ['tėtis', 'dėdė', 'brolis'],
     `Jonas's daughter's son is his grandson, so Jonas is the <b>senelis</b> (grandfather).`);
   m('family', 'Lina turi vyrą. Lina yra ___.', 'ištekėjusi', ['vedęs', 'išsiskyręs', 'miręs'],
-    `<b>Ištekėjusi</b> = married (woman). <i>Vedęs</i> = married (man).`);
+    `<b>Ištekėjusi</b> = married (woman). <i>Vedęs</i> = married (man).`, { noType: true });
   m('family', 'Mano brolis turi žmoną. Jis yra ___.', 'vedęs', ['ištekėjusi', 'išsiskyrusi', 'mirusi'],
-    `<b>Vedęs</b> = married (man).`);
+    `<b>Vedęs</b> = married (man).`, { noType: true });
   m('family', 'Violetos sesuo turi dukterį Onutę. Violeta yra Onutės ___.', 'teta', ['mama', 'senelė', 'pusseserė'],
     `Your sister's daughter is your niece, so you are her <b>teta</b> (aunt).`);
   m('family', 'Which word means a female cousin?', 'pusseserė', ['dukterėčia', 'anūkė', 'močiutė'],

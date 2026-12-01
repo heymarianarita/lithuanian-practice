@@ -36,7 +36,9 @@ async function answerItem(page, li, q, how) {
   if (how === 'skip') return;
   const right = how === 'right';
   const t = q.type;
-  if (['mcq', 'choose', 'odd', 'tf', 'pair'].includes(t)) {
+  if (['mcq', 'choose'].includes(t) && await li.locator('input.fill').count()) {
+    await li.locator('input.fill').fill(right ? q.answer : 'xyz');
+  } else if (['mcq', 'choose', 'odd', 'tf', 'pair'].includes(t)) {
     await li.evaluate((el, [ans, right]) => {
       const radios = [...el.querySelectorAll('input[type=radio]')];
       (right ? radios.find(i => i.value === ans) : radios.find(i => i.value !== ans)).click();
@@ -188,6 +190,33 @@ async function run(browser, r) {
   v = await page.locator('.verdict').innerText();
   ok(/Gramatika is your weaker side/.test(v), 'mock C: says Gramatika is weaker');
   ok(/Lowest area inside Gramatika/.test(v), 'mock C: names the lowest Gramatika area');
+
+  // 4b. "Type the answer" switch: gap items are typed when on, chosen when off
+  const gapItem = async on => {
+    await page.goto(URL + '#/');
+    if ((await page.locator('.check.switch input').isChecked()) !== on) await page.locator('.check.switch input').click();
+    await page.locator('.browse summary').click();
+    await page.getByRole('button', { name: 'Practise Pronouns and questions', exact: true }).click();
+    await page.waitForSelector('.step');
+    for (let k = 0; k < 20; k++) {
+      const q = await qData(page, await page.locator('.step .item').getAttribute('data-qid'));
+      if (['choose', 'mcq'].includes(q.type) && q.q.includes('___') && !q.noType) return { typed: await page.locator('.step input.fill').count() === 1, instr: await page.locator('#ex-h').innerText() };
+      await answerCurrent(page, () => 'right');
+      await page.locator('#check').click();
+      if ((await page.locator('#next').innerText()) === 'See results') return null;
+      await page.locator('#next').click();
+    }
+    return null;
+  };
+  const typedOn = await gapItem(true);
+  if (typedOn) {
+    ok(typedOn.typed && /^Įrašykite/.test(typedOn.instr), 'typing on: a gap item asks you to type, with an Įrašykite instruction');
+    if (shots) await page.screenshot({ path: path.join(OUT, 'typed-gap.png') });
+    const typedOff = await gapItem(false);
+    ok(typedOff && !typedOff.typed && /^Pasirinkite/.test(typedOff.instr), 'typing off: the same kind of item shows choices again');
+    await page.goto(URL + '#/');
+    await page.locator('.check.switch input').check();
+  } else ok(true, 'no typeable gap item came up in this round (skipped switch check)');
 
   // 5. Practice with typing: Cases area, on-screen letter keys, keyboard number keys
   const startCases = async () => {

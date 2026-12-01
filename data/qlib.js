@@ -30,7 +30,7 @@
   function at(group, area) {
     const tag = { group, area };
     return {
-      m(topic, q, answer, wrong, why) { add({ topic, type: 'mcq', q, answer, options: [answer].concat(wrong), why }, tag); },
+      m(topic, q, answer, wrong, why, extra) { add(Object.assign({ topic, type: 'mcq', q, answer, options: [answer].concat(wrong), why }, extra), tag); },
       f(topic, q, answers, why) { add({ topic, type: 'fill', q, answers: [].concat(answers), why }, tag); },
       o(topic, q, answers, why) { add({ topic, type: 'order', q, answers: [].concat(answers), why }, tag); },
       x(topic, q, pairs, why) { add({ topic, type: 'match', q, pairs, why }, tag); }
@@ -47,7 +47,11 @@
        odd    { a: 'odd word', opts: [the words that belong] }
        tf     { q: 'statement about the text', a: true or false }
        pair   { l: 'left side', r: 'right side' }   (options are all right sides of the exercise)
-       order  { q: 'English meaning', a: ['Sentence', 'accepted alternative', …] } */
+       order  { q: 'English meaning', a: ['Sentence', 'accepted alternative', …] }
+     With "type the answer" on, mcq and choose items with a ___ gap are typed instead. For those:
+       noType: true (item or whole exercise) keeps it as a choice, e.g. when the options are the only clue;
+       typeAlts: ['…'] are other answers that are right once there are no options;
+       typeHint: '(2)' is added to the prompt only when typed. */
   function ex(def) {
     const e = {
       id: def.id, group: def.group, area: def.area, topic: def.topic,
@@ -73,6 +77,9 @@
       } else {
         o.q = it.q; o.badType = type;
       }
+      if (def.noType || it.noType) o.noType = true;
+      if (it.typeAlts) o.typeAlts = it.typeAlts;
+      if (it.typeHint) o.typeHint = it.typeHint;
       e.items.push(o);
     });
     const rights = e.items.filter(o => o.type === 'pair').map(o => o.answer);
