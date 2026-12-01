@@ -75,7 +75,7 @@ The user's teacher said the exam is similar to the workbook exercises: short num
 
 ### 6. Home screen
 
-List topics under the two headings (Žodynas, Gramatika with its four sub-areas) instead of by chapter. Keep the countdown to 9 December and the mock-test button.
+List topics under the two headings (Žodynas, Gramatika with its four sub-areas) instead of by chapter. Keep the mock-test button. No countdown to the exam date (the user asked to remove it).
 
 ## Content rules (important)
 

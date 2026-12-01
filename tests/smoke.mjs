@@ -124,7 +124,7 @@ async function run(browser, r) {
   ok(units.join() === 'weaker,balanced,single', `threshold logic: ${units.join(', ')}`);
 
   // Home: mock test first, plan empty until a mock exists
-  ok(/days until the final test|tomorrow|today/i.test(await page.locator('.mockcard .eyebrow').innerText()), 'home: countdown shown');
+  ok(await page.locator('.mockcard .eyebrow').count() === 0, 'home: no countdown on the mock card');
   ok(await page.locator('.plan .empty').count() === 1, 'home: plan waits for a first mock test');
   await page.locator('.browse summary').click();
   ok(await page.locator('.browse h3', { hasText: 'Žodynas' }).count() === 1 && await page.locator('.browse h3', { hasText: 'Gramatika' }).count() === 1, 'home: browse lists Žodynas and Gramatika');

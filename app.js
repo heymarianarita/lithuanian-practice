@@ -4,8 +4,6 @@
   'use strict';
 
   /* ---------- configuration ---------- */
-  const EXAM_DATE = new Date(2026, 11, 9);   // final test: 9 December 2026
-  const EXAM_LABEL = '9 December';
   const MOCK_ITEMS = 40;                     // items in a mock test
   const MOCK_EXERCISES = 8;                  // exercises (workbook pages) in a mock test
   const MOCK_GRAMMAR_SHARE = 0.6;            // share of mock items from Gramatika; the rest is Žodynas
@@ -503,23 +501,13 @@
     : h('span', { class: 'meter-txt dim' }, 'Not practised yet'));
 
   /* ---------- Home ---------- */
-  function daysToExam() {
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    return Math.round((EXAM_DATE - today) / 864e5);
-  }
-
   function viewHome() {
-    const d = daysToExam();
-    const countdown = d > 1 ? `${d} days until the final test · ${EXAM_LABEL}`
-      : d === 1 ? 'The final test is tomorrow'
-      : d === 0 ? 'The final test is today. Good luck.' : '';
     const mocks = history.filter(e => e.mode === 'mock');
     const lastMock = mocks[mocks.length - 1] || null;
     const share = g => Math.round(100 * (g === 'gramatika' ? MOCK_GRAMMAR_SHARE : 1 - MOCK_GRAMMAR_SHARE));
     const startMock = () => startSession('mock', pickMock(), 'Mock test');
 
     const hero = h('section', { class: 'mockcard', 'aria-labelledby': 'mock-h' },
-      countdown && h('p', { class: 'eyebrow' }, countdown),
       h('h1', { id: 'mock-h', tabindex: '-1' }, lastMock ? 'Take another mock test' : 'Start with a mock test'),
       h('p', null, `About ${MOCK_EXERCISES} workbook-style exercises, ${MOCK_ITEMS} items: ${share('gramatika')}% Gramatika, ${share('zodynas')}% Žodynas. No answers until the end, and you can go back and change any of them.`),
       h('button', { class: 'btn primary big', type: 'button', onclick: startMock }, lastMock ? 'Start a new mock test' : 'Start the mock test'));

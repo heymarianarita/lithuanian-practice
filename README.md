@@ -93,7 +93,7 @@ The first argument is the topic id. Changing a loose question's wording gives it
 
 ## Settings in `app.js`
 
-These constants sit at the top of `app.js`: `EXAM_DATE`, `MOCK_ITEMS` (40), `MOCK_EXERCISES` (8), `MOCK_GRAMMAR_SHARE` (0.6), `MOCK_FRESH_POOL` (2: a mock only uses items you have not seen while enough are left), `WEAKER_GAP` (10 points: a smaller gap between the groups counts as "balanced"), and the sizes of practice rounds.
+These constants sit at the top of `app.js`: `MOCK_ITEMS` (40), `MOCK_EXERCISES` (8), `MOCK_GRAMMAR_SHARE` (0.6), `MOCK_FRESH_POOL` (2: a mock only uses items you have not seen while enough are left), `WEAKER_GAP` (10 points: a smaller gap between the groups counts as "balanced"), and the sizes of practice rounds.
 
 ## Checking your changes
 

@@ -372,7 +372,6 @@ ul.legend li { display: flex; align-items: center; gap: .4rem; }
 .mockcard { background: var(--ink); color: #fff; border-radius: 18px; padding: 1.4rem 1.3rem 1.5rem; margin: .5rem 0 1rem; }
 .mockcard h1 { color: #fff; font-size: clamp(1.7rem, 6vw, 2.3rem); margin-bottom: .5rem; }
 .mockcard p { color: var(--muted); max-width: 34rem; }
-.mockcard .eyebrow { color: var(--gram); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .4rem; }
 .mockcard .btn.primary { margin-top: .4rem; }
 .mockcard :focus-visible { outline-color: var(--amber); }
 .last { padding: 1.1rem 1.2rem; }
@@ -418,7 +417,6 @@ h3 { color: var(--ink); }
 .mockcard { background: var(--hero); color: #fff; border: 0; box-shadow: 0 4px 0 var(--line-dark); }
 .mockcard h1 { color: #fff; }
 .mockcard p { color: rgba(255,255,255,.86); }
-.mockcard .eyebrow { color: var(--hero-eye); }
 .mockcard :focus-visible { outline-color: var(--hero-eye); }
 .pno { background: var(--primary); color: var(--primary-ink); }
 .prow, .opt, .tile, .key { border-color: var(--line); }
