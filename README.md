@@ -13,8 +13,12 @@ You can also double-click `index.html` to use it offline.
 
 ## What it does
 
-- **Mock test**: about 8 workbook-style exercises (around 40 items), about 60% Gramatika and 40% Žodynas. There is no feedback until the end, and you can go back and change answers.
-- **Practise an area or topic**: one exercise per screen. "Check answers" marks every item and explains each mistake.
+The site is built around the mock test. Home shows the mock test first, then a practice plan made from your last mock: your mistakes, then your weakest areas (lowest first), then weak spots. You can still practise any area or topic under "Practise any area or topic". There are no streaks, points or levels.
+
+Every round shows one item per screen, with its exercise instruction on top. Number keys pick an answer, and Enter checks or moves on.
+
+- **Mock test**: about 8 workbook-style exercises (40 items), about 60% Gramatika and 40% Žodynas. There is no feedback until the end. Back, Next and the "jump to an item" grid let you change any answer before you finish.
+- **Practise an area or topic**: "Check" marks the item straight away. The bottom panel shows the right answer, your answer, why, and a link to the revision card.
 - **Weak spots**: items you got wrong before.
 - **Retry missed** (from the results page): your missed items plus a few fresh ones from the same topics. Missed items come back until you get them right. The score counts first tries only.
 - **Results**: overall score, Žodynas and Gramatika side by side, which side is weaker (or "balanced"), the lowest area in the weaker side, and every mistake with your answer, the right answer, the reason, and a link to its revision card.

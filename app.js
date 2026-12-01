@@ -304,8 +304,10 @@
     if (!pages.length) { announce('No questions available for that.'); return; }
     const uniq = [], ids = new Set();
     pages.forEach(p => p.items.forEach(q => { if (!ids.has(q.id)) { ids.add(q.id); uniq.push(q); } }));
+    const steps = [];
+    pages.forEach((p, ex) => p.items.forEach((q, k) => steps.push({ q, page: p, ex, k, n: p.items.length })));
     session = {
-      mode, title, meta: meta || {}, instant: mode !== 'mock', pages, uniq, idx: 0,
+      mode, title, meta: meta || {}, instant: mode !== 'mock', pages, steps, uniq, idx: 0, ovOpen: false,
       answers: {}, first: {}, firstResp: {}, right: {}, orders: {}, started: Date.now(), done: false, result: null
     };
     go('#/test');
@@ -430,7 +432,12 @@
     a.focus({ preventScroll: true });
   }
 
+  let keyHandler = null;
+  document.addEventListener('keydown', e => { if (keyHandler) keyHandler(e); });
+
   function route() {
+    document.body.classList.remove('focus');
+    keyHandler = null;
     const hash = location.hash.replace(/^#\/?/, '');
     const [name, arg] = hash.split('/');
     document.querySelectorAll('.nav a').forEach(a => a.removeAttribute('aria-current'));
@@ -464,28 +471,29 @@
 
   function viewHome() {
     const d = daysToExam();
-    const countdown = d > 1 ? `${d} days until the final test (${EXAM_LABEL}).`
-      : d === 1 ? 'The final test is tomorrow.'
+    const countdown = d > 1 ? `${d} days until the final test · ${EXAM_LABEL}`
+      : d === 1 ? 'The final test is tomorrow'
       : d === 0 ? 'The final test is today. Good luck.' : '';
     const mocks = history.filter(e => e.mode === 'mock');
-    const best = mocks.length ? Math.max(...mocks.map(e => e.pct)) : null;
-    const last = history[history.length - 1];
-    const last5 = history.slice(-5);
-    const avg5 = last5.length ? Math.round(sum(last5.map(e => e.pct)) / last5.length) : null;
-    const weak = pickWeak();
-    const stat = (label, value) => h('div', null, h('dt', null, label), h('dd', null, value));
+    const lastMock = mocks[mocks.length - 1] || null;
     const share = g => Math.round(100 * (g === 'gramatika' ? MOCK_GRAMMAR_SHARE : 1 - MOCK_GRAMMAR_SHARE));
+    const startMock = () => startSession('mock', pickMock(), 'Mock test');
+
+    const hero = h('section', { class: 'mockcard', 'aria-labelledby': 'mock-h' },
+      countdown && h('p', { class: 'eyebrow' }, countdown),
+      h('h1', { id: 'mock-h', tabindex: '-1' }, lastMock ? 'Take another mock test' : 'Start with a mock test'),
+      h('p', null, `About ${MOCK_EXERCISES} workbook-style exercises, ${MOCK_ITEMS} items: ${share('gramatika')}% Gramatika, ${share('zodynas')}% Žodynas. No answers until the end, and you can go back and change any of them.`),
+      h('button', { class: 'btn primary big', type: 'button', onclick: startMock }, lastMock ? 'Start a new mock test' : 'Start the mock test'));
 
     const groupSections = GROUPS.map(g => h('section', { class: 'grp', 'aria-labelledby': 'g-' + g.id },
-      h('h2', { id: 'g-' + g.id }, g.title, ' ', h('span', { class: 'en' }, `(${g.en})`)),
-      h('p', { class: 'fine' }, `About ${share(g.id)}% of a mock test.`),
+      h('h3', { id: 'g-' + g.id }, g.title, ' ', h('span', { class: 'en' }, `(${g.en})`)),
       areasOf(g.id).map(a => {
         const m = mastery(q => q.area === a.id);
         const topics = areaTopics(a.id).filter(t => QUESTIONS.filter(q => q.area === a.id && q.topic === t).length >= HOME_TOPIC_MIN);
         return h('section', { class: 'area', 'aria-labelledby': 'a-' + a.id },
           h('div', { class: 'area-head' },
             h('div', { class: 'topic-main' },
-              h('h3', { id: 'a-' + a.id }, a.title),
+              h('h4', { id: 'a-' + a.id }, a.title),
               h('span', { class: 'topic-sub' }, `${a.desc} · ${m.n} items`)),
             h('button', { class: 'btn small', type: 'button', onclick: () => startSession('area', pickArea(a.id), 'Area: ' + a.title) }, 'Practise', h('span', { class: 'sr-only' }, ' ' + a.title)),
             h('div', { class: 'meter-wrap' }, meter(m, a.title + ': '))),
@@ -500,22 +508,63 @@
 
     mount(
       !storageOK && h('p', { class: 'banner' }, 'This browser is blocking saved data, so your scores will be lost when you close the page. Try a normal (non-private) window.'),
-      h('section', { class: 'hero' },
-        h('h1', { tabindex: '-1' }, 'Lithuanian A1.1 practice'),
-        countdown && h('p', { class: 'lede' }, countdown),
-        h('div', { class: 'cta-row' },
-          h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('mock', pickMock(), 'Mock test') }, `Take a mock test (about ${MOCK_EXERCISES} exercises, ${MOCK_ITEMS} items)`),
-          h('button', { class: 'btn', type: 'button', disabled: !weak.length, onclick: () => startSession('weak', pagesFromItems(pickWeak()), 'Weak spots') }, 'Review weak spots')),
-        h('p', { class: 'fine' }, `The mock test is laid out like the workbook: short exercises with a Lithuanian instruction, about ${share('gramatika')}% grammar and ${share('zodynas')}% vocabulary, no answers until the end. `,
-          weak.length ? `Weak spots picks up to ${WEAK_SIZE} items you got wrong before.` : 'Weak spots unlocks after your first attempt.')),
-      history.length > 0 && h('dl', { class: 'stats' },
-        stat('Attempts', history.length),
-        stat('Last score', last.pct + '%'),
-        stat('Best mock test', best == null ? '–' : best + '%'),
-        stat('Average of last 5', avg5 + '%')),
-      h('p', { class: 'fine practise-note' }, 'Practice rounds tell you straight away whether you were right and why. Practise a whole area, or one topic inside it; topic names open the revision card.'),
-      groupSections
+      hero,
+      lastMock && lastMockCard(lastMock, mocks[mocks.length - 2]),
+      h('section', { class: 'plan', 'aria-labelledby': 'plan-h' },
+        h('h2', { id: 'plan-h' }, 'Practise what the test showed'),
+        lastMock ? planList(lastMock)
+          : h('p', { class: 'empty' }, 'Your practice plan appears here after your first mock test: first the items you missed, then your weakest areas, lowest first.')),
+      h('details', { class: 'browse' },
+        h('summary', null, 'Practise any area or topic'),
+        h('p', { class: 'fine' }, 'Practice rounds tell you straight away whether you were right and why. Topic names open the revision card.'),
+        groupSections)
     );
+  }
+
+  function lastMockCard(e, prev) {
+    const reading = groupReading(e.byGroup, e.byArea);
+    const G = id => groupById[id].title;
+    const line = reading.kind === 'weaker' ? `${G(reading.weak)} is your weaker side (a ${reading.gap}-point gap).`
+      : reading.kind === 'balanced' ? `Balanced between ${G('zodynas')} and ${G('gramatika')}.` : '';
+    const d = prev ? e.pct - prev.pct : null;
+    return h('section', { class: 'card last', 'aria-labelledby': 'last-h' },
+      h('div', { class: 'last-head' },
+        h('h2', { id: 'last-h' }, 'Your last mock test'),
+        h('span', { class: 'big-score' }, h('strong', null, e.pct + '%'), ` ${e.correct} of ${e.total}`)),
+      h('p', { class: 'fine' }, fmtDate(e.t), d != null && ` · ${d === 0 ? 'same as' : (d > 0 ? 'up ' : 'down ') + Math.abs(d) + ' points from'} the one before`),
+      groupBars(e.byGroup),
+      line && h('p', { class: 'verdict-line' }, line));
+  }
+
+  function planList(e) {
+    const rows = [];
+    const missed = e.missed.filter(id => qById[id]);
+    if (missed.length) rows.push({
+      title: `Your ${plural(missed.length, 'mistake')}`,
+      sub: 'Missed items come back until you get them right, mixed with a few fresh ones from the same topics.',
+      start: () => startSession('retry', pickRetry(e), 'Retry: missed items')
+    });
+    Object.entries(e.byArea || {})
+      .filter(([a, v]) => areaById[a] && v[0] < v[1])
+      .map(([a, v]) => ({ a, c: v[0], n: v[1], p: pct(v[0], v[1]) }))
+      .sort((x, y) => x.p - y.p || y.n - x.n)
+      .slice(0, 3)
+      .forEach(x => rows.push({
+        title: areaTitle(x.a),
+        sub: `${groupById[areaById[x.a].group].title} · ${x.c} of ${x.n} right in your last mock test`,
+        start: () => startSession('area', pickArea(x.a), 'Area: ' + areaTitle(x.a))
+      }));
+    const weak = pickWeak();
+    if (history.length > 1 && weak.length >= 5) rows.push({
+      title: 'Weak spots',
+      sub: `${plural(weak.length, 'item')} you have missed before, across all your attempts.`,
+      start: () => startSession('weak', pagesFromItems(pickWeak()), 'Weak spots')
+    });
+    if (!rows.length) return h('p', { class: 'empty' }, 'Nothing missed in your last mock test. Take another one to check it holds, or practise any area below.');
+    return h('ol', { class: 'plan-list' }, rows.map((r, i) => h('li', { class: 'prow' },
+      h('span', { class: 'pno', 'aria-hidden': 'true' }, String(i + 1)),
+      h('div', { class: 'pmain' }, h('strong', null, r.title), h('span', { class: 'topic-sub' }, r.sub)),
+      h('button', { class: 'btn small', type: 'button', 'aria-label': 'Start: ' + r.title, onclick: r.start }, 'Start'))));
   }
 
   /* ---------- Revise ---------- */
@@ -568,41 +617,35 @@
     return kids;
   }
 
-  function widgetChoice(q, page, s, resp, ctx) {
+  function widgetChoice(q, page, s, resp) {
     let opts;
     if (q.type === 'pair') {
       const rights = page.items.filter(x => x.type === 'pair').map(x => x.answer);
       opts = page.pairOpts || (page.pairOpts = shuffle(rights.length >= 3 ? rights : q.pool));
-      const sel = h('select', { 'aria-label': `Item ${ctx.n}: ${q.q}`, lang: 'lt' }, h('option', { value: '' }, 'Choose…'), opts.map(r => h('option', { value: r }, r)));
-      if (resp) sel.value = resp;
-      const row = h('div', { class: 'mrow' }, h('span', { class: 'ml', lang: 'lt' }, q.q), sel);
-      return {
-        node: row,
-        get: () => sel.value || null,
-        lock: () => { sel.disabled = true; row.classList.add(sel.value === q.answer ? 'is-right' : 'is-wrong'); },
-        focus: () => sel.focus(),
-        onChange: fn => sel.addEventListener('change', fn)
-      };
+    } else {
+      opts = q.fixedOrder ? q.options : (s.orders[q.id] || (s.orders[q.id] = shuffle(q.options)));
     }
-    opts = q.fixedOrder ? q.options : (s.orders[q.id] || (s.orders[q.id] = shuffle(q.options)));
     const name = 'r' + uid();
     const inputs = [];
-    let blank = null;
-    let prompt = null;
+    let blank = null, prompt = null;
     if (q.type === 'choose') {
       blank = h('span', { class: 'blank chosen', 'aria-hidden': 'true' });
-      prompt = h('p', { class: 'iprompt', lang: 'lt' }, blankPrompt(q.q, blank));
+      prompt = h('p', { class: 'qprompt', lang: 'lt' }, blankPrompt(q.q, blank));
+    } else if (q.type === 'odd') {
+      prompt = h('p', { class: 'qprompt' }, 'Which word does not belong?');
+    } else if (q.type === 'pair') {
+      prompt = h('p', { class: 'qprompt', lang: 'lt' }, q.q);
     } else if (q.q) {
-      prompt = h('p', { class: 'iprompt', lang: q.type === 'tf' ? 'lt' : null }, q.q);
+      prompt = h('p', { class: 'qprompt', lang: q.type === 'tf' ? 'lt' : null }, q.q);
     }
     const showBlank = () => { if (blank) { const c = inputs.find(i => i.checked); blank.textContent = c ? c.value : ''; } };
-    const row = q.type !== 'mcq';
-    const group = h('div', { class: 'opts' + (row ? ' row' : ''), role: 'radiogroup', 'aria-label': `Item ${ctx.n}${q.type === 'odd' ? ': which word does not belong?' : ''}` }, opts.map(o => {
+    const group = h('div', { class: 'opts' + (q.type === 'tf' ? ' two' : ''), role: 'radiogroup', 'aria-label': 'Answers' }, opts.map((o, i) => {
       const inp = h('input', { type: 'radio', name, value: o });
       if (resp === o) inp.checked = true;
       inputs.push(inp);
       inp.addEventListener('change', showBlank);
-      return h('label', { class: 'opt', lang: q.type === 'mcq' ? null : 'lt' }, inp, h('span', null, o));
+      return h('label', { class: 'opt', lang: q.type === 'mcq' ? null : 'lt' }, inp,
+        i < 9 && h('span', { class: 'k', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'ot' }, o));
     }));
     showBlank();
     return {
@@ -614,6 +657,7 @@
         else if (i.checked) i.parentNode.classList.add('is-wrong');
       }),
       focus: () => (inputs.find(i => i.checked) || inputs[0]).focus(),
+      pick: k => { const i = inputs[k]; if (i && !i.disabled) { i.checked = true; i.dispatchEvent(new Event('change')); i.focus(); } },
       onChange: fn => inputs.forEach(i => i.addEventListener('change', fn))
     };
   }
@@ -624,20 +668,22 @@
     return words.length > 1 ? `(${words.length} words)` : `(${a.length} letters)`;
   }
 
-  function widgetText(q, page, resp, ctx) {
+  function widgetText(q, ctx) {
     const inp = h('input', {
       type: 'text', class: 'fill', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', lang: 'lt',
-      'aria-label': `Item ${ctx.n}: your answer`, size: q.strict ? 3 : 12
+      'aria-label': 'Your answer', size: q.strict ? 3 : null, placeholder: q.strict ? null : 'Type your answer'
     });
-    inp.value = resp || '';
-    inp.addEventListener('focus', () => { page.lastInput = inp; });
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.onEnter(inp); } });
+    inp.value = ctx.resp || '';
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.onEnter(); } });
     const inline = q.q.includes('___');
-    const prompt = inline
-      ? h('p', { class: 'iprompt' }, blankPrompt(q.q, inp))
-      : [h('p', { class: 'iprompt' }, q.q, q.type === 'clue' && [' ', h('span', { class: 'hint-len' }, clueHint(q))]), inp];
+    const echo = inline && h('span', { class: 'blank echo', 'aria-hidden': 'true' });
+    const sync = () => { if (echo) echo.textContent = inp.value; };
+    inp.addEventListener('input', sync);
+    sync();
+    const prompt = h('p', { class: 'qprompt', lang: inline ? 'lt' : null }, inline ? blankPrompt(q.q, echo) : q.q,
+      q.type === 'clue' && [' ', h('span', { class: 'hint-len' }, clueHint(q))]);
     return {
-      node: h('div', { class: 'textitem' + (inline ? ' inline' : '') }, prompt),
+      node: h('div', { class: 'textitem' }, prompt, inp),
       input: inp,
       get: () => (inp.value.trim() ? inp.value.trim() : null),
       lock: res => { inp.readOnly = true; inp.classList.add(res && res.ok ? 'is-right' : 'is-wrong'); },
@@ -646,7 +692,7 @@
     };
   }
 
-  function widgetOrder(q, s, resp, ctx) {
+  function widgetOrder(q, s, resp) {
     const words = q.answers[0].replace(/[.!?]+$/, '').split(' ');
     let tiles = s.orders[q.id];
     if (!tiles) {
@@ -660,8 +706,8 @@
       resp.forEach(w => { const i = tiles.findIndex((t, k) => t === w && !used.has(k)); if (i >= 0) { used.add(i); placed.push(i); } });
     }
     let locked = false;
-    const line = h('div', { class: 'line', role: 'group', 'aria-label': `Item ${ctx.n}: your sentence` });
-    const bank = h('div', { class: 'bank', role: 'group', 'aria-label': `Item ${ctx.n}: word bank` });
+    const line = h('div', { class: 'line', role: 'group', 'aria-label': 'Your sentence' });
+    const bank = h('div', { class: 'bank', role: 'group', 'aria-label': 'Word bank' });
     const listeners = [];
     function draw(focus) {
       line.replaceChildren(...placed.map(i => h('button', { type: 'button', class: 'tile placed', lang: 'lt', onclick: () => { if (locked) return; placed = placed.filter(x => x !== i); draw('line'); } }, tiles[i])));
@@ -675,7 +721,7 @@
     }
     draw();
     return {
-      node: [h('p', { class: 'iprompt' }, q.q.replace(/^Build the sentence: /, '')), h('div', { class: 'order' }, line, bank,
+      node: [h('p', { class: 'qprompt' }, q.q.replace(/^Build the sentence: /, '')), h('div', { class: 'order' }, line, bank,
         h('button', { type: 'button', class: 'btn tiny ghost', onclick: () => { if (locked) return; placed = []; draw('bank'); } }, 'Clear'))],
       get: () => (placed.length ? placed.map(i => tiles[i]) : null),
       full: () => placed.length === tiles.length,
@@ -685,22 +731,21 @@
     };
   }
 
-  function widgetMatch(q, s, resp, ctx) {
+  function widgetMatch(q, s, resp) {
     const rights = s.orders[q.id] || (s.orders[q.id] = shuffle(q.pairs.map(p => p[1])));
-    const selects = q.pairs.map((p, i) => {
-      const sel = h('select', { 'aria-label': `Item ${ctx.n}: ${p[0]}` }, h('option', { value: '' }, 'Choose…'), rights.map(r => h('option', { value: r }, r)));
-      if (resp && resp[i]) sel.value = resp[i];
+    const selects = q.pairs.map(p => {
+      const sel = h('select', { 'aria-label': p[0] }, h('option', { value: '' }, 'Choose…'), rights.map(r => h('option', { value: r }, r)));
       return sel;
     });
+    selects.forEach((sel, i) => { if (resp && resp[i]) sel.value = resp[i]; });
     const rows = q.pairs.map((p, i) => h('div', { class: 'mrow' }, h('span', { class: 'ml', lang: 'lt' }, p[0]), selects[i]));
     return {
-      node: [h('p', { class: 'iprompt' }, q.q), h('div', { class: 'match' }, rows)],
+      node: [h('p', { class: 'qprompt' }, q.q), h('div', { class: 'match' }, rows)],
       get: () => (selects.some(x => x.value) ? selects.map(x => x.value) : null),
       full: () => selects.every(x => x.value),
       lock: () => selects.forEach((sel, i) => {
         sel.disabled = true;
-        const ok = sel.value === q.pairs[i][1];
-        rows[i].classList.add(ok ? 'is-right' : 'is-wrong');
+        rows[i].classList.add(sel.value === q.pairs[i][1] ? 'is-right' : 'is-wrong');
       }),
       focus: () => selects[0].focus(),
       onChange: fn => selects.forEach(x => x.addEventListener('change', fn))
@@ -708,164 +753,155 @@
   }
 
   function buildWidget(q, page, s, resp, ctx) {
-    if (CHOICE_TYPES.has(q.type)) return widgetChoice(q, page, s, resp, ctx);
-    if (TEXT_TYPES.has(q.type)) return widgetText(q, page, resp, ctx);
-    if (q.type === 'order') return widgetOrder(q, s, resp, ctx);
-    return widgetMatch(q, s, resp, ctx);
+    if (CHOICE_TYPES.has(q.type)) return widgetChoice(q, page, s, resp);
+    if (TEXT_TYPES.has(q.type)) return widgetText(q, Object.assign({ resp }, ctx));
+    if (q.type === 'order') return widgetOrder(q, s, resp);
+    return widgetMatch(q, s, resp);
   }
   const isAnswered = w => (w.full ? w.full() : w.get() != null);
 
-  /* ---------- Test: page view ---------- */
+  /* ---------- Test: one item per screen ---------- */
   function viewTest() {
     const s = session;
-    const page = s.pages[s.idx];
-    const isLast = s.idx === s.pages.length - 1;
+    const st = s.steps[s.idx], q = st.q, page = st.page;
+    const total = s.steps.length;
+    const isLast = s.idx === total - 1;
+    const mock = s.mode === 'mock';
     let checked = false;
 
-    const msg = h('p', { class: 'msg', role: 'status' });
-    const actions = h('div', { class: 'actions' });
-    const fbSlots = page.items.map(() => h('div', { class: 'fb-slot' }));
-    const widgets = [];
+    const prior = mock ? s.answers[q.id] : null;
+    const w = buildWidget(q, page, s, prior && prior.response, { onEnter: () => primary() });
+    const answered = () => isAnswered(w);
 
-    const answeredTotal = () => s.uniq.filter(q => s.answers[q.id]).length;
-    const left = s.mode === 'retry' ? s.uniq.filter(q => !s.right[q.id]).length : 0;
-    const progressText = s.mode === 'retry'
-      ? `${plural(left, 'item')} to get right`
-      : s.mode === 'mock'
-        ? `Exercise ${s.idx + 1} of ${s.pages.length} · ${answeredTotal()} of ${s.uniq.length} items answered`
-        : `Page ${s.idx + 1} of ${s.pages.length}`;
-    const progressPct = s.mode === 'retry'
-      ? Math.round(100 * (1 - left / Math.max(1, s.uniq.length)))
-      : Math.round(100 * s.idx / s.pages.length);
-
-    function saveCurrent() {
-      if (s.mode !== 'mock') return;
-      page.items.forEach((q, i) => {
-        const r = widgets[i].get();
-        if (r == null) delete s.answers[q.id]; else s.answers[q.id] = { response: r };
-      });
+    function save() {
+      if (!mock) return;
+      const r = w.get();
+      if (r == null) delete s.answers[q.id]; else s.answers[q.id] = { response: r };
     }
-    function go(to) { saveCurrent(); s.idx = to; viewTest(); }
-
-    function onEnter(inp) {
-      const inputs = widgets.map(w => w.input).filter(Boolean);
-      const k = inputs.indexOf(inp);
-      if (k >= 0 && k < inputs.length - 1) inputs[k + 1].focus();
-      else if (s.instant) checkPage(); else nextExam();
+    function jump(to) { save(); s.idx = to; viewTest(); }
+    function nextMock() {
+      save();
+      if (!isLast) { s.idx++; viewTest(); return; }
+      const unanswered = s.uniq.filter(x => !s.answers[x.id]).length;
+      if (unanswered && !confirm(`You left ${plural(unanswered, 'item')} unanswered. Finish anyway?`)) return;
+      finish();
+    }
+    function cont() { s.idx++; if (s.idx >= s.steps.length) finish(); else viewTest(); }
+    function primary() {
+      if (mock) nextMock();
+      else if (!checked) checkItem();
+      else cont();
     }
 
-    function checkPage() {
-      if (checked) return;
-      const missing = widgets.findIndex(w => !isAnswered(w));
-      if (missing >= 0) {
-        const n = widgets.filter(w => !isAnswered(w)).length;
-        msg.textContent = `Answer every item first (${n} left). Word-order items need every word.`;
-        widgets[missing].focus();
-        return;
+    const bar = h('div', { class: 'bar', role: 'region', 'aria-label': mock ? 'Navigation' : 'Check your answer' });
+    const barIn = h('div', { class: 'bar-in' });
+    bar.append(barIn);
+    const spacer = h('div', { class: 'bar-space', 'aria-hidden': 'true' });
+    const fitSpacer = () => { spacer.style.height = bar.offsetHeight + 'px'; };
+
+    let primaryBtn;
+    if (mock) {
+      primaryBtn = h('button', { class: 'btn primary', type: 'button', id: 'next', onclick: nextMock }, isLast ? 'Finish' : 'Next');
+      barIn.append(h('button', { class: 'btn ghost', type: 'button', disabled: s.idx === 0, onclick: () => jump(s.idx - 1) }, 'Back'), primaryBtn);
+    } else {
+      primaryBtn = h('button', { class: 'btn primary wide', type: 'button', id: 'check', onclick: checkItem }, 'Check');
+      barIn.append(primaryBtn);
+    }
+    function update() {
+      if (mock) {
+        if (!isLast) primaryBtn.textContent = answered() ? 'Next' : 'Skip';
+        primaryBtn.classList.toggle('primary', isLast || answered());
       }
-      msg.textContent = '';
-      checked = true;
-      const wrong = [];
-      page.items.forEach((q, i) => {
-        const r = widgets[i].get();
-        const res = check(q, r);
-        if (!(q.id in s.first)) { s.first[q.id] = res.ok; s.firstResp[q.id] = r; recordFirst(q, res.ok); }
-        else recordLater(q, res.ok);
-        s.right[q.id] = res.ok;
-        s.answers[q.id] = { response: r };
-        widgets[i].lock(res);
-        fbSlots[i].replaceChildren(feedback(q, r, res));
-        if (!res.ok) wrong.push(q);
-      });
-      saveAll();
-      if (s.mode === 'retry' && wrong.length) s.pages.push(...pagesFromItems(wrong));
-      const ok = page.items.length - wrong.length;
-      const summary = `${ok} of ${page.items.length} right on this page.`;
-      announce(summary);
-      const last = s.idx + 1 >= s.pages.length;
-      actions.replaceChildren(
-        h('p', { class: 'page-score' }, summary, s.mode === 'retry' && wrong.length ? ' The ones you missed come back later.' : ''),
-        h('button', { class: 'btn primary', type: 'button', id: 'next', onclick: () => { s.idx++; if (s.idx >= s.pages.length) finish(); else viewTest(); } },
-          last ? 'See results' : 'Next page'));
-      const nb = document.getElementById('next'); if (nb) nb.focus();
+      else primaryBtn.disabled = !answered();
     }
+    if (w.onChange) w.onChange(update);
+    update();
 
-    function nextExam() {
-      saveCurrent();
-      if (isLast) {
-        const unanswered = s.uniq.filter(x => !s.answers[x.id]).length;
-        if (unanswered && !confirm(`You left ${plural(unanswered, 'item')} unanswered. Finish anyway?`)) return;
-        finish();
-      } else { s.idx++; viewTest(); }
-    }
-
-    const hasText = page.items.some(q => TEXT_TYPES.has(q.type));
-    const list = h('ol', { class: 'items' }, page.items.map((q, i) => {
-      const prior = s.instant ? null : s.answers[q.id];
-      const w = buildWidget(q, page, s, prior && prior.response, { n: i + 1, onEnter });
-      widgets.push(w);
-      if (w.onChange) w.onChange(() => { msg.textContent = ''; });
-      return h('li', { class: 'item t-' + q.type, 'data-qid': q.id },
-        s.instant && h('p', { class: 'qtopic' }, `${groupById[q.group].title} · ${areaTitle(q.area)} · ${topicTitle(q.topic)}`),
-        w.node, fbSlots[i]);
-    }));
-
-    const keys = hasText && h('div', { class: 'dia', role: 'group', 'aria-label': 'Lithuanian letters: insert into the last answer box you used' },
+    const keys = TEXT_TYPES.has(q.type) && h('div', { class: 'dia', role: 'group', 'aria-label': 'Lithuanian letters' },
       'ąčęėįšųūž'.split('').map(ch => h('button', {
         type: 'button', class: 'key', 'aria-label': 'Insert ' + ch,
         onmousedown: e => e.preventDefault(),
-        onclick: () => {
-          const target = page.lastInput && document.contains(page.lastInput) && !page.lastInput.readOnly ? page.lastInput : widgets.map(w => w.input).find(x => x && !x.readOnly);
-          if (target) insertAt(target, ch);
-        }
+        onclick: () => { if (!w.input.readOnly) insertAt(w.input, ch); }
       }, ch)));
 
-    if (keys) {
-      // The letter keys sit under whichever answer box is in use, so they stay next to it on a phone.
-      const place = inp => { const li = inp.closest('li.item'); if (li && keys.parentNode !== li) li.insertBefore(keys, li.querySelector('.fb-slot')); };
-      const inputs = widgets.map(w => w.input).filter(Boolean);
-      inputs.forEach(inp => inp.addEventListener('focus', () => place(inp)));
-      place(inputs[0]);
+    function checkItem() {
+      if (checked) return;
+      if (!answered()) { announce(q.type === 'order' ? 'Use every word first.' : 'Answer first.'); w.focus(); return; }
+      checked = true;
+      const r = w.get(), res = check(q, r);
+      if (!(q.id in s.first)) { s.first[q.id] = res.ok; s.firstResp[q.id] = r; recordFirst(q, res.ok); }
+      else recordLater(q, res.ok);
+      s.right[q.id] = res.ok;
+      s.answers[q.id] = { response: r };
+      saveAll();
+      w.lock(res);
+      if (keys) keys.remove();
+      const again = s.mode === 'retry' && !res.ok;
+      if (again) s.steps.push(Object.assign({}, st));
+      const last = s.idx + 1 >= s.steps.length;
+      bar.className = 'bar fb ' + (res.ok ? 'ok' : 'bad');
+      barIn.replaceChildren(feedback(q, r, res, again),
+        h('button', { class: 'btn primary wide', type: 'button', id: 'next', onclick: cont }, last ? 'See results' : 'Continue'));
+      announce(res.ok ? 'Correct.' : 'Not quite.');
+      fitSpacer();
+      document.getElementById('next').focus({ preventScroll: true });
     }
 
-    if (s.instant) {
-      actions.append(h('button', { class: 'btn primary', type: 'button', onclick: checkPage }, 'Check answers'));
-    } else {
-      actions.append(
-        h('button', { class: 'btn ghost', type: 'button', disabled: s.idx === 0, onclick: () => go(s.idx - 1) }, 'Previous'),
-        h('button', { class: 'btn primary', type: 'button', onclick: nextExam }, isLast ? 'Finish and see score' : 'Next exercise'));
-    }
+    keyHandler = e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target, tag = t.tagName;
+      const typing = (tag === 'INPUT' && t.type === 'text') || tag === 'SELECT' || tag === 'TEXTAREA';
+      if (typing) return;
+      if (/^[1-9]$/.test(e.key) && w.pick && !checked) { e.preventDefault(); w.pick(Number(e.key) - 1); }
+      else if (e.key === 'Enter' && !['BUTTON', 'A', 'SUMMARY'].includes(tag)) { e.preventDefault(); primary(); }
+    };
 
-    const dots = !s.instant && h('ol', { class: 'dots', 'aria-label': 'Jump to exercise' }, s.pages.map((p, i) => {
-      const n = p.items.filter(q => s.answers[q.id]).length;
-      const state = n === 0 ? 'not started' : n === p.items.length ? 'all answered' : `${n} of ${p.items.length} answered`;
-      return h('li', null, h('button', {
-        type: 'button', class: 'dot' + (i === s.idx ? ' current' : '') + (n === p.items.length ? ' done' : n ? ' part' : ''),
-        'aria-label': `Exercise ${i + 1}, ${state}`, 'aria-current': i === s.idx ? 'step' : null,
-        onclick: () => go(i)
-      }, String(i + 1)));
-    }));
+    const answeredCount = s.uniq.filter(x => s.answers[x.id]).length;
+    const left = s.mode === 'retry' ? s.uniq.filter(x => !s.right[x.id]).length : 0;
+    const progressPct = s.mode === 'retry'
+      ? Math.round(100 * (1 - left / Math.max(1, s.uniq.length)))
+      : Math.round(100 * s.idx / total);
+    const counter = s.mode === 'retry' ? `${left} to go` : `${s.idx + 1} / ${total}`;
+    const quit = () => { if (leaveGuard({ preventDefault() {} })) location.hash = '#/'; };
 
-    const text = page.text && h('div', { class: 'reading', lang: 'lt' }, page.text);
-    const bank = page.bank && h('p', { class: 'wbank', lang: 'lt' }, page.bank.map(w => h('span', null, w)));
+    const overview = mock && h('details', { class: 'overview', open: s.ovOpen ? true : null, ontoggle: e => { s.ovOpen = e.target.open; } },
+      h('summary', null, `${answeredCount} of ${s.uniq.length} answered · jump to an item`),
+      h('div', { class: 'ov' }, s.pages.map((p, pi) => h('div', { class: 'ov-ex' },
+        h('span', { class: 'ov-l', lang: 'lt' }, `${pi + 1} pratimas`),
+        h('div', { class: 'ov-items' }, p.items.map(it => {
+          const i = s.steps.findIndex(x => x.q === it);
+          const done = !!s.answers[it.id];
+          return h('button', {
+            type: 'button', class: 'ov-b' + (done ? ' done' : '') + (i === s.idx ? ' current' : ''),
+            'aria-label': `Item ${i + 1}, ${done ? 'answered' : 'not answered'}`, 'aria-current': i === s.idx ? 'step' : null,
+            onclick: () => jump(i)
+          }, String(i + 1));
+        }))))));
+
+    const eyebrow = mock
+      ? [h('span', { lang: 'lt' }, `${st.ex + 1} pratimas · ${st.k + 1} iš ${st.n}`), h('span', { class: 'sr-only' }, ` (exercise ${st.ex + 1}, item ${st.k + 1} of ${st.n})`)]
+      : `${groupById[q.group].title} · ${areaTitle(q.area)}`;
 
     mount(
-      h('div', { class: 'test-top' },
-        h('span', { class: 'mode' }, s.title),
-        h('button', { class: 'btn small ghost', type: 'button', onclick: () => { if (leaveGuard({ preventDefault() {} })) location.hash = '#/'; } }, 'Quit')),
-      h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(progressPct), 'aria-label': 'Progress' }, h('span', { style: `width:${progressPct}%` })),
-      h('p', { class: 'progress-txt' }, progressText),
-      dots,
-      h('section', { class: 'exercise', 'aria-labelledby': 'ex-h' },
-        h('p', { class: 'ex-no', lang: 'lt' }, `${s.idx + 1} pratimas`, h('span', { class: 'sr-only' }, ' (exercise)')),
+      h('div', { class: 'ttop' },
+        h('button', { class: 'xbtn', type: 'button', 'aria-label': mock ? 'Quit the test' : 'Quit this round', onclick: quit }, h('span', { 'aria-hidden': 'true' }, '✕')),
+        h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(progressPct), 'aria-label': s.title }, h('span', { style: `width:${progressPct}%` })),
+        h('span', { class: 'count' }, counter)),
+      overview,
+      h('section', { class: 'step', 'aria-labelledby': 'ex-h' },
+        h('p', { class: 'ex-no' }, eyebrow),
         h('h1', { class: 'ex-h', id: 'ex-h', tabindex: '-1', lang: 'lt' }, page.instr),
         h('p', { class: 'gloss' }, page.gloss),
-        text, bank, list, msg),
-      actions
+        page.text && h('div', { class: 'reading', lang: 'lt' }, page.text),
+        page.bank && h('p', { class: 'wbank', lang: 'lt' }, page.bank.map(x => h('span', null, x))),
+        h('div', { class: 'item t-' + q.type, 'data-qid': q.id }, w.node, keys)),
+      spacer,
+      bar
     );
-    const first = widgets.find(w => !isAnswered(w)) || widgets[0];
+    document.body.classList.add('focus');
+    fitSpacer();
     setTimeout(() => {
-      if (first && first.input) first.input.focus({ preventScroll: true });
+      if (w.input) w.input.focus({ preventScroll: true });
       else { const hd = document.getElementById('ex-h'); if (hd) hd.focus({ preventScroll: true }); }
     }, 0);
   }
@@ -875,20 +911,21 @@
       topicTitle(q.topic) + (newTab ? ' (opens in a new tab)' : '')));
   }
 
-  function feedback(q, resp, res) {
+  function feedback(q, resp, res, again) {
     if (res.ok) {
-      return h('div', { class: 'fb ok' },
-        h('p', { class: 'fb-h' }, h('span', { 'aria-hidden': 'true' }, '✓ '), 'Correct.'),
+      return h('div', { class: 'fbc' },
+        h('p', { class: 'fb-h' }, h('span', { 'aria-hidden': 'true' }, '✓ '), 'Correct'),
         res.note && h('p', { class: 'note' }, res.note),
         h('details', null, h('summary', null, 'Why'), h('p', { class: 'why', html: q.why })));
     }
-    return h('div', { class: 'fb bad' },
-      h('p', { class: 'fb-h' }, h('span', { 'aria-hidden': 'true' }, '✗ '), 'Not quite.'),
-      h('p', null, 'You answered: ', h('em', { lang: 'lt' }, showResponse(q, resp))),
+    return h('div', { class: 'fbc' },
+      h('p', { class: 'fb-h' }, h('span', { 'aria-hidden': 'true' }, '✗ '), 'Not quite'),
       h('div', { class: 'ans' }, 'Correct answer: ', correctNode(q)),
+      h('p', { class: 'yours' }, 'You answered: ', h('em', { lang: 'lt' }, showResponse(q, resp))),
       res.note && h('p', { class: 'note' }, res.note),
       h('p', { class: 'why', html: q.why }),
-      revisePara(q, true));
+      revisePara(q, true),
+      again && h('p', { class: 'fine' }, 'This one comes back later in the round.'));
   }
 
   /* ---------- Results ---------- */
@@ -923,7 +960,7 @@
         verdict(reading, { missed: r.missed })),
       h('div', { class: 'cta-row' },
         missed.length > 0 && h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('retry', pickRetry(r), 'Retry: missed items') }, 'Practise the items I missed'),
-        h('button', { class: 'btn', type: 'button', onclick: () => { session = null; location.hash = '#/'; } }, 'Back to home')),
+        h('button', { class: 'btn', type: 'button', onclick: () => { session = null; location.hash = '#/'; } }, r.mode === 'mock' ? 'See your practice plan' : 'Back to home')),
       weakTopics.length > 0 && h('section', null,
         h('h2', null, 'Topics to revise'),
         h('ul', { class: 'topics' }, weakTopics.map(([t, v]) => h('li', { class: 'topic' },

@@ -36,14 +36,11 @@ async function answerItem(page, li, q, how) {
   if (how === 'skip') return;
   const right = how === 'right';
   const t = q.type;
-  if (t === 'pair') {
-    const sel = li.locator('select');
-    const opts = await sel.locator('option').evaluateAll(os => os.map(o => o.value).filter(Boolean));
-    const pick = right ? q.answer : opts.find(v => v !== q.answer);
-    await sel.selectOption(pick);
-  } else if (['mcq', 'choose', 'odd', 'tf'].includes(t)) {
-    const val = right ? q.answer : q.options.find(o => o !== q.answer);
-    await li.evaluate((el, v) => { [...el.querySelectorAll('input[type=radio]')].find(i => i.value === v).click(); }, val);
+  if (['mcq', 'choose', 'odd', 'tf', 'pair'].includes(t)) {
+    await li.evaluate((el, [ans, right]) => {
+      const radios = [...el.querySelectorAll('input[type=radio]')];
+      (right ? radios.find(i => i.value === ans) : radios.find(i => i.value !== ans)).click();
+    }, [q.answer, right]);
   } else if (t === 'fill' || t === 'clue') {
     await li.locator('input.fill').fill(right ? q.answers[0] : 'xyz');
   } else if (t === 'order') {
@@ -58,39 +55,41 @@ async function answerItem(page, li, q, how) {
   }
 }
 
-async function answerPage(page, decide) {
-  const items = page.locator('li.item');
-  const n = await items.count();
-  const info = [];
-  for (let i = 0; i < n; i++) {
-    const li = items.nth(i);
-    const q = await qData(page, await li.getAttribute('data-qid'));
-    const how = decide(q);
-    await answerItem(page, li, q, how);
-    info.push({ q, how });
-  }
-  return info;
+// Answers the item on screen; returns { q, how }.
+async function answerCurrent(page, decide) {
+  const li = page.locator('.step .item');
+  const q = await qData(page, await li.getAttribute('data-qid'));
+  const how = decide(q);
+  await answerItem(page, li, q, how);
+  return { q, how };
 }
+const hasAnswer = page => page.locator('.step .item').evaluate(el =>
+  !!el.querySelector('input[type=radio]:checked') || [...el.querySelectorAll('input.fill')].some(i => i.value) || !!el.querySelector('.line .tile') || [...el.querySelectorAll('select')].some(s => s.value));
+
+const startMock = async page => {
+  await page.goto(URL + '#/');
+  await page.getByRole('button', { name: /^Start (the|a new) mock test$/ }).click();
+  await page.waitForSelector('.step');
+};
 
 async function runMock(page, decide, label, shots) {
-  await page.goto(URL + '#/');
-  await page.getByRole('button', { name: /Take a mock test/ }).click();
-  await page.waitForSelector('.exercise');
-  const pages = await page.locator('.dots button').count();
+  await startMock(page);
+  const total = await page.locator('.ov-b').count();
+  const pages = await page.locator('.ov-ex').count();
   const all = [];
-  for (let p = 0; p < pages; p++) {
-    if (shots && p < 3) await page.screenshot({ path: path.join(OUT, `${label}-page${p + 1}.png`), fullPage: true });
-    const info = await answerPage(page, decide);
-    all.push(...info);
-    // Go back once and forward again on the second page: answers must survive.
-    if (p === 1 && info.some(x => x.how !== 'skip')) {
-      await page.getByRole('button', { name: 'Previous' }).click();
-      await page.getByRole('button', { name: 'Next exercise' }).click();
-      const kept = await page.locator('.dots button').nth(1).getAttribute('class');
-      ok(/done|part/.test(kept), `${label}: answers kept after going back and forward`);
+  for (let i = 0; i < total; i++) {
+    if (shots && i < 3) await page.screenshot({ path: path.join(OUT, `${label}-item${i + 1}.png`), fullPage: true });
+    const info = await answerCurrent(page, decide);
+    all.push(info);
+    // Go back once and forward again: answers must survive both ways.
+    if (i === 1) {
+      const had = all[0].how !== 'skip';
+      await page.getByRole('button', { name: 'Back' }).click();
+      ok((await hasAnswer(page)) === had, `${label}: going back shows the earlier answer`);
+      await page.locator('#next').click();
+      ok((await hasAnswer(page)) === (info.how !== 'skip'), `${label}: answer kept after going back and forward`);
     }
-    const finish = page.getByRole('button', { name: 'Finish and see score' });
-    if (await finish.count()) await finish.click(); else await page.getByRole('button', { name: 'Next exercise' }).click();
+    await page.locator('#next').click();
   }
   await page.waitForSelector('.result-head');
   return { all, pages };
@@ -122,9 +121,11 @@ async function run(browser, r) {
   });
   ok(units.join() === 'weaker,balanced,single', `threshold logic: ${units.join(', ')}`);
 
-  // Home
-  ok(await page.locator('h2', { hasText: 'Žodynas' }).count() === 1 && await page.locator('h2', { hasText: 'Gramatika' }).count() === 1, 'home lists Žodynas and Gramatika');
-  ok(/days until the final test|tomorrow|today/.test(await page.locator('.lede').first().innerText()), 'countdown shown');
+  // Home: mock test first, plan empty until a mock exists
+  ok(/days until the final test|tomorrow|today/i.test(await page.locator('.mockcard .eyebrow').innerText()), 'home: countdown shown');
+  ok(await page.locator('.plan .empty').count() === 1, 'home: plan waits for a first mock test');
+  await page.locator('.browse summary').click();
+  ok(await page.locator('.browse h3', { hasText: 'Žodynas' }).count() === 1 && await page.locator('.browse h3', { hasText: 'Gramatika' }).count() === 1, 'home: browse lists Žodynas and Gramatika');
 
   // 1. Gramatika right, Žodynas wrong → Žodynas weaker
   let m = await runMock(page, q => (q.group === 'gramatika' ? 'right' : 'wrong'), 'mockA', shots);
@@ -139,29 +140,37 @@ async function run(browser, r) {
   ok(await page.locator('details.review .why').count() === mistakes && await page.locator('details.review .rev a').count() === mistakes, 'mock A: every mistake has an explanation and a revision link');
   if (shots) await page.screenshot({ path: path.join(OUT, 'results-weaker.png'), fullPage: true });
 
-  // 2. Retry loop: first pass wrong, later passes right
-  await page.getByRole('button', { name: 'Practise the items I missed' }).click();
-  await page.waitForSelector('.exercise');
+  // Home now shows the last mock and a plan built from it
+  await page.getByRole('button', { name: 'See your practice plan' }).click();
+  await page.waitForSelector('.plan-list');
+  const rows = await page.locator('.plan-list .prow').allInnerTexts();
+  ok(/16 mistakes/.test(rows[0] || ''), 'home plan: first step is the 16 mistakes');
+  ok(rows.length >= 2 && rows.slice(1).every(r => /Žodynas · 0 of \d+ right/.test(r) || /Weak spots/.test(r)), 'home plan: then the weakest areas (all Žodynas here)');
+  ok(/Žodynas is your weaker side/.test(await page.locator('.last').innerText()), 'home: last mock card names the weaker side');
+  if (shots) await page.screenshot({ path: path.join(OUT, 'home-plan.png'), fullPage: true });
+
+  // 2. Retry loop from the plan: first try wrong, later tries right
+  await page.getByRole('button', { name: 'Start: Your 16 mistakes' }).click();
+  await page.waitForSelector('.step');
   const seenWrong = new Set();
-  let pagesDone = 0;
-  while (await page.locator('.exercise').count() && pagesDone < 60) {
-    const info = await answerPage(page, q => (seenWrong.has(q.id) ? 'right' : (seenWrong.add(q.id), 'wrong')));
-    await page.getByRole('button', { name: 'Check answers' }).click();
-    if (pagesDone === 0) {
-      const fb = page.locator('.fb.bad').first();
-      ok(await fb.locator('em').count() && await fb.locator('.ans').count() && await fb.locator('.why').count(), 'retry: wrong answer shows your answer, correct answer and why');
+  let steps = 0;
+  while (steps < 120) {
+    await answerCurrent(page, q => (seenWrong.has(q.id) ? 'right' : (seenWrong.add(q.id), 'wrong')));
+    await page.locator('#check').click();
+    if (steps === 0) {
+      const fb = page.locator('.bar.fb.bad');
+      ok(await fb.locator('.yours em').count() && await fb.locator('.ans').count() && await fb.locator('.why').count(), 'retry: wrong answer shows your answer, correct answer and why');
       ok(await fb.locator('a[target="_blank"]').count() === 1, 'retry: revision link opens in a new tab');
-      if (shots) await page.screenshot({ path: path.join(OUT, 'retry-feedback.png'), fullPage: true });
+      ok(/comes back later/.test(await fb.innerText()), 'retry: says the item comes back');
+      if (shots) await page.screenshot({ path: path.join(OUT, 'retry-feedback.png') });
     }
-    pagesDone++;
-    const next = page.locator('#next');
-    const label = await next.innerText();
-    await next.click();
+    steps++;
+    const label = await page.locator('#next').innerText();
+    await page.locator('#next').click();
     if (label === 'See results') break;
-    void info;
   }
   await page.waitForSelector('.result-head');
-  ok(/first try/.test(await page.locator('.result-head').innerText()), `retry: finished after ${pagesDone} pages, scored on first try`);
+  ok(/first try/.test(await page.locator('.result-head').innerText()), `retry: finished after ${steps} screens, scored on first try`);
   ok(/^0 out of/.test(await page.locator('.result-head h1').innerText()), 'retry: first-try score is 0 when every first try was wrong');
 
   // 3. All right → balanced
@@ -180,30 +189,41 @@ async function run(browser, r) {
   ok(/Gramatika is your weaker side/.test(v), 'mock C: says Gramatika is weaker');
   ok(/Lowest area inside Gramatika/.test(v), 'mock C: names the lowest Gramatika area');
 
-  // 5. Practice with typing: Cases area, on-screen letter keys
-  await page.goto(URL + '#/');
-  await page.getByRole('button', { name: 'Practise Cases', exact: true }).click();
-  await page.waitForSelector('.exercise');
-  for (let k = 0; k < 10 && !(await page.locator('input.fill').count()); k++) {
-    await answerPage(page, () => 'right');
-    await page.getByRole('button', { name: 'Check answers' }).click();
+  // 5. Practice with typing: Cases area, on-screen letter keys, keyboard number keys
+  const startCases = async () => {
+    await page.goto(URL + '#/');
+    await page.locator('.browse summary').click();
+    await page.getByRole('button', { name: 'Practise Cases', exact: true }).click();
+    await page.waitForSelector('.step');
+  };
+  await startCases();
+  ok(await page.locator('#check').isDisabled(), 'practice: Check is disabled until you answer');
+  for (let k = 0; k < 30 && !(await page.locator('.step input.fill').count()); k++) {
+    await answerCurrent(page, () => 'right');
+    await page.locator('#check').click();
     const label = await page.locator('#next').innerText();
     await page.locator('#next').click();
-    if (label === 'See results') { await page.goto(URL + '#/'); await page.getByRole('button', { name: 'Practise Cases', exact: true }).click(); }
-    await page.waitForSelector('.exercise');
+    if (label === 'See results') await startCases();
+    await page.waitForSelector('.step');
   }
-  const input = page.locator('input.fill').last();
+  const input = page.locator('.step input.fill');
   await input.click();
   await input.fill('Palang');
   await page.getByRole('button', { name: 'Insert ą' }).click();
   await page.getByRole('button', { name: 'Insert ė' }).click();
-  ok((await input.inputValue()) === 'Palangąė', 'letter keys insert ą and ė into the box in use');
-  ok(await input.evaluate(el => !!el.closest('li.item').querySelector('.dia')), 'letter keys sit under the box in use');
-  if (shots) await page.screenshot({ path: path.join(OUT, 'practice-keys.png'), fullPage: true });
-  await answerPage(page, () => 'right');
-  await page.getByRole('button', { name: 'Check answers' }).click();
-  ok(await page.locator('.fb.ok').count() === await page.locator('li.item').count(), 'practice: all right → every item says Correct');
-  ok(/right on this page/.test(await page.locator('.page-score').innerText()), 'practice: page score shown');
+  ok((await input.inputValue()) === 'Palangąė', 'letter keys insert ą and ė');
+  if (shots) await page.screenshot({ path: path.join(OUT, 'practice-keys.png') });
+  await answerCurrent(page, () => 'right');
+  await input.press('Enter');
+  ok(await page.locator('.bar.fb.ok').count() === 1, 'practice: Enter checks, right answer says Correct');
+  if (shots) await page.screenshot({ path: path.join(OUT, 'practice-correct.png') });
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.step, .result-head');
+  if (await page.locator('.step .opt').count()) {
+    await page.locator('#ex-h').focus();
+    await page.keyboard.press('2');
+    ok(await page.locator('.step .opt').nth(1).evaluate(l => l.querySelector('input').checked), 'practice: number key 2 picks the second answer');
+  }
 
   // Spelling leniency: a missing mark mid-word passes with a note; on the last letter (the case ending) it fails.
   const spell = await page.evaluate(() => {
@@ -249,16 +269,14 @@ async function run(browser, r) {
     ok(w <= 390, `phone 390px: ${name} fits (${w}px)`);
   };
   await overflow('home');
-  await phone.getByRole('button', { name: /Take a mock test/ }).click();
-  await phone.waitForSelector('.exercise');
-  const phonePages = await phone.locator('.dots button').count();
-  for (let p = 0; p < phonePages; p++) {
-    await overflow(`mock exercise ${p + 1}`);
-    if (shots && p < 4) await phone.screenshot({ path: path.join(OUT, `phone-ex${p + 1}.png`), fullPage: true });
-    await answerPage(phone, q => (q.group === 'zodynas' ? 'right' : 'wrong'));
-    const finish = phone.getByRole('button', { name: 'Finish and see score' });
-    if (await finish.count()) { await finish.click(); break; }
-    await phone.getByRole('button', { name: 'Next exercise' }).click();
+  await phone.getByRole('button', { name: /^Start (the|a new) mock test$/ }).click();
+  await phone.waitForSelector('.step');
+  const phoneTotal = await phone.locator('.ov-b').count();
+  for (let i = 0; i < phoneTotal; i++) {
+    if (i % 5 === 0) await overflow(`mock item ${i + 1}`);
+    if (shots && i < 4) await phone.screenshot({ path: path.join(OUT, `phone-item${i + 1}.png`) });
+    await answerCurrent(phone, q => (q.group === 'zodynas' ? 'right' : 'wrong'));
+    await phone.locator('#next').click();
   }
   await phone.waitForSelector('.result-head');
   await overflow('results');
