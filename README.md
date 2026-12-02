@@ -47,6 +47,24 @@ One-time setup (about 10 minutes):
 5. Open **Authentication → URL Configuration** and set **Site URL** to your GitHub Pages address.
 6. Upload the changed `sync-config.js`, open the site, click **Sign in**, enter your email and the code.
 
+### Sign in with Google (optional, on top of the email code)
+
+Google sign-in sends you to Google and back to the site's web address, so it works on GitHub Pages (and on a local server such as `http://localhost:8765/`), not when `index.html` is opened as a file. The email code keeps working everywhere.
+
+1. In Supabase, open **Authentication → Sign In / Providers → Google** and copy the **Callback URL** shown there (it looks like `https://xxxx.supabase.co/auth/v1/callback`).
+2. Go to [console.cloud.google.com](https://console.cloud.google.com), create a project (any name), then open **Google Auth Platform** (older menus: **APIs & Services → OAuth consent screen**):
+   - **Branding**: app name (for example "Lithuanian practice") and your email as the support email.
+   - **Audience**: choose **External**. While the app is in "Testing", add your own Google address under **Test users** (or click **Publish app**; for name and email only, Google does not need to review it).
+3. Open **Clients → Create client → Web application**:
+   - **Authorised JavaScript origins**: `https://<your-username>.github.io` and, for testing, `http://localhost:8765`.
+   - **Authorised redirect URIs**: the Supabase callback URL from step 1.
+   - Click Create and copy the **Client ID** and **Client secret**.
+4. Back in Supabase (**Authentication → Sign In / Providers → Google**): switch it on, paste the Client ID and Client secret, and save.
+5. In **Authentication → URL Configuration**, add your site under **Redirect URLs**: `https://<your-username>.github.io/<repository-name>/` (and `http://localhost:8765/` for testing).
+6. In `sync-config.js`, set `google: true` and upload it. The **Sign in** page now shows **Continue with Google** above the email form.
+
+Google's screen says "continue to xxxx.supabase.co"; showing your own name there needs a paid custom domain, and it does not affect anything else. If you sign in with Google and with the email code using the same address, Supabase treats them as the same account.
+
 Optional: after you have signed in once, turn off **Authentication → Sign In / Providers → Allow new users to sign up**, so nobody else can create an account in your project.
 
 Notes: Supabase's built-in email sender only sends a few emails per hour, which is plenty for one person. Free projects pause after a week without use; open the Supabase dashboard to wake it up. The site loads the Supabase library from jsDelivr only when sync is configured.

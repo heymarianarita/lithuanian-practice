@@ -7,15 +7,30 @@
   const configured = !!(cfg.url && cfg.key);
   const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
   const TABLE = 'progress';
-  let clientP = null;
+  const BACK_TO = 'ltA1.afterSignIn';
+  let clientP = null, urlError = '';
 
   function client() {
     if (!configured) return Promise.resolve(null);
     if (!clientP) {
       clientP = new Promise((resolve, reject) => {
-        const make = () => window.supabase.createClient(cfg.url, cfg.key, {
-          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'ltA1.auth.v2' }
-        });
+        // detectSessionInUrl + pkce: coming back from Google, the ?code= in the address is swapped for a session.
+        const make = () => {
+          const c = window.supabase.createClient(cfg.url, cfg.key, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'ltA1.auth.v2' }
+          });
+          const q = new URLSearchParams(location.search);
+          if (q.has('code') || q.has('error')) {
+            urlError = q.get('error_description') || q.get('error') || '';
+            const back = sessionStorage.getItem(BACK_TO) || location.hash;
+            sessionStorage.removeItem(BACK_TO);
+            c.auth.getSession().finally(() => {
+              history.replaceState(null, '', location.pathname + back);
+              window.dispatchEvent(new HashChangeEvent('hashchange'));
+            });
+          }
+          return c;
+        };
         if (window.supabase && window.supabase.createClient) { resolve(make()); return; }
         const s = document.createElement('script');
         s.src = LIB;
@@ -39,7 +54,17 @@
 
   window.LT_SYNC = {
     configured,
+    google: configured && !!cfg.google,
+    // Google sends you back to a web address, so it cannot work from a file opened directly.
+    googleHere: /^https?:$/.test(location.protocol),
     user,
+    urlError: () => urlError,
+    async signInWithGoogle() {
+      const c = await client();
+      sessionStorage.setItem(BACK_TO, '#/account');
+      const { error } = await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+      fail(error);
+    },
     async onAuth(cb) {
       const c = await client();
       if (c) c.auth.onAuthStateChange((event, session) => cb(session ? session.user : null, event));

@@ -8,7 +8,7 @@ A static practice site for the user's **Lithuanian A1.1 written exam on 9 Decemb
 
 Hosting: GitHub Pages. **No backend of our own, no build step, no frameworks.** Plain HTML, CSS and JavaScript. Scores live in `localStorage`.
 
-Exception agreed with the user: optional sign-in to sync progress between devices, via Supabase (email + one-time code). It lives in `sync.js` + `sync-config.js` (empty by default = local-only site, no outside requests) and `supabase/setup.sql`; merge rules are `mergeData` in `app.js`. The site must keep working fully without signing in.
+Exception agreed with the user: optional sign-in to sync progress between devices, via Supabase (email + one-time code, or Google when `google: true`). It lives in `sync.js` + `sync-config.js` (empty by default = local-only site, no outside requests) and `supabase/setup.sql`; merge rules are `mergeData` in `app.js`. The site must keep working fully without signing in.
 
 The exam has **no audio part**. Do not build listening features, pictures, or free-writing tasks.
 

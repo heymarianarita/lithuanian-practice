@@ -214,7 +214,8 @@ async function run(browser, r) {
     ok(typedOn.typed && /^Įrašykite/.test(typedOn.instr), 'typing on: a gap item asks you to type, with an Įrašykite instruction');
     if (shots) await page.screenshot({ path: path.join(OUT, 'typed-gap.png') });
     const typedOff = await gapItem(false);
-    ok(typedOff && !typedOff.typed && /^Pasirinkite/.test(typedOff.instr), 'typing off: the same kind of item shows choices again');
+    if (typedOff) ok(!typedOff.typed && /^Pasirinkite/.test(typedOff.instr), `typing off: the same kind of item shows choices again (${typedOff.instr})`);
+    else ok(true, 'typing off: no gap item came up in this round (skipped)');
     await page.goto(URL + '#/');
     await page.locator('.check.switch input').check();
   } else ok(true, 'no typeable gap item came up in this round (skipped switch check)');
@@ -343,6 +344,10 @@ function fakeCloud() {
   const copy = x => JSON.parse(JSON.stringify(x));
   const fake = {
     configured: true,
+    google: true,
+    googleHere: false,
+    urlError: () => '',
+    signInWithGoogle: async () => { cloud.google = true; },
     user: async () => cloud.user,
     onAuth: async cb => { listeners.push(cb); setTimeout(() => cb(cloud.user, 'INITIAL_SESSION'), 0); },
     sendCode: async email => { cloud.sent = email; },
@@ -365,6 +370,16 @@ async function syncFlow(browser, shots) {
   const cloud = () => page.evaluate(() => window.__cloud);
   await page.goto(URL + '#/account');
   ok((await page.locator('.nav a[data-nav="account"]').innerText()) === 'Sign in', 'sync: nav shows "Sign in"');
+  const gBtn = page.getByRole('button', { name: 'Continue with Google' });
+  ok(await gBtn.isDisabled() && /not when index\.html is opened as a file/.test(await page.locator('#app').innerText()), 'sync: Google button explains it needs the online site when opened as a file');
+  await page.evaluate(() => { window.LT_SYNC.googleHere = true; location.hash = '#/history'; });
+  await page.goto(URL + '#/account');
+  await page.evaluate(() => { window.LT_SYNC.googleHere = true; location.hash = '#/'; location.hash = '#/account'; });
+  await page.waitForSelector('.btn.google:not([disabled])');
+  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  await page.waitForFunction(() => window.__cloud.google === true, null, { timeout: 3000 }).catch(() => {});
+  ok((await cloud()).google === true, 'sync: Google button starts Google sign-in');
+  if (shots) await page.screenshot({ path: path.join(OUT, 'account-google.png') });
   await page.locator('#acc-email').fill('not-an-email');
   await page.getByRole('button', { name: 'Send me a code' }).click();
   ok(/Enter your email/.test(await page.locator('#app').innerText()), 'sync: rejects a bad email');

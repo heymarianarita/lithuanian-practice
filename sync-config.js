@@ -3,6 +3,7 @@
    The publishable (anon) key is meant to be public; the database rules in supabase/setup.sql
    make sure each person can only read and write their own progress. */
 window.LT_SYNC_CONFIG = {
-  url: '',   // e.g. 'https://abcdefghijkl.supabase.co'
-  key: ''    // the publishable / anon key
+  url: '',      // e.g. 'https://abcdefghijkl.supabase.co'
+  key: '',      // the publishable / anon key
+  google: false // true once the Google provider is switched on in Supabase (README, "Sign in with Google")
 };

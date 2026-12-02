@@ -1303,6 +1303,14 @@
       if (!acct.user) viewAccount();
     };
 
+    const urlErr = SYNC.urlError && SYNC.urlError();
+    const google = SYNC.google && h('div', { class: 'card account' },
+      urlErr && h('p', { class: 'sync-status bad', role: 'alert' }, `Google sign-in did not finish: ${urlErr}`),
+      h('button', { class: 'btn google', type: 'button', disabled: !SYNC.googleHere || signin.busy || null,
+        onclick: () => run(() => SYNC.signInWithGoogle()) },
+        h('span', { class: 'g-mark', 'aria-hidden': 'true' }, 'G'), 'Continue with Google'),
+      !SYNC.googleHere && h('p', { class: 'fine' }, 'Google sign-in works on the online site (or a local server), not when index.html is opened as a file. Use the email code here instead.'));
+
     if (signin.step === 'email') {
       const email = h('input', { class: 'field', id: 'acc-email', type: 'email', autocomplete: 'email', inputmode: 'email', required: true, value: signin.email || null, placeholder: 'you@example.com' });
       const form = h('form', { class: 'card account', novalidate: true, onsubmit: ev => {
@@ -1317,8 +1325,8 @@
         h('p', { class: 'fine' }, 'We email you a short code. No password needed.'),
         err,
         h('button', { class: 'btn primary', type: 'submit', disabled: signin.busy || null }, signin.busy ? 'Sending…' : 'Send me a code'));
-      mount(h('h1', { tabindex: '-1' }, 'Sign in'), intro, form);
-      if (!signin.busy) email.focus();
+      mount(h('h1', { tabindex: '-1' }, 'Sign in'), intro, google, google && h('p', { class: 'or' }, 'or use your email'), form);
+      if (!signin.busy && !google) email.focus();
       return;
     }
 
