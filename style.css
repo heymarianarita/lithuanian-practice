@@ -14,9 +14,9 @@
   --primary-dark: #111111;
   --primary-hover: #2b2b2b;
   --primary-ink: #ffffff;
-  --accent: #3b5bff;
-  --accent-line: #8fa2ff;
-  --accent-bg: #dfe5ff;
+  --accent: #111111;
+  --accent-line: #111111;
+  --accent-bg: #fff0b3;
   --vocab: #00b894;
   --vocab-ink: #00684f;
   --vocab-bg: #c9f5e6;
@@ -544,11 +544,11 @@ h3 { color: var(--ink); }
 /* ---------- theme: Pop sticker (outlines and hard shadows; colours are in :root) ---------- */
 h3 { color: var(--ink); }
 .top { border-bottom: 2.5px solid var(--edge); }
-.brand span { background: var(--gram); color: var(--ink); border: 2px solid var(--edge); border-radius: 6px; }
+.brand span { background: var(--sun); color: var(--ink); border: 2px solid var(--edge); border-radius: 6px; }
 .nav a[aria-current="page"] { background: var(--ink); color: #fff; }
 
 .btn { border: 2.5px solid var(--edge); box-shadow: var(--pop); }
-.btn.primary { background: var(--primary); border-color: var(--edge); color: var(--primary-ink); box-shadow: 3px 3px 0 var(--accent); }
+.btn.primary { background: var(--primary); border-color: var(--edge); color: var(--primary-ink); box-shadow: var(--pop); }
 .btn.ghost { border-color: var(--edge); box-shadow: var(--pop); }
 .btn.danger { border-color: var(--edge); color: var(--wrong-ink); box-shadow: 3px 3px 0 var(--wrong-ink); }
 .btn.google { border-color: var(--edge); }
@@ -595,7 +595,7 @@ h3 { color: var(--ink); }
 .opt { border: 2.5px solid var(--edge); box-shadow: var(--pop); }
 .opt:hover { border-color: var(--edge); background: var(--soft); }
 .opt .k { border: 2px solid var(--edge); color: var(--ink); }
-.opt:has(input:checked) { border-color: var(--edge); background: var(--accent-bg); box-shadow: 3px 3px 0 var(--accent); color: var(--ink); }
+.opt:has(input:checked) { border-color: var(--edge); background: var(--accent-bg); box-shadow: var(--pop); color: var(--ink); }
 .opt:has(input:checked) .k { border-color: var(--edge); background: var(--accent); color: #fff; }
 .opts .opt.is-right { border-color: var(--edge); background: var(--right-bg); box-shadow: 3px 3px 0 var(--right-dark); color: var(--right-ink); }
 .opts .opt.is-wrong { border-color: var(--edge); background: var(--wrong-bg); box-shadow: 3px 3px 0 var(--wrong-ink); color: var(--wrong-ink); }
@@ -605,7 +605,7 @@ h3 { color: var(--ink); }
 .tile.ghost { background: var(--line); border: 2px dashed var(--line-dark); box-shadow: none; }
 .line { border-bottom: 2.5px solid var(--edge); }
 .textitem .fill, .field, .mrow select { border: 2.5px solid var(--edge); }
-.textitem .fill:focus, .field:focus { border-color: var(--edge); box-shadow: 3px 3px 0 var(--accent); }
+.textitem .fill:focus, .field:focus { border-color: var(--edge); box-shadow: var(--pop); background: #fffdf5; }
 .blank { border-bottom-color: var(--edge); }
 .mrow { border: 2px solid var(--edge); }
 .reading { background: var(--card); border: 2px solid var(--edge); border-left: 6px solid var(--gram); }
@@ -613,7 +613,6 @@ h3 { color: var(--ink); }
 .ov-b.done { background: var(--accent-bg); border-color: var(--edge); }
 .bar { border-top: 2.5px solid var(--edge); }
 .bar.fb.ok, .bar.fb.bad { border-top: 3px solid var(--edge); }
-.bar.fb.bad .btn.primary { box-shadow: 3px 3px 0 var(--wrong-btn-dark); }
 .dot { border: 2px solid var(--edge); }
 .dot.done { background: var(--accent-bg); border-color: var(--edge); }
 
@@ -630,7 +629,7 @@ h3 { color: var(--ink); }
 .cats { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
 .cat { display: flex; align-items: flex-start; gap: .75rem; height: 100%; padding: .85rem 1rem; background: var(--card); border: 2.5px solid var(--edge); border-radius: 14px; box-shadow: var(--pop); cursor: pointer; }
 .cat:hover { background: var(--soft); }
-.cat:has(input:checked) { background: var(--vocab-bg); box-shadow: 3px 3px 0 var(--vocab); }
+.cat:has(input:checked) { background: var(--accent-bg); }
 .cat input { flex: none; width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--ink); }
 .cat:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .cat-main { display: flex; flex-direction: column; gap: .15rem; min-width: 0; flex: 1; }
