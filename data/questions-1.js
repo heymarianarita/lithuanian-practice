@@ -43,7 +43,7 @@
     `<b>Jūs</b> is plural "you" and also the polite form for one person. <i>Tu</i> is informal singular.`);
   tag('gramatika', 'agreement');
   m('pronouns', 'Which of these names is feminine?', 'Lina', ['Tomas', 'Paulius', 'Balys'],
-    `Feminine nouns end in -a or -ė (Lina, Elzė). Masculine ones end in -as, -is, -ys, -us.`);
+    `Most feminine names end in -a or -ė (Lina, Elzė). Masculine ones end in -as, -is, -ys, -us.`);
   m('pronouns', 'Which of these nouns is masculine?', 'Naglis', ['Elzė', 'dėstytoja', 'studentė'],
     `<b>Naglis</b> ends in -is, a masculine ending. Elzė, dėstytoja and studentė are feminine.`);
   tag('gramatika', 'pronouns');
@@ -187,7 +187,7 @@
   tag('zodynas', 'people');
   x('nationalities', 'Match the nationality to "he speaks …".',
     [['lenkas', 'lenkiškai'], ['prancūzas', 'prancūziškai'], ['ispanas', 'ispaniškai'], ['vokietis', 'vokiškai'], ['portugalas', 'portugališkai'], ['anglas', 'angliškai']],
-    `The language adverb ends in <b>-iškai</b> (or -ai/-iai). Memorise vokietis → vokiškai, it is irregular.`);
+    `The language adverb ends in <b>-iškai</b>. Memorise vokietis → vokiškai, it is irregular.`);
   f('nationalities', 'Jis yra italas. Jis kalba ___.', 'itališkai', `italas → <b>itališkai</b>.`);
   f('nationalities', 'Jis yra rusas. Jis kalba ___.', 'rusiškai', `rusas → <b>rusiškai</b>.`);
   f('nationalities', 'Jis yra lietuvis. Jis kalba ___.', 'lietuviškai', `lietuvis → <b>lietuviškai</b>.`);
@@ -200,7 +200,7 @@
     `Nationalities are not capitalised: <i>Aš esu vokietis</i>.`);
   m('nationalities', 'Which sentence is correct?', 'Ji kalba angliškai', ['Ji kalba anglas', 'Ji yra angliškai', 'Ji kalba angliška'],
     `After <i>kalbėti</i> you need the language adverb (-iškai), not the person word.`);
-  o('nationalities', 'Build the sentence: Karstenas is German.', ['Karstenas yra vokietis', 'Karstenas vokietis yra'],
+  o('nationalities', 'Build the sentence: Karstenas is German.', ['Karstenas yra vokietis'],
     `<b>Būti</b> + nationality (not capitalised): <i>Karstenas yra vokietis</i>.`);
 
   /* ---------- present-tense verbs ---------- */
@@ -217,7 +217,7 @@
   f('verbs', 'Jūs ___ parke. (vaikščioti)', 'vaikščiojate', `Vaikščioti: vaikščioju, vaikščioji, vaikščioja, vaikščiojame, <b>vaikščiojate</b>, vaikščioja.`);
   f('verbs', 'Senelis ___ prie berniuko. (sėdėti)', 'sėdi', `Sėdėti: sėdžiu, sėdi, <b>sėdi</b>, sėdime, sėdite, sėdi.`);
   f('verbs', 'Mes ___. (atostogauti — we are on holiday)', 'atostogaujame', `Atostogauti: atostogauju, atostogauji, atostogauja, <b>atostogaujame</b>…`);
-  m('verbs', 'Which form means "he/she" for the verb gyventi?', 'gyvena', ['gyvenu', 'gyveni', 'gyvename'],
+  m('verbs', 'Which form of gyventi goes with jis / ji?', 'gyvena', ['gyvenu', 'gyveni', 'gyvename'],
     `Jis/ji <b>gyvena</b>.`);
   m('verbs', 'What is special about the he/she and they forms in the present tense?', 'They are identical (jis dirba, jie dirba)', ['They always end in -u', 'They need ne-', 'They change with gender'],
     `The third person is the same in singular and plural: <i>jis dirba, jie dirba</i>.`);

@@ -1,4 +1,4 @@
-/* Workbook-style exercises: Gramatika (grammar), including "Sounds and spelling".
+/* Workbook-style exercises: Gramatika (grammar).
    Freshly written; only grammar from the revision cards in topics.js. See qlib.js for the item fields. */
 (function () {
   const { ex } = window.LT;
@@ -62,7 +62,7 @@
   /* ---------- cases ---------- */
   ex({
     id: 'g-cas-1', group: G, area: 'cases', topic: 'locative', type: 'fill',
-    instr: 'Parašykite tinkamą formą.', gloss: 'Write the noun in the right case: where (kur?) or where to (į / pas + ką?).',
+    instr: 'Parašykite tinkamą formą.', gloss: 'Write the noun in the right case: where (kur?), where to (į / pas + ką?) or next to (prie + ko?).',
     items: [
       { q: 'Aš gyvenu ___. (Panevėžys)', a: 'Panevėžyje', why: `Static location → locative, no preposition: -ys → <b>-yje</b>.` },
       { q: 'Rytoj aš važiuoju į ___. (Kaunas)', a: 'Kauną', why: `Direction: <b>į</b> + accusative, -as → <b>-ą</b>.`, topic: 'accusative' },
@@ -105,7 +105,7 @@
     instr: 'Pasisveikinkite. Parašykite šauksmininką.', gloss: 'Greet the person: write the name in the vocative.',
     items: [
       { q: 'Labas, ___! (Tomas)', a: 'Tomai', why: `-as → <b>-ai</b>: Tomas → <b>Tomai</b>.` },
-      { q: 'Laba diena, ___ Jonai! (ponas)', a: 'pone', why: `<b>Ponas → pone</b> is the exception to -as → -ai.` },
+      { q: 'Laba diena, ___ Jonai! (ponas)', a: 'pone', why: `Names in -as take -ai (Tomai), but ordinary nouns in -as take <b>-e</b>: ponas → <b>pone</b>.` },
       { q: 'Ačiū, ___! (Rūta)', a: 'Rūta', why: `-a stays <b>-a</b>: Rūta → <b>Rūta</b>.` },
       { q: 'Labas, ___! (Aistė)', a: 'Aiste', why: `-ė → <b>-e</b>: Aistė → <b>Aiste</b>.` },
       { q: 'Iki, ___! (Paulius)', a: 'Pauliau', why: `-us → <b>-au</b>: Paulius → <b>Pauliau</b>.` },
@@ -117,13 +117,13 @@
     id: 'g-cas-5', group: G, area: 'cases', topic: 'days', type: 'fill',
     instr: 'Kada? Parašykite tinkamą formą.', gloss: 'When? Write the time word in the right case.',
     items: [
-      { q: '___ aš sportuoju. (trečiadienis — on Wednesday)', a: 'trečiadienį', why: `"On" a day = accusative: -is → <b>-į</b>.` },
-      { q: '___ mes važiuojame į Palangą. (vasara — in summer)', a: 'vasarą', why: `Seasons take the accusative: vasara → <b>vasarą</b>. (Vasarį would mean "in February".)` },
+      { q: '___ aš sportuoju. (trečiadienis — on Wednesday)', a: 'Trečiadienį', why: `"On" a day = accusative: -is → <b>-į</b>.` },
+      { q: '___ mes važiuojame į Palangą. (vasara — in summer)', a: 'Vasarą', why: `Seasons take the accusative: vasara → <b>vasarą</b>. (Vasarį would mean "in February".)` },
       { q: 'Susitinkame ___ valandą. (septinta — at seven)', a: 'septintą', why: `"At" an hour = accusative: septinta → <b>septintą</b> valandą.`, topic: 'clock' },
-      { q: '___ aš geriu kavą. (rytas — in the morning)', a: 'rytą', why: `"In the morning" = <b>rytą</b> (accusative).` },
-      { q: '___ aš nedirbu. (sekmadienis — on Sunday)', a: 'sekmadienį', why: `sekmadienis → <b>sekmadienį</b>.` },
-      { q: '___ mes vakarieniaujame namie. (vakaras — in the evening)', a: 'vakare', why: `"In the evening" is different: the locative <b>vakare</b>.` },
-      { q: '___ jie važiuoja į Vilnių. (ruduo — in autumn)', a: 'rudenį', why: `ruduo → <b>rudenį</b>.` }
+      { q: '___ aš geriu kavą. (rytas — in the morning)', a: 'Rytą', why: `"In the morning" = <b>rytą</b> (accusative).` },
+      { q: '___ aš nedirbu. (sekmadienis — on Sunday)', a: 'Sekmadienį', why: `sekmadienis → <b>sekmadienį</b>.` },
+      { q: '___ mes vakarieniaujame namie. (vakaras — in the evening)', a: 'Vakare', why: `"In the evening" is different: the locative <b>vakare</b>.` },
+      { q: '___ jie važiuoja į Vilnių. (ruduo — in autumn)', a: 'Rudenį', why: `ruduo → <b>rudenį</b>.` }
     ]
   });
 
@@ -141,7 +141,7 @@
 
   ex({
     id: 'g-cas-7', group: G, area: 'cases', topic: 'motion', type: 'choose', noType: true,
-    instr: 'Pasirinkite tinkamą žodį.', gloss: 'Choose the right word. The case of the next word tells you which one fits.',
+    instr: 'Pasirinkite tinkamą žodį.', gloss: 'Choose the right word: look at the case of the next word, and whether it is a person or a place.',
     items: [
       { q: 'Aš esu ___ Lietuvos.', a: 'iš', opts: ['į', 'pas'], topic: 'genitive', why: `<b>Iš</b> (from) + genitive: <i>iš Lietuvos</i>.` },
       { q: 'Rytoj aš einu ___ gydytoją.', a: 'pas', opts: ['į', 'prie'], why: `Going to a <b>person</b> → <b>pas</b> + accusative: <i>pas gydytoją</i>. <i>Į</i> is for places.` },

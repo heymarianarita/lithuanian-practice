@@ -71,7 +71,7 @@
 
   ex({
     id: 'g-cls-5', group: G, area: 'cases', topic: 'genitive', type: 'fill', ordered: true,
-    instr: 'Parašykite tinkamą formą.', gloss: 'Rasa writes about her family. Put the word in brackets in the genitive (kieno? whose).',
+    instr: 'Parašykite tinkamą formą.', gloss: 'Rasa writes about her family. Put the word in brackets in the genitive.',
     text: 'Labas! Mano vardas yra Rasa. Čia mano šeima.',
     items: [
       { q: 'Mano ___ vardas yra Petras. (senelis)', a: 'senelio', why: `Whose name → genitive: -is → <b>-io</b>: <i>senelio</i>.` },
@@ -178,13 +178,13 @@
   ex({
     id: 'g-cls-12', group: G, area: 'sentence', topic: 'svo', type: 'pair',
     instr: 'Sujunkite sakinio dalis.', gloss: 'Match the two halves of each sentence. Two endings are left over.',
-    extra: ['arbatą?', 'Palanga.'],
+    extra: ['arbatą?', 'Palangos.'],
     items: [
       { l: 'Kelintą valandą', r: 'pietaujame?', why: `<b>Kelintą valandą pietaujame?</b> = At what time do we have lunch?`, topic: 'clock' },
-      { l: 'Aš labai mėgstu', r: 'šokoladą.', why: `<b>Mėgti</b> + accusative: <i>šokoladą</i>.`, topic: 'likes' },
+      { l: 'Vaikai valgo', r: 'šokoladą.', why: `<b>Valgyti</b> + accusative: <i>šokoladą</i>.`, topic: 'svo' },
       { l: 'Vakare einame į', r: 'teatrą.', why: `<b>Į</b> + accusative: <i>į teatrą</i>.`, topic: 'motion' },
       { l: 'Ar tu nori', r: 'arbatos?', why: `<b>Norėti</b> + genitive: <i>arbatos</i>, not <i>arbatą</i>.`, topic: 'likes' },
-      { l: 'Mano senelė gyvena', r: 'Palangoje.', why: `Where someone lives → locative: <i>Palangoje</i>, not <i>Palanga</i>.`, topic: 'locative' },
+      { l: 'Mano senelė gyvena', r: 'Palangoje.', why: `Where someone lives → locative: <i>Palangoje</i>, not <i>Palangos</i>.`, topic: 'locative' },
       { l: 'Sekmadienį važiuoju pas', r: 'tėvus.', why: `<b>Pas</b> + accusative plural: <i>tėvus</i>.`, topic: 'caseforms' },
       { l: 'Man labai patinka', r: 'ši kavinė.', why: `<b>Patinka</b> + nominative: <i>ši kavinė</i>.`, topic: 'likes' }
     ]
@@ -285,7 +285,7 @@
     items: [
       { l: 'virti', r: 'kiaušiniai', why: `<b>Virti kiaušiniai</b> = boiled eggs (masculine plural, -i).` },
       { l: 'kepta', r: 'vištiena', why: `<b>Kepta vištiena</b> = roast chicken (feminine, -a).` },
-      { l: 'sotus', r: 'vaikas', why: `<b>Sotus</b> (full) is only said of people: <i>sotus vaikas</i>.` },
+      { l: 'sotus', r: 'vaikas', why: `<b>Sotus vaikas</b> = a full child (not hungry), masculine like <i>vaikas</i>.` },
       { l: 'alkana', r: 'mergaitė', why: `<b>Alkana mergaitė</b> = a hungry girl (feminine, -a).` },
       { l: 'didelės', r: 'bandelės', why: `<b>Didelės bandelės</b> = big buns (feminine plural, -ės).` }
     ]
@@ -329,7 +329,7 @@
       { q: '10.00', a: 'prieš pietus', why: `Before noon → <b>prieš pietus</b>.` },
       { q: '16.30', a: 'po pietų', why: `After noon → <b>po pietų</b>.` },
       { q: '11.30', a: 'prieš pietus', why: `Still before noon → <b>prieš pietus</b>.` },
-      { q: '19.00', a: 'po pietų', why: `After noon → <b>po pietų</b>.` }
+      { q: '15.00', a: 'po pietų', why: `After noon → <b>po pietų</b>.` }
     ]
   });
 })();

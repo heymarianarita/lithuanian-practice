@@ -253,7 +253,7 @@
       { l: 'bread', r: 'duona', why: `<b>Duona</b> = bread.` },
       { l: 'cheese', r: 'sūris', why: `<b>Sūris</b> = cheese.` },
       { l: 'sour cream', r: 'grietinė', why: `<b>Grietinė</b> = sour cream.` },
-      { l: 'cottage cheese', r: 'varškė', why: `<b>Varškė</b> = cottage cheese (sūris is hard cheese).` },
+      { l: 'cottage cheese', r: 'varškė', why: `<b>Varškė</b> = cottage cheese (sūris is cheese).` },
       { l: 'juice', r: 'sultys', why: `<b>Sultys</b> = juice (always plural).` },
       { l: 'sweets', r: 'saldainiai', why: `<b>Saldainiai</b> = sweets.` }
     ]
@@ -262,7 +262,7 @@
   ex({
     id: 'z-food-4', group: Z, area: 'food', topic: 'foodvocab', type: 'tf',
     instr: 'Perskaitykite tekstą. Pažymėkite: teisingas ar neteisingas.', gloss: 'Read the text. Mark each sentence true or false.',
-    text: `Mano vardas yra Jonas. Paprastai rytą aš valgau košę ir geriu arbatą. Kavos negeriu. Pietauju kavinėje prie universiteto. Valgau vištieną ir duoną. Vakare vakarieniauju namie. Mėgstu žuvį, bet nemėgstu mėsos.`,
+    text: `Mano vardas yra Jonas. Paprastai rytą aš valgau košę ir geriu arbatą. Kavos negeriu. Pietauju kavinėje prie universiteto. Valgau sriubą ir duoną. Vakare vakarieniauju namie. Mėgstu žuvį, bet nemėgstu mėsos.`,
     items: [
       { q: 'Jonas rytą geria kavą.', a: false, why: `<i>Kavos negeriu</i> = I do not drink coffee. In the morning he drinks tea (arbatą).` },
       { q: 'Jonas pietauja kavinėje.', a: true, why: `<i>Pietauju kavinėje</i>: <b>pietauti</b> = to have the midday meal.` },
@@ -381,7 +381,7 @@
       { q: 'Hot food you eat with a spoon, often made with vegetables.', a: 'sriuba', why: `<b>Sriuba</b> = soup.` },
       { q: 'A long orange vegetable.', a: 'morka', why: `<b>Morka</b> = carrot.` },
       { q: 'A big orange vegetable you see in autumn.', a: 'moliūgas', why: `<b>Moliūgas</b> = pumpkin.` },
-      { q: 'A small yellow, sour fruit.', a: 'citrina', why: `<b>Citrina</b> = lemon (rūgšti, sour).` }
+      { q: 'A small, yellow, sour fruit.', a: 'citrina', why: `<b>Citrina</b> = lemon (rūgšti, sour).` }
     ]
   });
 

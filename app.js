@@ -232,14 +232,17 @@
       }
       return { ok: false };
     }
-    if (q.type === 'order') return { ok: q.answers.some(a => norm(a) === norm(resp.join(' '))) };
+    if (q.type === 'order') {
+      if (typeof resp === 'string') return check(Object.assign({}, q, { type: 'fill', answers: sentenceAnswers(q) }), resp);
+      return { ok: q.answers.some(a => norm(a) === norm(resp.join(' '))) };
+    }
     if (q.type === 'match') return { ok: resp.length === q.pairs.length && q.pairs.every((p, i) => resp[i] === p[1]) };
     return { ok: false };
   }
 
   function showResponse(q, resp) {
     if (resp == null || resp === '') return '(no answer)';
-    if (q.type === 'order') return resp.join(' ');
+    if (q.type === 'order') return Array.isArray(resp) ? resp.join(' ') : String(resp);
     if (q.type === 'match') return q.pairs.map((p, i) => `${p[0]} = ${resp[i] || '?'}`).join('; ');
     return String(resp);
   }
@@ -477,12 +480,10 @@
   // Word-order items are written out in full; aš, tu, mes and jūs can be left out, as in normal Lithuanian.
   const DROPPABLE = /^(aš|tu|mes|jūs)$/i;
   const withoutPronoun = a => a.split(' ').filter(w => !DROPPABLE.test(w)).join(' ').replace(/^\p{Ll}/u, c => c.toUpperCase());
+  function sentenceAnswers(q) { return [...new Set(q.answers.concat(q.answers.map(withoutPronoun)))]; }
   const asTyped = q => {
     if (!settings.typeGaps) return q;
-    if (q.type === 'order') {
-      const answers = [...new Set(q.answers.concat(q.answers.map(withoutPronoun)))];
-      return Object.assign({}, q, { type: 'fill', answers, typedFrom: 'order', q: q.q.replace(/^Build the sentence: /, '') });
-    }
+    if (q.type === 'order') return Object.assign({}, q, { type: 'fill', answers: sentenceAnswers(q), typedFrom: 'order', q: q.q.replace(/^Build the sentence: /, '') });
     return typeable(q)
       ? Object.assign({}, q, { type: 'fill', answers: [q.answer].concat(q.typeAlts || []), typedFrom: q.type, q: q.typeHint ? `${q.q} ${q.typeHint}` : q.q })
       : q;

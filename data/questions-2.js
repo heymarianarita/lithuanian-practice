@@ -41,7 +41,7 @@
   tag('zodynas', 'time');
   x('days', 'Match the frequency word.',
     [['visada', 'always'], ['dažnai', 'often'], ['kartais', 'sometimes'], ['retai', 'rarely'], ['niekada', 'never'], ['kasdien', 'every day']],
-    `Frequency words answer <i>Kada?</i>. <b>Niekada</b> must be followed by a negated verb.`);
+    `Frequency words answer <i>Kaip dažnai?</i> (how often?). <b>Niekada</b> must be followed by a negated verb.`);
   tag('gramatika', 'verbs');
   m('days', 'Which sentence means "I never work"?', 'Niekada nedirbu', ['Niekada dirbu', 'Niekada nedirba', 'Niekada dirbi'],
     `<b>Niekada</b> always goes with <b>ne-</b>: niekada nedirbu.`);
@@ -92,7 +92,7 @@
     `<b>Moteris</b> means "woman" and is not a family role.`);
   m('family', 'Which word means "parents"?', 'tėvai', ['vaikai', 'giminės', 'seneliai'],
     `<b>Tėvai</b> is the plural of tėvas (father) and means parents.`);
-  m('family', 'Jono duktė turi sūnų. Jonas yra ___.', 'senelis', ['tėtis', 'dėdė', 'brolis'],
+  m('family', 'Jono duktė turi sūnų. Jonas yra jos sūnaus ___.', 'senelis', ['tėtis', 'dėdė', 'brolis'],
     `Jonas's daughter's son is his grandson, so Jonas is the <b>senelis</b> (grandfather).`);
   m('family', 'Lina turi vyrą. Lina yra ___.', 'ištekėjusi', ['vedęs', 'išsiskyręs', 'miręs'],
     `<b>Ištekėjusi</b> = married (woman). <i>Vedęs</i> = married (man).`, { noType: true });
@@ -130,7 +130,7 @@
   f('svo', 'Aš nežinau ___. (tiesa)', 'tiesos', `Negative → genitive: tiesa → <b>tiesos</b>.`);
   m('svo', 'Which case do turėti, mylėti, žiūrėti and mėgti take in a positive sentence?', 'accusative (ką?)', ['genitive (ko?)', 'locative (kur?)', 'vocative'],
     `Positive sentences take the accusative: <i>Aš turiu telefoną.</i>`);
-  m('svo', 'Which case do these verbs take in a negative sentence?', 'genitive (ko?)', ['accusative (ką?)', 'locative (kur?)', 'nominative (kas?)'],
+  m('svo', 'Which case do turėti, mėgti and žiūrėti take in a negative sentence?', 'genitive (ko?)', ['accusative (ką?)', 'locative (kur?)', 'nominative (kas?)'],
     `Negative sentences take the genitive: <i>Aš neturiu telefono.</i>`);
   tag('zodynas', 'verbmeaning');
   m('svo', 'Which verb is used only for people, your country and pets?', 'mylėti', ['turėti', 'žiūrėti', 'mėgti'],
@@ -160,7 +160,7 @@
   f('plural', 'sesuo → ___ (plural)', 'seserys', `Exception: sesuo → <b>seserys</b>.`);
   f('plural', 'Čia yra du ___. (brolis)', 'broliai', `After 2–9 the noun is plural: du <b>broliai</b>.`);
   m('plural', 'Which is the feminine form of "du" (two)?', 'dvi', ['du', 'dvidešimt', 'trys'],
-    `1–2 change with gender: vienas/viena, du/<b>dvi</b>. After that the feminine adds -os: keturi/keturios, penki/penkios.`);
+    `1–2 change with gender: vienas/viena, du/<b>dvi</b>. Trys is the same for both. From 4 to 9, -i → -ios: keturi/keturios, penki/penkios.`);
   m('plural', 'Which is the feminine form of "keturi" (four)?', 'keturios', ['keturi', 'ketvirta', 'keturiolika'],
     `Masculine <i>keturi</i> → feminine <b>keturios</b>.`);
 
@@ -189,7 +189,7 @@
   m('adjectives', 'What does "jaunesnis" mean?', 'younger', ['youngest', 'older', 'oldest'],
     `jaun-as + <b>-esnis</b> = younger. The superlative is <i>jauniausias</i>.`);
   m('adjectives', 'What does "vyriausias" mean?', 'oldest', ['older', 'youngest', 'younger'],
-    `vyr-as + <b>-iausias</b> = oldest (the superlative). Vyresnis = older.`);
+    `For people's age: vyresnis = older, <b>vyriausias</b> = oldest (the superlative).`);
   f('adjectives', 'Lina yra ___ už Joną. (younger — feminine)', 'jaunesnė', `Comparative feminine: <b>jaunesnė</b> (masculine jaunesnis).`);
   m('adjectives', 'After "už" (than), which case follows?', 'accusative (ką?)', ['genitive (ko?)', 'locative (kur?)', 'vocative'],
     `The pattern is <i>jaunesnis už (ką?)</i> → accusative.`);
@@ -277,11 +277,11 @@
     `Market vocabulary from lesson 21.`);
   tag('zodynas', 'verbmeaning');
   x('foodvocab', 'Match the verb to its meaning.',
-    [['pusryčiauti', 'to have breakfast'], ['pietauti', 'to have dinner'], ['vakarieniauti', 'to have supper'], ['gerti', 'to drink'], ['valgyti', 'to eat'], ['ragauti', 'to taste']],
+    [['pusryčiauti', 'to have breakfast'], ['pietauti', 'to have the midday meal'], ['vakarieniauti', 'to have supper'], ['gerti', 'to drink'], ['valgyti', 'to eat'], ['ragauti', 'to taste']],
     `Meal verbs and food verbs from lessons 19–20.`);
   tag('zodynas', 'food');
   m('foodvocab', 'Which word is the opposite of "alkanas" (hungry)?', 'sotus', ['virtas', 'kepta', 'didelė'],
-    `<b>Sotus</b> = full. It describes people only, not things.`);
+    `<b>Sotus</b> = full (not hungry): <i>Vaikas yra sotus.</i>`);
   m('foodvocab', 'What does "kepta vištiena" mean?', 'roast chicken', ['a boiled egg', 'a big bun', 'a hungry girl'],
     `<b>Kepta</b> = roasted/baked, <b>vištiena</b> = chicken.`);
   m('foodvocab', 'What does "virtas kiaušinis" mean?', 'a boiled egg', ['roast chicken', 'a big bun', 'a full man'],
@@ -294,10 +294,10 @@
   m('foodvocab', 'Which is "December"?', 'gruodis', ['lapkritis', 'pavasaris', 'rytas'],
     `<b>Gruodis</b> = December.`);
   tag('zodynas', 'verbmeaning');
-  m('foodvocab', 'Which means "to put in" (the verb įdėti)?', 'to put', ['to pour', 'to take', 'to taste'],
+  m('foodvocab', 'What does "įdėti" mean?', 'to put in', ['to pour in', 'to take', 'to taste'],
     `<b>Įdėti</b> = to put (in). <i>Įpilti</i> = to pour in. The prefix <b>į-</b> adds the sense of "in".`);
   m('foodvocab', 'Which verb means "to pour in"?', 'įpilti', ['įdėti', 'imti', 'ragauti'],
     `<b>Įpilti</b> = to pour in (pilti + į-).`);
   m('foodvocab', 'Which verb means "to take"?', 'imti', ['paduoti', 'ragauti', 'gerti'],
-    `<b>Imti</b> = to take (ima, ėmė). Paduoti = to pass.`);
+    `<b>Imti</b> = to take (aš imu, jis ima). Paduoti = to pass.`);
 })();

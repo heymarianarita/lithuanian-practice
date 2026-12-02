@@ -109,7 +109,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 3. 10.00 → **prieš pietus** / ~~po pietų~~
 4. 16.30 → **po pietų** / ~~prieš pietus~~
 5. 11.30 → **prieš pietus** / ~~po pietų~~
-6. 19.00 → **po pietų** / ~~prieš pietus~~
+6. 15.00 → **po pietų** / ~~prieš pietus~~
 
 ### Žodynas (vocabulary): Time words
 
@@ -316,7 +316,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 *Read the text. Mark each sentence true or false.*
 
-> Mano vardas yra Jonas. Paprastai rytą aš valgau košę ir geriu arbatą. Kavos negeriu. Pietauju kavinėje prie universiteto. Valgau vištieną ir duoną. Vakare vakarieniauju namie. Mėgstu žuvį, bet nemėgstu mėsos.
+> Mano vardas yra Jonas. Paprastai rytą aš valgau košę ir geriu arbatą. Kavos negeriu. Pietauju kavinėje prie universiteto. Valgau sriubą ir duoną. Vakare vakarieniauju namie. Mėgstu žuvį, bet nemėgstu mėsos.
 
 1. Jonas rytą geria kavą. → **Neteisingas** / ~~Teisingas~~
 2. Jonas pietauja kavinėje. → **Teisingas** / ~~Neteisingas~~
@@ -384,7 +384,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 4. Hot food you eat with a spoon, often made with vegetables. → **sriuba**
 5. A long orange vegetable. → **morka**
 6. A big orange vegetable you see in autumn. → **moliūgas**
-7. A small yellow, sour fruit. → **citrina**
+7. A small, yellow, sour fruit. → **citrina**
 
 #### Food, meals and market words: Exercise 34. Perskaitykite tekstą. Teisingas ar neteisingas?
 
@@ -521,7 +521,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 #### Locative (vietininkas): kur?: Exercise 45. Parašykite tinkamą formą.
 
-*Write the noun in the right case: where (kur?) or where to (į / pas + ką?).*
+*Write the noun in the right case: where (kur?), where to (į / pas + ką?) or next to (prie + ko?).*
 
 1. Aš gyvenu **Panevėžyje**. (Panevėžys)
 2. Rytoj aš važiuoju į **Kauną**. (Kaunas)
@@ -568,13 +568,13 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 *When? Write the time word in the right case.*
 
-1. **trečiadienį** aš sportuoju. (trečiadienis — on Wednesday)
-2. **vasarą** mes važiuojame į Palangą. (vasara — in summer)
+1. **Trečiadienį** aš sportuoju. (trečiadienis — on Wednesday)
+2. **Vasarą** mes važiuojame į Palangą. (vasara — in summer)
 3. Susitinkame **septintą** valandą. (septinta — at seven)
-4. **rytą** aš geriu kavą. (rytas — in the morning)
-5. **sekmadienį** aš nedirbu. (sekmadienis — on Sunday)
-6. **vakare** mes vakarieniaujame namie. (vakaras — in the evening)
-7. **rudenį** jie važiuoja į Vilnių. (ruduo — in autumn)
+4. **Rytą** aš geriu kavą. (rytas — in the morning)
+5. **Sekmadienį** aš nedirbu. (sekmadienis — on Sunday)
+6. **Vakare** mes vakarieniaujame namie. (vakaras — in the evening)
+7. **Rudenį** jie važiuoja į Vilnių. (ruduo — in autumn)
 
 #### Imperative and "some / one": Exercise 50. Pasirinkite tinkamą formą.
 
@@ -588,7 +588,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 #### Motion verbs: į and pas: Exercise 51. Pasirinkite tinkamą žodį.
 
-*Choose the right word. The case of the next word tells you which one fits.*
+*Choose the right word: look at the case of the next word, and whether it is a person or a place.*
 
 1. Aš esu **iš** / ~~į~~ / ~~pas~~ Lietuvos.
 2. Rytoj aš einu **pas** / ~~į~~ / ~~prie~~ gydytoją.
@@ -689,7 +689,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 #### Genitive (kilmininkas): ko?: Exercise 59. Parašykite tinkamą formą.
 
-*Rasa writes about her family. Put the word in brackets in the genitive (kieno? whose).*
+*Rasa writes about her family. Put the word in brackets in the genitive.*
 
 > Labas! Mano vardas yra Rasa. Čia mano šeima.
 
@@ -908,7 +908,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 *Match the two halves of each sentence. Two endings are left over.*
 
 1. Kelintą valandą ↔ **pietaujame?**
-2. Aš labai mėgstu ↔ **šokoladą.**
+2. Vaikai valgo ↔ **šokoladą.**
 3. Vakare einame į ↔ **teatrą.**
 4. Ar tu nori ↔ **arbatos?**
 5. Mano senelė gyvena ↔ **Palangoje.**
@@ -1010,7 +1010,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 8. Viktorija yra iš Belgijos. Ji yra **belgė**. (Belgian, feminine)
 9. Are nationalities capitalised in Lithuanian? → **No, they use a small letter** / ~~Yes, always~~ / ~~Only for women~~ / ~~Only for men~~
 10. Which sentence is correct? → **Ji kalba angliškai** / ~~Ji kalba anglas~~ / ~~Ji yra angliškai~~ / ~~Ji kalba angliška~~
-11. “Build the sentence: Karstenas is German.” → **Karstenas yra vokietis** (also accepted: Karstenas vokietis yra)
+11. “Build the sentence: Karstenas is German.” → **Karstenas yra vokietis**
 
 #### Present-tense verbs
 
@@ -1026,7 +1026,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 10. Jūs **vaikščiojate** parke. (vaikščioti)
 11. Senelis **sėdi** prie berniuko. (sėdėti)
 12. Mes **atostogaujame**. (atostogauti — we are on holiday)
-13. Which form means "he/she" for the verb gyventi? → **gyvena** / ~~gyvenu~~ / ~~gyveni~~ / ~~gyvename~~
+13. Which form of gyventi goes with jis / ji? → **gyvena** / ~~gyvenu~~ / ~~gyveni~~ / ~~gyvename~~
 14. What is special about the he/she and they forms in the present tense? → **They are identical (jis dirba, jie dirba)** / ~~They always end in -u~~ / ~~They need ne-~~ / ~~They change with gender~~
 
 ### 3 skyrius (Where we live, numbers and email)
@@ -1138,7 +1138,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 1. Match the family word to its meaning. sesuo = **sister**; brolis = **brother**; senelė = **grandmother**; anūkas = **grandson**; teta = **aunt**; dėdė = **uncle**
 2. Which word does NOT belong? tėtis, mama, duktė, … → **moteris** / ~~senelis~~ / ~~teta~~ / ~~vaikas~~
 3. Which word means "parents"? → **tėvai** / ~~vaikai~~ / ~~giminės~~ / ~~seneliai~~
-4. Jono duktė turi sūnų. Jonas yra **senelis** / ~~tėtis~~ / ~~dėdė~~ / ~~brolis~~.
+4. Jono duktė turi sūnų. Jonas yra jos sūnaus **senelis** / ~~tėtis~~ / ~~dėdė~~ / ~~brolis~~.
 5. Lina turi vyrą. Lina yra **ištekėjusi** / ~~vedęs~~ / ~~išsiskyręs~~ / ~~miręs~~.
 6. Mano brolis turi žmoną. Jis yra **vedęs** / ~~ištekėjusi~~ / ~~išsiskyrusi~~ / ~~mirusi~~.
 7. Violetos sesuo turi dukterį Onutę. Violeta yra Onutės **teta** / ~~mama~~ / ~~senelė~~ / ~~pusseserė~~.
@@ -1167,7 +1167,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 15. Jis žino **tiesą**. (tiesa)
 16. Aš nežinau **tiesos**. (tiesa)
 17. Which case do turėti, mylėti, žiūrėti and mėgti take in a positive sentence? → **accusative (ką?)** / ~~genitive (ko?)~~ / ~~locative (kur?)~~ / ~~vocative~~
-18. Which case do these verbs take in a negative sentence? → **genitive (ko?)** / ~~accusative (ką?)~~ / ~~locative (kur?)~~ / ~~nominative (kas?)~~
+18. Which case do turėti, mėgti and žiūrėti take in a negative sentence? → **genitive (ko?)** / ~~accusative (ką?)~~ / ~~locative (kur?)~~ / ~~nominative (kas?)~~
 19. Which verb is used only for people, your country and pets? → **mylėti** / ~~turėti~~ / ~~žiūrėti~~ / ~~mėgti~~
 20. Which sentence means "I watch a film"? → **Aš žiūriu filmą** / ~~Aš žiūriu į filmą~~ / ~~Aš žiūriu filmo~~ / ~~Aš žiūriu filmas~~
 21. Which sentence means "I look at the picture"? → **Aš žiūriu į paveikslą** / ~~Aš žiūriu paveikslą~~ / ~~Aš žiūriu paveikslo~~ / ~~Aš žiūriu paveikslas~~
@@ -1268,14 +1268,14 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 #### Food, meals and market words
 
 1. Match the market words. turgus = **market**; pardavėjas = **seller**; kaina = **price**; daržovės = **vegetables**; agurkas = **cucumber**; maišelis = **bag**
-2. Match the verb to its meaning. pusryčiauti = **to have breakfast**; pietauti = **to have dinner**; vakarieniauti = **to have supper**; gerti = **to drink**; valgyti = **to eat**; ragauti = **to taste**
+2. Match the verb to its meaning. pusryčiauti = **to have breakfast**; pietauti = **to have the midday meal**; vakarieniauti = **to have supper**; gerti = **to drink**; valgyti = **to eat**; ragauti = **to taste**
 3. Which word is the opposite of "alkanas" (hungry)? → **sotus** / ~~virtas~~ / ~~kepta~~ / ~~didelė~~
 4. What does "kepta vištiena" mean? → **roast chicken** / ~~a boiled egg~~ / ~~a big bun~~ / ~~a hungry girl~~
 5. What does "virtas kiaušinis" mean? → **a boiled egg** / ~~roast chicken~~ / ~~a big bun~~ / ~~a full man~~
 6. What does "paprastai" mean? → **usually** / ~~never~~ / ~~tomorrow~~ / ~~together~~
 7. Which is "November"? → **lapkritis** / ~~gruodis~~ / ~~pavasaris~~ / ~~vakaras~~
 8. Which is "December"? → **gruodis** / ~~lapkritis~~ / ~~pavasaris~~ / ~~rytas~~
-9. Which means "to put in" (the verb įdėti)? → **to put** / ~~to pour~~ / ~~to take~~ / ~~to taste~~
+9. What does "įdėti" mean? → **to put in** / ~~to pour in~~ / ~~to take~~ / ~~to taste~~
 10. Which verb means "to pour in"? → **įpilti** / ~~įdėti~~ / ~~imti~~ / ~~ragauti~~
 11. Which verb means "to take"? → **imti** / ~~paduoti~~ / ~~ragauti~~ / ~~gerti~~
 
@@ -1701,7 +1701,7 @@ These are Lithuanian forms or rules in the practice site that I was not fully su
 - **"17 septyniasdešimt"** in the notes: 70 is *septyniasdešimt* and 17 is *septyniolika*. The site uses *septyniolika* for 17.
 - ***vasarį* for "in summer"**: *vasarį* means "in February". The site uses *vasarą* for "in summer".
 - **Lesson 15** is missing from the notes, so nothing from it is covered.
-- **Imperative card: "įdėk (įdek)".** The site only uses *įdėk*.
+- **Imperative: "įdėk (įdek)" in the notes.** The standard form is *įdėk*; the card and the site only show *įdėk*.
 
 #### Forms used that are not on the revision cards
 
@@ -1757,7 +1757,7 @@ Written in the formats of the class handouts. The content is new: none of it is 
 
 - Exercise 55: *Vakare aš važiuoju namo* and *Mano sesuo gyvena Klaipėdoje* are counted as "no preposition needed" (—).
 - Exercise 57: *Man patinka sultys*. *Sultys* only exists in the plural; the site keeps *patinka* (the same form for one or more). Is that right?
-- Exercise 58 and Exercise 23: *sotus* is only used for people, as on the food card.
+- Exercise 58 and Exercise 23: *sotus* is used for people (*sotus vaikas*). The notes say it is only for people; in standard Lithuanian it can also describe a filling meal (*soti vakarienė*). The site no longer says "only people".
 - Exercise 42: *Pone Jonai, imkite …* uses the polite *-kite* form for one person.
 - Exercise 19: uses the vocative *Gintarai* (-as → -ai).
 - Exercise 23 and Exercise 24: *virti kiaušiniai* and *kepti kiaušiniai* as the plurals of *virtas* and *keptas*.
@@ -1770,6 +1770,13 @@ Written in the formats of the class handouts. The content is new: none of it is 
 - Exercise 60 uses *gabaliuką pyrago* (a piece of → genitive) and *dar vieną citriną* (one more → accusative).
 - Exercise 68 uses plural adjective forms that follow the adjectives card: *geltoni bananai, žali žirniai, šviežios braškės*. Plurals of *saldus* and *rūgštus* (*saldžios, rūgščios*) are avoided.
 - The site does not ask for past forms (*pusryčiavo, norėjo, mėgo, gėrė, valgė, darė, kepė, virė, davė, pirko*).
+
+#### Proofreading notes (2 December)
+
+- ***prašom* or *prašau***: the course uses *prašom* in requests (*Jonai, prašom įpilk …*, *Įpilk man pieno, prašom*). Standard usage prefers *prašau* when asking for something and *prašom* when offering. The site keeps *prašom*, as in the course. Is that what the exam expects?
+- ***Aš žiūriu į paveikslą*** (I look at the picture) is the answer, with *Aš žiūriu paveikslą* as a wrong option. Is the version without *į* clearly wrong at this level?
+- ***Laba*** is listed as an informal "hi" (with *Labas* and *Labukas*), following the phrases card. Is it used on its own?
+- The pronunciation card now describes *ą, ę, į, ų* as long vowels (*į* sounds like *y*, *ų* like *ū*) instead of "nasal".
 
 #### How the site marks answers
 

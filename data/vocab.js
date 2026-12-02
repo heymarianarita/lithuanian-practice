@@ -194,7 +194,7 @@ window.LT_VOCAB = [
       ['angry', ['piktas', 'pikta'], 'Feminine <i>pikta</i>.'],
       ['serious', ['rimtas', 'rimta'], 'Feminine <i>rimta</i>.'],
       ['hungry', ['alkanas', 'alkana'], 'Feminine <i>alkana</i>.', 'foodvocab'],
-      ['full (after eating)', ['sotus', 'soti'], 'Only for people. Feminine <i>soti</i>.', 'foodvocab'],
+      ['full (after eating)', ['sotus', 'soti'], 'Feminine <i>soti</i>.', 'foodvocab'],
       ['well, fine (Kaip sekasi? …)', 'gerai', null, 'greetings'],
       ['great (Kaip sekasi? …)', 'puikiai', null, 'greetings'],
       ['OK, normal (Kaip sekasi? …)', 'normaliai', null, 'greetings'],

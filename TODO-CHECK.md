@@ -9,7 +9,7 @@ These are Lithuanian forms or rules in the practice site that I was not fully su
 - **"17 septyniasdešimt"** in the notes: 70 is *septyniasdešimt* and 17 is *septyniolika*. The site uses *septyniolika* for 17.
 - ***vasarį* for "in summer"**: *vasarį* means "in February". The site uses *vasarą* for "in summer".
 - **Lesson 15** is missing from the notes, so nothing from it is covered.
-- **Imperative card: "įdėk (įdek)".** The site only uses *įdėk*.
+- **Imperative: "įdėk (įdek)" in the notes.** The standard form is *įdėk*; the card and the site only show *įdėk*.
 
 ## Forms used that are not on the revision cards
 
@@ -65,7 +65,7 @@ Written in the formats of the class handouts. The content is new: none of it is 
 
 - `g-cls-1`: *Vakare aš važiuoju namo* and *Mano sesuo gyvena Klaipėdoje* are counted as "no preposition needed" (—).
 - `g-cls-3`: *Man patinka sultys*. *Sultys* only exists in the plural; the site keeps *patinka* (the same form for one or more). Is that right?
-- `g-cls-4` and `z-cls-4`: *sotus* is only used for people, as on the food card.
+- `g-cls-4` and `z-cls-4`: *sotus* is used for people (*sotus vaikas*). The notes say it is only for people; in standard Lithuanian it can also describe a filling meal (*soti vakarienė*). The site no longer says "only people".
 - `g-cls-9`: *Pone Jonai, imkite …* uses the polite *-kite* form for one person.
 - `z-cls-3`: uses the vocative *Gintarai* (-as → -ai).
 - `z-cls-4` and `z-cls-5`: *virti kiaušiniai* and *kepti kiaušiniai* as the plurals of *virtas* and *keptas*.
@@ -78,6 +78,13 @@ Written in the formats of the class handouts. The content is new: none of it is 
 - `g-cls-14` uses *gabaliuką pyrago* (a piece of → genitive) and *dar vieną citriną* (one more → accusative).
 - `g-cls-13` uses plural adjective forms that follow the adjectives card: *geltoni bananai, žali žirniai, šviežios braškės*. Plurals of *saldus* and *rūgštus* (*saldžios, rūgščios*) are avoided.
 - The site does not ask for past forms (*pusryčiavo, norėjo, mėgo, gėrė, valgė, darė, kepė, virė, davė, pirko*).
+
+## Proofreading notes (2 December)
+
+- ***prašom* or *prašau***: the course uses *prašom* in requests (*Jonai, prašom įpilk …*, *Įpilk man pieno, prašom*). Standard usage prefers *prašau* when asking for something and *prašom* when offering. The site keeps *prašom*, as in the course. Is that what the exam expects?
+- ***Aš žiūriu į paveikslą*** (I look at the picture) is the answer, with *Aš žiūriu paveikslą* as a wrong option. Is the version without *į* clearly wrong at this level?
+- ***Laba*** is listed as an informal "hi" (with *Labas* and *Labukas*), following the phrases card. Is it used on its own?
+- The pronunciation card now describes *ą, ę, į, ų* as long vowels (*į* sounds like *y*, *ų* like *ū*) instead of "nasal".
 
 ## How the site marks answers
 

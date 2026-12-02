@@ -34,12 +34,12 @@ window.LT_TOPICS = [
     id: 'pronunciation', chapter: 'c1', title: 'Alphabet and pronunciation', lessons: 'Lessons 1–2',
     html: `
 <table class="tbl"><tbody>
-<tr><th>a</th><td>father</td><th>ą</th><td>nasal long "aa"</td></tr>
-<tr><th>e</th><td>cat</td><th>ę</th><td>nasal long "e"</td></tr>
+<tr><th>a</th><td>father</td><th>ą</th><td>long "aa"</td></tr>
+<tr><th>e</th><td>cat</td><th>ę</th><td>long open "e"</td></tr>
 <tr><th>ė</th><td>long "ay", as in day</td><th>i</th><td>bit</td></tr>
-<tr><th>į</th><td>nasal long "ee"</td><th>y</th><td>long "ee", as in see</td></tr>
+<tr><th>į</th><td>long "ee" (same as y)</td><th>y</th><td>long "ee", as in see</td></tr>
 <tr><th>o</th><td>more</td><th>u</th><td>put</td></tr>
-<tr><th>ų</th><td>nasal long "oo"</td><th>ū</th><td>moon</td></tr>
+<tr><th>ų</th><td>long "oo" (same as ū)</td><th>ū</th><td>moon</td></tr>
 </tbody></table>
 <ul>
 <li><b>ch</b> = hard H. <b>č</b> = "ch" as in church. <b>dz / dž</b> are single sounds.</li>
@@ -340,7 +340,7 @@ window.LT_TOPICS = [
 <tr><td>-a</td><td>-os</td><td>mama → mamos</td></tr>
 <tr><td>-ė</td><td>-ės</td><td>giminė → giminės</td></tr>
 <tr><td>-is (fem.)</td><td>-ys</td><td>moteris → moterys</td></tr>
-<tr><td>-us</td><td>-ūs (-iai after soft i/j)</td><td>sūnus → sūnūs · profesorius → profesoriai</td></tr>
+<tr><td>-us</td><td>-ūs; -ius → -iai</td><td>sūnus → sūnūs · profesorius → profesoriai</td></tr>
 <tr><td>šuo, sesuo, duktė</td><td>-ys</td><td>šunys · seserys · dukterys</td></tr>
 </tbody></table>
 <p>After 2–9 the noun is plural: du broliai, dvi seserys. Feminine numbers: vienas/viena, du/dvi, keturi/keturios, penki/penkios, šeši/šešios, septyni/septynios, aštuoni/aštuonios, devyni/devynios.</p>`
@@ -379,7 +379,7 @@ window.LT_TOPICS = [
 <table class="tbl"><thead><tr><th>Singular → plural</th><th>Masculine</th><th>Feminine</th></tr></thead><tbody>
 <tr><td>-as → -i / -a → -os</td><td>geras → geri</td><td>gera → geros</td></tr>
 <tr><td>-us → -ūs / -i → -ios</td><td>tylus → tylūs</td><td>graži → gražios</td></tr>
-<tr><td>-is → -iai / -ė → -ės</td><td>vidurinis → viduriniai</td><td>vidurinė → vidurinės</td></tr>
+<tr><td>-is → -iai / -ė → -ės</td><td>vidurinis → viduriniai (but didelis → dideli)</td><td>vidurinė → vidurinės</td></tr>
 </tbody></table>
 <ul>
 <li><b>Comparative:</b> jaun-as → jaun<b>esnis</b> / jaun<b>esnė</b> (younger); vyresnis / vyresnė (older). Pattern: jaunesnis <b>už</b> + accusative.</li>
@@ -429,7 +429,7 @@ window.LT_TOPICS = [
 <tr><td>paduoti</td><td>paduok</td><td>paduokime</td><td>paduokite</td></tr>
 <tr><td>ragauti</td><td>ragauk</td><td>ragaukime</td><td>ragaukite</td></tr>
 <tr><td>imti</td><td>imk</td><td>imkime</td><td>imkite</td></tr>
-<tr><td>įdėti</td><td>įdėk (įdek)</td><td>įdėkime</td><td>įdėkite</td></tr>
+<tr><td>įdėti</td><td>įdėk</td><td>įdėkime</td><td>įdėkite</td></tr>
 <tr><td>įpilti</td><td>įpilk</td><td>įpilkime</td><td>įpilkite</td></tr>
 <tr><td>gerti</td><td>gerk</td><td>gerkime</td><td>gerkite</td></tr>
 <tr><td>valgyti</td><td>valgyk</td><td>valgykime</td><td>valgykite</td></tr>
@@ -461,7 +461,7 @@ window.LT_TOPICS = [
 <tr><td>sultys — juice</td><td>šokoladas — chocolate</td><td>saldainiai — sweets</td></tr>
 </tbody></table>
 <ul>
-<li>virtas boiled · kepta roast/baked · sotus full (only people) · alkanas hungry.</li>
+<li>virtas boiled · keptas roast/baked · sotus full (not hungry) · alkanas hungry.</li>
 <li>Verbs: valgyti eat · gerti drink · ragauti taste · imti take · paduoti pass · įdėti put in · įpilti pour in.</li>
 <li>Market: turgus · pardavėjas / pardavėja seller · gabaliukas, gabalėlis piece · kilogramas · maišelis bag · kaina price · euras · centas · sriuba soup · salotos salad.</li>
 <li><b>Daržovės</b> (vegetables): agurkas cucumber · baklažanas aubergine · burokėlis beetroot · bulvė potato · cukinija courgette · česnakas garlic · kopūstas cabbage · moliūgas pumpkin · morka carrot · pomidoras tomato · pupelės beans · svogūnas onion · žirniai peas.</li>

@@ -306,6 +306,11 @@ async function run(browser, r) {
     return [r1.history.map(x => x.id).join(), r1.stats.x.seen, r1.settings.strict, r2.history.map(x => x.id).join(), Object.keys(r2.stats).join()];
   });
   ok(merge.join('|') === '1,2,3|3|true|3|x', `sync merge rules (${merge.join('|')})`);
+  const typedSentence = await page.evaluate(() => {
+    const q = window.LT_APP.item('g-sen-1-1'), c = window.LT_APP.check;
+    return [c(q, q.answers[0]).ok, c(q, q.answers[0].replace(/^Mano /, 'mano ')).ok, c(q, 'xyz').ok, c(q, q.answers[0].split(' ')).ok];
+  });
+  ok(typedSentence.join() === 'true,true,false,true', `typed sentence is marked like tiles (${typedSentence})`);
 
   ok(page.errors.length === 0, 'no console errors' + (page.errors.length ? ': ' + page.errors.slice(0, 3).join(' | ') : ''));
   await page.context().close();
