@@ -155,6 +155,50 @@
     ]
   });
 
+  /* Cases with singular and plural nouns. Plural forms only as taught: kas?, ką? (-us, -es) and kur? (-uose, -iuose, -ėse). */
+  ex({
+    id: 'g-cas-8', group: G, area: 'cases', topic: 'caseforms', type: 'fill',
+    instr: 'Parašykite tinkamą formą. Kur?', gloss: 'Where? Write the place in the locative. Watch out: some are plural.',
+    items: [
+      { q: 'Aš gyvenu ___. (Kaunas)', a: 'Kaune', why: `One place, -as → <b>-e</b>: <i>Kaune</i>.`, topic: 'locative' },
+      { q: 'Mano tėvai gyvena ___. (Trakai)', a: 'Trakuose', why: `Trakai is plural: -ai → <b>-uose</b>: <i>Trakuose</i>.` },
+      { q: 'Mes dirbame ___. (Šiauliai)', a: 'Šiauliuose', why: `Šiauliai is plural: -iai → <b>-iuose</b>: <i>Šiauliuose</i>.` },
+      { q: 'Jie gyvena ___. (Fabijoniškės)', a: 'Fabijoniškėse', why: `Plural -ės → <b>-ėse</b>: <i>Fabijoniškėse</i>.` },
+      { q: 'Mes dažnai valgome ___. (restoranai)', a: 'restoranuose', why: `More than one restaurant: -ai → <b>-uose</b>.` },
+      { q: 'Ji dirba ___. (kavinė)', a: 'kavinėje', why: `One café, -ė → <b>-ėje</b>. In the plural it would be <i>kavinėse</i>.`, topic: 'locative' },
+      { q: 'Mano senelė gyvena ___. (Palanga)', a: 'Palangoje', why: `One place, -a → <b>-oje</b>: <i>Palangoje</i>.`, topic: 'locative' }
+    ]
+  });
+
+  ex({
+    id: 'g-cas-9', group: G, area: 'cases', topic: 'caseforms', type: 'fill',
+    instr: 'Parašykite tinkamą formą.', gloss: 'Where to (į / pas + ką?) or where (kur?)? One or more?',
+    items: [
+      { q: 'Šeštadienį mes važiuojame į ___. (Trakai)', a: 'Trakus', why: `<b>Į</b> + accusative; Trakai is plural: -ai → <b>-us</b>.` },
+      { q: 'Vakare aš einu pas ___. (draugai)', a: 'draugus', why: `<b>Pas</b> + accusative plural: draugai → <b>draugus</b>.` },
+      { q: 'Sekmadienį mes važiuojame pas ___. (tėvai)', a: 'tėvus', why: `Parents are people → <b>pas</b> + accusative plural: <b>tėvus</b>.` },
+      { q: 'Rytoj aš važiuoju į ___. (Fabijoniškės)', a: 'Fabijoniškes', why: `<b>Į</b> + accusative plural: -ės → <b>-es</b>.` },
+      { q: 'Ar tu gyveni ___? (Trakai)', a: 'Trakuose', why: `Living somewhere is location, not direction → locative plural: <b>Trakuose</b>.` },
+      { q: 'Mes einame į ___. (kavinė)', a: 'kavinę', why: `One café → accusative singular: -ė → <b>-ę</b>.`, topic: 'accusative' },
+      { q: 'Rytoj aš važiuoju pas ___. (brolis)', a: 'brolį', why: `One brother → <b>pas</b> + accusative singular: -is → <b>-į</b>.`, topic: 'motion' }
+    ]
+  });
+
+  ex({
+    id: 'g-cas-10', group: G, area: 'cases', topic: 'caseforms', type: 'fill',
+    instr: 'Parašykite formą, kuri atsako į klausimą.', gloss: 'Write the form that answers the question word.',
+    items: [
+      { q: 'draugas → Ką?', a: 'draugą', why: `Accusative singular: -as → <b>-ą</b>.` },
+      { q: 'draugai → Ką?', a: 'draugus', why: `Accusative plural: -ai → <b>-us</b>.` },
+      { q: 'kavinė → Kur?', a: 'kavinėje', why: `Locative singular: -ė → <b>-ėje</b>.` },
+      { q: 'kavinės → Kur?', a: 'kavinėse', why: `Locative plural: -ės → <b>-ėse</b>.` },
+      { q: 'Vilnius → Ko?', a: 'Vilniaus', why: `Genitive: -us → <b>-aus</b> (iš Vilniaus).`, topic: 'genitive' },
+      { q: 'sesuo → Ką?', a: 'seserį', why: `Irregular: sesuo → accusative <b>seserį</b>.`, topic: 'accusative' },
+      { q: 'Fabijoniškės → Ką?', a: 'Fabijoniškes', why: `Accusative plural: -ės → <b>-es</b> (į Fabijoniškes).` },
+      { q: 'mergaitė → Kas? (plural)', a: 'mergaitės', why: `Nominative plural: -ė → <b>-ės</b>.`, topic: 'plural' }
+    ]
+  });
+
   /* ---------- agreement and plurals ---------- */
   ex({
     id: 'g-agr-1', group: G, area: 'agreement', topic: 'adjectives', type: 'choose', noType: true,

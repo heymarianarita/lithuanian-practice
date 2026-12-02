@@ -156,6 +156,7 @@ window.LT_TOPICS = [
 <tr><td>-is (fem.)</td><td>-į</td><td>pilis → pilį</td></tr>
 </tbody></table>
 <p><b>Exceptions:</b> sesuo → seserį · duktė → dukterį · šuo → šunį · vanduo → vandenį.</p>
+<p><b>Plural:</b> -ai → <b>-us</b> (Trakai → Trakus, draugai → draugus) · -ės → <b>-es</b> (Fabijoniškės → Fabijoniškes).</p>
 <p><b>Prepositions with the accusative:</b> į, pas, aplink, per, prieš (before/ago), po (around, one by one).</p>`
   },
   {
@@ -343,6 +344,23 @@ window.LT_TOPICS = [
 <tr><td>šuo, sesuo, duktė</td><td>-ys</td><td>šunys · seserys · dukterys</td></tr>
 </tbody></table>
 <p>After 2–9 the noun is plural: du broliai, dvi seserys. Feminine numbers: vienas/viena, du/dvi, keturi/keturios, penki/penkios, šeši/šešios, septyni/septynios, aštuoni/aštuonios, devyni/devynios.</p>`
+  },
+  {
+    id: 'caseforms', chapter: 'c5', title: 'Cases in the singular and plural', lessons: 'Lessons 6, 9 and 14',
+    html: `
+<p>First ask the question, then check the number: <b>one</b> thing or <b>more</b>?</p>
+<table class="tbl"><thead><tr><th>Question</th><th>When</th><th>Singular</th><th>Plural</th></tr></thead><tbody>
+<tr><td><b>Kas?</b> (nominative)</td><td>the subject; after 2–9</td><td>draugas · kavinė</td><td>draugai · kavinės</td></tr>
+<tr><td><b>Ką?</b> (accusative)</td><td>after į, pas; the object of turėti, mėgti…</td><td>draugą · kavinę</td><td>draugus · kavines</td></tr>
+<tr><td><b>Kur?</b> (locative)</td><td>where something is; no preposition</td><td>Kaune · kavinėje</td><td>Trakuose · kavinėse</td></tr>
+<tr><td><b>Ko?</b> (genitive)</td><td>after iš, prie, be, po; after a negative</td><td>draugo · kavinės</td><td>not covered yet</td></tr>
+</tbody></table>
+<table class="tbl"><thead><tr><th>Plural (kas?)</th><th>Ką?</th><th>Kur?</th></tr></thead><tbody>
+<tr><td>-ai: Trakai, draugai</td><td>-us: Trakus, draugus</td><td>-uose: Trakuose</td></tr>
+<tr><td>-iai: Šiauliai</td><td></td><td>-iuose: Šiauliuose</td></tr>
+<tr><td>-ės: Fabijoniškės, kavinės</td><td>-es: Fabijoniškes, kavines</td><td>-ėse: Fabijoniškėse, kavinėse</td></tr>
+</tbody></table>
+<p>Some place names are always plural: <i>Trakai</i>, <i>Šiauliai</i>, <i>Fabijoniškės</i>. So: <i>Gyvenu Trakuose. Važiuoju į Trakus.</i></p>`
   },
 
   {

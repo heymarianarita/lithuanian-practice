@@ -53,6 +53,12 @@ When "Type the answer instead of choosing" is on, these items also accept a seco
 
 These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement exercise `g-agr-1`, *Imk vieną ___*, *Rytą aš geriu kavą ___ arbatą* (where *ir* would also be correct) and the two "married" items.
 
+## Cases in the singular and plural (`caseforms`, exercises `g-cas-8` to `g-cas-10`)
+
+- Plural forms are limited to what lessons 6, 9 and 14 show: nominative plural, accusative plural **-ai → -us** and **-ės → -es** (*Trakus, draugus, tėvus, Fabijoniškes, kavines*), and locative plural **-ai → -uose**, **-ės → -ėse**. The plural genitive is left out.
+- *Šiauliuose* (-iai → -iuose) follows the notes' *Plauciskiai → Plauciskiuose*. Is that in scope?
+- The lesson 14 notes write the plural of *sūnus* as *Sūnus*; the site uses *sūnūs*.
+
 ## How the site marks answers
 
 - **Word order.** The usual alternatives are accepted, e.g. *Ar tu kalbi lietuviškai?* and *Ar tu lietuviškai kalbi?*. If the exam accepts only one order, the extra alternatives in `data/exercises-gramatika.js` (`g-sen-*`) and in the `o(...)` items should be removed.

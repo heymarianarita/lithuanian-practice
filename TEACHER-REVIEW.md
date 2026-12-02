@@ -2,7 +2,7 @@
 
 Everything the practice site asks, shown with the answer it accepts as correct. Please mark anything that is wrong, unnatural, or outside the A1.1 course (chapters 1 to 7).
 
-- **Part 1: Exercises** (46 exercises, 263 items), in the style of the workbook. These make up the mock test.
+- **Part 1: Exercises** (49 exercises, 285 items), in the style of the workbook. These make up the mock test.
 - **Part 2: Question bank** (282 questions), used in practice by topic.
 - **Part 3: Word list** (281 words), English → Lithuanian, for the vocabulary drill.
 - **Part 4: Open questions**: forms and rules I was not sure about.
@@ -656,6 +656,65 @@ Word bank: iš, į, pas, prie, be, po, prieš, namo
    - Why: **Prieš** (before) + accusative: *prieš pietus* = a.m. Compare *po pietų*, with the genitive.
 8. Vakare aš einu **namo**.
    - Why: Going home is **namo**, with no preposition (not *į namą*).
+
+#### g-cas-8: Parašykite tinkamą formą. Kur?
+
+*Where? Write the place in the locative. Watch out: some are plural.*
+
+1. Aš gyvenu **Kaune**. (Kaunas)
+   - Why: One place, -as → **-e**: *Kaune*.
+2. Mano tėvai gyvena **Trakuose**. (Trakai)
+   - Why: Trakai is plural: -ai → **-uose**: *Trakuose*.
+3. Mes dirbame **Šiauliuose**. (Šiauliai)
+   - Why: Šiauliai is plural: -iai → **-iuose**: *Šiauliuose*.
+4. Jie gyvena **Fabijoniškėse**. (Fabijoniškės)
+   - Why: Plural -ės → **-ėse**: *Fabijoniškėse*.
+5. Mes dažnai valgome **restoranuose**. (restoranai)
+   - Why: More than one restaurant: -ai → **-uose**.
+6. Ji dirba **kavinėje**. (kavinė)
+   - Why: One café, -ė → **-ėje**. In the plural it would be *kavinėse*.
+7. Mano senelė gyvena **Palangoje**. (Palanga)
+   - Why: One place, -a → **-oje**: *Palangoje*.
+
+#### g-cas-9: Parašykite tinkamą formą.
+
+*Where to (į / pas + ką?) or where (kur?)? One or more?*
+
+1. Šeštadienį mes važiuojame į **Trakus**. (Trakai)
+   - Why: **Į** + accusative; Trakai is plural: -ai → **-us**.
+2. Vakare aš einu pas **draugus**. (draugai)
+   - Why: **Pas** + accusative plural: draugai → **draugus**.
+3. Sekmadienį mes važiuojame pas **tėvus**. (tėvai)
+   - Why: Parents are people → **pas** + accusative plural: **tėvus**.
+4. Rytoj aš važiuoju į **Fabijoniškes**. (Fabijoniškės)
+   - Why: **Į** + accusative plural: -ės → **-es**.
+5. Ar tu gyveni **Trakuose**? (Trakai)
+   - Why: Living somewhere is location, not direction → locative plural: **Trakuose**.
+6. Mes einame į **kavinę**. (kavinė)
+   - Why: One café → accusative singular: -ė → **-ę**.
+7. Rytoj aš važiuoju pas **brolį**. (brolis)
+   - Why: One brother → **pas** + accusative singular: -is → **-į**.
+
+#### g-cas-10: Parašykite formą, kuri atsako į klausimą.
+
+*Write the form that answers the question word.*
+
+1. draugas → Ką? → **draugą**
+   - Why: Accusative singular: -as → **-ą**.
+2. draugai → Ką? → **draugus**
+   - Why: Accusative plural: -ai → **-us**.
+3. kavinė → Kur? → **kavinėje**
+   - Why: Locative singular: -ė → **-ėje**.
+4. kavinės → Kur? → **kavinėse**
+   - Why: Locative plural: -ės → **-ėse**.
+5. Vilnius → Ko? → **Vilniaus**
+   - Why: Genitive: -us → **-aus** (iš Vilniaus).
+6. sesuo → Ką? → **seserį**
+   - Why: Irregular: sesuo → accusative **seserį**.
+7. Fabijoniškės → Ką? → **Fabijoniškes**
+   - Why: Accusative plural: -ės → **-es** (į Fabijoniškes).
+8. mergaitė → Kas? (plural) → **mergaitės**
+   - Why: Nominative plural: -ė → **-ės**.
 
 ### Gramatika (grammar): Agreement and plurals
 
@@ -2027,6 +2086,12 @@ When "Type the answer instead of choosing" is on, these items also accept a seco
 - this/that (`g-pro-3`): *Ši / Ta kavinė*, *Tie / Šie berniukai*, *Ta / Ši moteris*, *Šios / Tos mergaitės*.
 
 These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement exercise `g-agr-1`, *Imk vieną \_\_\_*, *Rytą aš geriu kavą \_\_\_ arbatą* (where *ir* would also be correct) and the two "married" items.
+
+#### Cases in the singular and plural (`caseforms`, exercises `g-cas-8` to `g-cas-10`)
+
+- Plural forms are limited to what lessons 6, 9 and 14 show: nominative plural, accusative plural **-ai → -us** and **-ės → -es** (*Trakus, draugus, tėvus, Fabijoniškes, kavines*), and locative plural **-ai → -uose**, **-ės → -ėse**. The plural genitive is left out.
+- *Šiauliuose* (-iai → -iuose) follows the notes' *Plauciskiai → Plauciskiuose*. Is that in scope?
+- The lesson 14 notes write the plural of *sūnus* as *Sūnus*; the site uses *sūnūs*.
 
 #### How the site marks answers
 
