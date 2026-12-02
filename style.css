@@ -67,6 +67,8 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .nav a:hover { background: var(--soft); }
 .nav a[aria-current="page"] { background: var(--ink); color: #fff; }
 .foot { max-width: 46rem; margin: 0 auto; padding: 1rem; color: var(--muted); font-size: .9rem; }
+.foot p { margin: 0 0 .4rem; }
+.foot .credit { font-weight: 600; color: var(--ink); }
 
 /* text bits */
 .lede { font-size: 1.15rem; color: var(--ink); }

@@ -179,7 +179,7 @@ node tools/build-review.mjs --check   # only report whether it is out of date
 
 It ends with *Created by Mariana Rita; Last updated on …*. That date is the day the content last changed: rebuilding without changes keeps the old date.
 
-It stays current by itself: a git pre-commit hook in `.githooks/` rebuilds it and adds it to every commit, and `tools/validate.mjs` fails if it is out of date. The same hook also moves the date at the end of this README whenever the README itself is part of a commit. Git does not turn hooks on when you clone, so on a new computer run this once in the repo:
+It stays current by itself: a git pre-commit hook in `.githooks/` rebuilds it and adds it to every commit, and `tools/validate.mjs` fails if it is out of date. The same hook also moves the date at the end of this README whenever the README itself is part of a commit, and the date in the site footer whenever the site (`index.html`, `app.js`, `sync.js`, `style.css` or `data/`) changes. Git does not turn hooks on when you clone, so on a new computer run this once in the repo:
 
 ```sh
 git config core.hooksPath .githooks

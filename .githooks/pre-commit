@@ -5,6 +5,13 @@ command -v node >/dev/null 2>&1 || { echo "pre-commit: node not found, TEACHER-R
 node tools/build-review.mjs >/dev/null || exit 1
 git add TEACHER-REVIEW.md
 
+# A change to the site moves the date in the footer of index.html to today.
+if git diff --cached --name-only | grep -Eq '^(index\.html|app\.js|sync\.js|style\.css|data/)'; then
+  today=$(LC_ALL=C date '+%-d %B %Y')
+  sed -i.bak "s/Created by Mariana Rita; Last updated on [^<]*</Created by Mariana Rita; Last updated on $today</" index.html && rm -f index.html.bak
+  git add index.html
+fi
+
 # A README change moves the date in its "Created by" line to today.
 if git diff --cached --name-only | grep -qx README.md; then
   today=$(LC_ALL=C date '+%-d %B %Y')
