@@ -139,6 +139,22 @@
     ]
   });
 
+  ex({
+    id: 'g-cas-7', group: G, area: 'cases', topic: 'motion', type: 'fill',
+    instr: 'Įrašykite tinkamą žodį.', gloss: 'Write the right word from the box. The case of the next word tells you which one fits.',
+    bank: ['iš', 'į', 'pas', 'prie', 'be', 'po', 'prieš', 'namo'],
+    items: [
+      { q: 'Aš esu ___ Lietuvos.', a: 'iš', topic: 'genitive', why: `<b>Iš</b> (from) + genitive: <i>iš Lietuvos</i>.` },
+      { q: 'Rytoj aš einu ___ gydytoją.', a: 'pas', why: `Going to a <b>person</b> → <b>pas</b> + accusative: <i>pas gydytoją</i>. <i>Į</i> is for places.` },
+      { q: 'Šeštadienį mes važiuojame ___ Palangą.', a: 'į', why: `Going to a <b>place</b> → <b>į</b> + accusative: <i>į Palangą</i>.` },
+      { q: 'Bankas yra ___ universiteto.', a: 'prie', topic: 'genitive', why: `<b>Prie</b> (at, next to) + genitive: <i>prie universiteto</i>.` },
+      { q: 'Aš geriu kavą ___ pieno.', a: 'be', topic: 'genitive', why: `<b>Be</b> (without) + genitive: <i>be pieno</i>.` },
+      { q: 'Aš dirbu ___ pietų.', a: 'po', topic: 'clock', why: `<b>Po</b> (after) + genitive: <i>po pietų</i> = after lunch, p.m.` },
+      { q: 'Mes susitinkame devintą valandą ___ pietus.', a: 'prieš', topic: 'clock', why: `<b>Prieš</b> (before) + accusative: <i>prieš pietus</i> = a.m. Compare <i>po pietų</i>, with the genitive.` },
+      { q: 'Vakare aš einu ___.', a: 'namo', why: `Going home is <b>namo</b>, with no preposition (not <i>į namą</i>).` }
+    ]
+  });
+
   /* ---------- agreement and plurals ---------- */
   ex({
     id: 'g-agr-1', group: G, area: 'agreement', topic: 'adjectives', type: 'choose', noType: true,
@@ -256,18 +272,6 @@
       { q: 'On Saturday we are going to Palanga.', a: ['Šeštadienį mes važiuojame į Palangą', 'Mes šeštadienį važiuojame į Palangą', 'Mes važiuojame į Palangą šeštadienį', 'Šeštadienį į Palangą mes važiuojame'], why: `<b>Šeštadienį</b> (on Saturday) can start the sentence; <b>į</b> stays right before <i>Palangą</i>.`, topic: 'days' },
       { q: 'I do not have a brother.', a: ['Aš neturiu brolio', 'Aš brolio neturiu', 'Brolio aš neturiu'], why: `A negative verb takes the genitive: <i>neturiu brolio</i>.`, topic: 'svo' },
       { q: 'I like coffee a lot.', a: ['Man labai patinka kava', 'Man kava labai patinka', 'Kava man labai patinka'], why: `<b>Man patinka</b> + the thing in the nominative (<i>kava</i>). <i>Labai</i> goes before patinka.`, topic: 'likes' }
-    ]
-  });
-
-  ex({
-    id: 'g-sen-2', group: G, area: 'sentence', topic: 'buti', type: 'choose',
-    instr: 'Pasirinkite tinkamą jungtuką.', gloss: 'Choose the right linking word: ir, o, bet, arba or ar.',
-    items: [
-      { q: 'Aš esu lietuvė, ___ tu?', a: 'o', opts: ['ir', 'arba'], why: `<b>O</b> = "and" with a contrast, used to ask back: <i>o tu?</i>` },
-      { q: 'Aš kalbu angliškai ___ lietuviškai.', a: 'ir', opts: ['o', 'ar'], why: `<b>Ir</b> simply joins two things: English and Lithuanian.` },
-      { q: 'Ar tu geri kavą ___ arbatą?', a: 'ar', opts: ['arba', 'o'], why: `"Or" in a question is <b>ar</b>.` },
-      { q: 'Rytą aš geriu kavą ___ arbatą.', a: 'arba', opts: ['ar', 'o'], noType: true, why: `"Or" in a statement is <b>arba</b>.` },
-      { q: 'Aš suprantu lietuviškai, ___ nekalbu.', a: 'bet', opts: ['ar', 'arba'], why: `<b>Bet</b> = but: I understand, but I do not speak.` }
     ]
   });
 

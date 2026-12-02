@@ -254,8 +254,8 @@ body.focus #app { padding-top: .9rem; max-width: 40rem; }
 .ex-h { font-size: clamp(1.3rem, 4.5vw, 1.6rem); margin: 0 0 .2rem; outline: none; }
 .gloss { color: var(--muted); font-size: .95rem; margin-bottom: 1.1rem; }
 .reading { background: var(--soft); border-left: 4px solid var(--amber); border-radius: 0 var(--r) var(--r) 0; padding: .8rem 1rem; margin: 0 0 1.1rem; font-size: 1.05rem; line-height: 1.65; }
-.wbank { display: flex; flex-wrap: wrap; gap: .4rem; padding: .5rem; border: 1.5px dashed var(--ink); border-radius: var(--r); }
-.wbank span { padding: .15rem .55rem; background: var(--soft); border-radius: 6px; }
+.wbank { display: flex; flex-wrap: wrap; gap: .45rem; margin: .9rem 0; padding: .6rem; background: var(--card); border: 2.5px solid var(--edge); border-radius: var(--r); }
+.wbank span { padding: .15rem .6rem; background: var(--card); border: 2px solid var(--edge); border-radius: 8px; font-weight: 700; }
 
 .qprompt { font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 5vw, 1.5rem); line-height: 1.4; margin: .4rem 0 1.1rem; letter-spacing: -0.01em; }
 .blank { display: inline-block; min-width: 4.5rem; border-bottom: 3px solid var(--amber); margin: 0 .15em; height: 1.1em; vertical-align: baseline; }

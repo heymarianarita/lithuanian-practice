@@ -2,7 +2,7 @@
 
 Everything the practice site asks, shown with the answer it accepts as correct. Please mark anything that is wrong, unnatural, or outside the A1.1 course (chapters 1 to 7).
 
-- **Part 1: Exercises** (46 exercises, 260 items), in the style of the workbook. These make up the mock test.
+- **Part 1: Exercises** (46 exercises, 263 items), in the style of the workbook. These make up the mock test.
 - **Part 2: Question bank** (282 questions), used in practice by topic.
 - **Part 3: Word list** (281 words), English → Lithuanian, for the vocabulary drill.
 - **Part 4: Open questions**: forms and rules I was not sure about.
@@ -634,6 +634,29 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
    - Wrong options: knygos
    - Why: A book cannot be divided, so no "some" genitive: accusative **knygą**.
 
+#### g-cas-7: Įrašykite tinkamą žodį.
+
+*Write the right word from the box. The case of the next word tells you which one fits.*
+
+Word bank: iš, į, pas, prie, be, po, prieš, namo
+
+1. Aš esu **iš** Lietuvos.
+   - Why: **Iš** (from) + genitive: *iš Lietuvos*.
+2. Rytoj aš einu **pas** gydytoją.
+   - Why: Going to a **person** → **pas** + accusative: *pas gydytoją*. *Į* is for places.
+3. Šeštadienį mes važiuojame **į** Palangą.
+   - Why: Going to a **place** → **į** + accusative: *į Palangą*.
+4. Bankas yra **prie** universiteto.
+   - Why: **Prie** (at, next to) + genitive: *prie universiteto*.
+5. Aš geriu kavą **be** pieno.
+   - Why: **Be** (without) + genitive: *be pieno*.
+6. Aš dirbu **po** pietų.
+   - Why: **Po** (after) + genitive: *po pietų* = after lunch, p.m.
+7. Mes susitinkame devintą valandą **prieš** pietus.
+   - Why: **Prieš** (before) + accusative: *prieš pietus* = a.m. Compare *po pietų*, with the genitive.
+8. Vakare aš einu **namo**.
+   - Why: Going home is **namo**, with no preposition (not *į namą*).
+
 ### Gramatika (grammar): Agreement and plurals
 
 #### g-agr-1: Pasirinkite tinkamą būdvardžio formą.
@@ -821,26 +844,6 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 5. “I like coffee a lot.” → **Man labai patinka kava**
    - Also accepted: Man kava labai patinka, Kava man labai patinka
    - Why: **Man patinka** + the thing in the nominative (*kava*). *Labai* goes before patinka.
-
-#### g-sen-2: Pasirinkite tinkamą jungtuką.
-
-*Choose the right linking word: ir, o, bet, arba or ar.*
-
-1. Aš esu lietuvė, **o** tu?
-   - Wrong options: ir, arba
-   - Why: **O** = "and" with a contrast, used to ask back: *o tu?*
-2. Aš kalbu angliškai **ir** lietuviškai.
-   - Wrong options: o, ar
-   - Why: **Ir** simply joins two things: English and Lithuanian.
-3. Ar tu geri kavą **ar** arbatą?
-   - Wrong options: arba, o
-   - Why: "Or" in a question is **ar**.
-4. Rytą aš geriu kavą **arba** arbatą.
-   - Wrong options: ar, o
-   - Why: "Or" in a statement is **arba**.
-5. Aš suprantu lietuviškai, **bet** nekalbu.
-   - Wrong options: ar, arba
-   - Why: **Bet** = but: I understand, but I do not speak.
 
 #### g-sen-3: Sujunkite sakinio dalis.
 
