@@ -41,12 +41,8 @@ function item(q, n) {
     case 'match': line = `${md(q.q)} ` + q.pairs.map(([l, r]) => `${esc(l)} = **${esc(r)}**`).join('; '); break;
     default: line = gap ? md(q.q.replace('___', '\u0000')).replace('\u0000', `**${esc(ans)}**`) : `${md(q.q)} → **${esc(ans)}**`;
   }
-  const sub = [];
-  if (q.answers && q.answers.length > 1) sub.push(`Also accepted: ${list(q.answers.slice(1))}`);
-  if (q.typeAlts) sub.push(`Also accepted when typed: ${list(q.typeAlts)}`);
-  if (['mcq', 'choose'].includes(q.type)) sub.push(`Wrong options: ${list(q.options.filter(o => o !== ans))}`);
-  if (q.why) sub.push(`Why: ${md(q.why)}`);
-  return [`${n}. ${line}`, ...sub.map(s => `   - ${s}`)].join('\n');
+  const also = (q.answers && q.answers.length > 1 ? q.answers.slice(1) : []).concat(q.typeAlts || []);
+  return `${n}. ${line}${also.length ? ` (also accepted: ${list(also)})` : ''}`;
 }
 
 export function render() {
@@ -68,7 +64,7 @@ export function render() {
     `- **Part 3: Word list** (${words} words), English → Lithuanian, for the vocabulary drill.`,
     '- **Part 4: Open questions**: forms and rules I was not sure about.',
     '',
-    'Each item shows the correct answer in **bold**. "Wrong options" are the other choices offered: they should all be wrong. "Why" is the short explanation shown after a mistake.',
+    'Each item shows the correct answer in **bold**.',
     '');
 
   // Exercises are numbered in the order they appear here; Part 4 refers to them by that number.
@@ -109,8 +105,8 @@ export function render() {
   p('## Part 3: Word list', '',
     'The drill shows the English and the learner types or picks the Lithuanian. Where several answers are listed, the first is shown as the answer and the others are also accepted.', '');
   for (const c of VOCAB) {
-    p(`### ${md(c.title)}`, '', '| English | Lietuviškai | Note |', '| --- | --- | --- |');
-    for (const [en, lt, note] of c.words) p(`| ${esc(en)} | ${[].concat(lt).map(esc).join(' / ')} | ${note ? md(note) : ''} |`);
+    p(`### ${md(c.title)}`, '', '| English | Lietuviškai |', '| --- | --- |');
+    for (const [en, lt] of c.words) p(`| ${esc(en)} | ${[].concat(lt).map(esc).join(' / ')} |`);
     p('');
   }
 
