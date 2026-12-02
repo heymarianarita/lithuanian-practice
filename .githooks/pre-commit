@@ -4,3 +4,10 @@
 command -v node >/dev/null 2>&1 || { echo "pre-commit: node not found, TEACHER-REVIEW.md not rebuilt" >&2; exit 0; }
 node tools/build-review.mjs >/dev/null || exit 1
 git add TEACHER-REVIEW.md
+
+# A README change moves the date in its "Created by" line to today.
+if git diff --cached --name-only | grep -qx README.md; then
+  today=$(LC_ALL=C date '+%-d %B %Y')
+  sed -i.bak "s/^\*Created by Mariana Rita; Last updated on .*\*\$/*Created by Mariana Rita; Last updated on $today*/" README.md && rm -f README.md.bak
+  git add README.md
+fi
