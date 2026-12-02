@@ -97,14 +97,14 @@
   /* ---------- time words ---------- */
   ex({
     id: 'z-time-1', group: Z, area: 'time', topic: 'days', type: 'pair',
-    instr: 'Sujunkite žodį ir reikšmę.', gloss: 'Match each word with its meaning.',
+    instr: 'Sujunkite žodį ir reikšmę.', gloss: 'Match each English word with the Lithuanian word.',
     items: [
-      { l: 'rytoj', r: 'tomorrow', why: `<b>Rytoj</b> = tomorrow; <i>šiandien</i> = today.` },
-      { l: 'šiandien', r: 'today', why: `<b>Šiandien</b> = today.` },
-      { l: 'kartu', r: 'together', why: `<b>Kartu</b> = together: <i>Pietaukime kartu!</i>` },
-      { l: 'paprastai', r: 'usually', why: `<b>Paprastai</b> = usually.` },
-      { l: 'savaitgalis', r: 'weekend', why: `<b>Savaitgalis</b> = weekend (savaitė = week).` },
-      { l: 'kartais', r: 'sometimes', why: `<b>Kartais</b> = sometimes; <i>retai</i> = rarely.` }
+      { l: 'tomorrow', r: 'rytoj', why: `<b>Rytoj</b> = tomorrow; <i>šiandien</i> = today.` },
+      { l: 'today', r: 'šiandien', why: `<b>Šiandien</b> = today.` },
+      { l: 'together', r: 'kartu', why: `<b>Kartu</b> = together: <i>Pietaukime kartu!</i>` },
+      { l: 'usually', r: 'paprastai', why: `<b>Paprastai</b> = usually.` },
+      { l: 'weekend', r: 'savaitgalis', why: `<b>Savaitgalis</b> = weekend (savaitė = week).` },
+      { l: 'sometimes', r: 'kartais', why: `<b>Kartais</b> = sometimes; <i>retai</i> = rarely.` }
     ]
   });
 
@@ -248,14 +248,14 @@
 
   ex({
     id: 'z-food-3', group: Z, area: 'food', topic: 'foodvocab', type: 'pair',
-    instr: 'Sujunkite žodį ir reikšmę.', gloss: 'Match each word with its meaning.',
+    instr: 'Sujunkite žodį ir reikšmę.', gloss: 'Match each English word with the Lithuanian word.',
     items: [
-      { l: 'duona', r: 'bread', why: `<b>Duona</b> = bread.` },
-      { l: 'sūris', r: 'cheese', why: `<b>Sūris</b> = cheese.` },
-      { l: 'grietinė', r: 'sour cream', why: `<b>Grietinė</b> = sour cream.` },
-      { l: 'varškė', r: 'cottage cheese', why: `<b>Varškė</b> = cottage cheese (sūris is hard cheese).` },
-      { l: 'sultys', r: 'juice', why: `<b>Sultys</b> = juice (always plural).` },
-      { l: 'saldainiai', r: 'sweets', why: `<b>Saldainiai</b> = sweets.` }
+      { l: 'bread', r: 'duona', why: `<b>Duona</b> = bread.` },
+      { l: 'cheese', r: 'sūris', why: `<b>Sūris</b> = cheese.` },
+      { l: 'sour cream', r: 'grietinė', why: `<b>Grietinė</b> = sour cream.` },
+      { l: 'cottage cheese', r: 'varškė', why: `<b>Varškė</b> = cottage cheese (sūris is hard cheese).` },
+      { l: 'juice', r: 'sultys', why: `<b>Sultys</b> = juice (always plural).` },
+      { l: 'sweets', r: 'saldainiai', why: `<b>Saldainiai</b> = sweets.` }
     ]
   });
 
@@ -274,14 +274,14 @@
   /* ---------- verb meanings ---------- */
   ex({
     id: 'z-vrb-1', group: Z, area: 'verbmeaning', topic: 'verbs', type: 'pair',
-    instr: 'Sujunkite veiksmažodį ir reikšmę.', gloss: 'Match each verb with its meaning.',
+    instr: 'Sujunkite veiksmažodį ir reikšmę.', gloss: 'Match each English verb with the Lithuanian verb.',
     items: [
-      { l: 'gyventi', r: 'to live', why: `<b>Gyventi</b> = to live: <i>gyvenu Vilniuje</i>.` },
-      { l: 'dirbti', r: 'to work', why: `<b>Dirbti</b> = to work.` },
-      { l: 'žinoti', r: 'to know', why: `<b>Žinoti</b> = to know: <i>nežinau</i> = I don't know.` },
-      { l: 'suprasti', r: 'to understand', why: `<b>Suprasti</b> = to understand: <i>suprantu</i>.` },
-      { l: 'vėluoti', r: 'to be late', why: `<b>Vėluoti</b> = to be late.`, topic: 'motion' },
-      { l: 'daryti', r: 'to do', why: `<b>Daryti</b> = to do: <i>Ką tu darai?</i>` }
+      { l: 'to live', r: 'gyventi', why: `<b>Gyventi</b> = to live: <i>gyvenu Vilniuje</i>.` },
+      { l: 'to work', r: 'dirbti', why: `<b>Dirbti</b> = to work.` },
+      { l: 'to know', r: 'žinoti', why: `<b>Žinoti</b> = to know: <i>nežinau</i> = I don't know.` },
+      { l: 'to understand', r: 'suprasti', why: `<b>Suprasti</b> = to understand: <i>suprantu</i>.` },
+      { l: 'to be late', r: 'vėluoti', why: `<b>Vėluoti</b> = to be late.`, topic: 'motion' },
+      { l: 'to do', r: 'daryti', why: `<b>Daryti</b> = to do: <i>Ką tu darai?</i>` }
     ]
   });
 

@@ -145,19 +145,19 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 
 #### z-time-1: Sujunkite žodį ir reikšmę.
 
-*Match each word with its meaning.*
+*Match each English word with the Lithuanian word.*
 
-1. rytoj ↔ **tomorrow**
+1. tomorrow ↔ **rytoj**
    - Why: **Rytoj** = tomorrow; *šiandien* = today.
-2. šiandien ↔ **today**
+2. today ↔ **šiandien**
    - Why: **Šiandien** = today.
-3. kartu ↔ **together**
+3. together ↔ **kartu**
    - Why: **Kartu** = together: *Pietaukime kartu!*
-4. paprastai ↔ **usually**
+4. usually ↔ **paprastai**
    - Why: **Paprastai** = usually.
-5. savaitgalis ↔ **weekend**
+5. weekend ↔ **savaitgalis**
    - Why: **Savaitgalis** = weekend (savaitė = week).
-6. kartais ↔ **sometimes**
+6. sometimes ↔ **kartais**
    - Why: **Kartais** = sometimes; *retai* = rarely.
 
 #### z-time-2: Atspėkite žodį.
@@ -346,19 +346,19 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 
 #### z-food-3: Sujunkite žodį ir reikšmę.
 
-*Match each word with its meaning.*
+*Match each English word with the Lithuanian word.*
 
-1. duona ↔ **bread**
+1. bread ↔ **duona**
    - Why: **Duona** = bread.
-2. sūris ↔ **cheese**
+2. cheese ↔ **sūris**
    - Why: **Sūris** = cheese.
-3. grietinė ↔ **sour cream**
+3. sour cream ↔ **grietinė**
    - Why: **Grietinė** = sour cream.
-4. varškė ↔ **cottage cheese**
+4. cottage cheese ↔ **varškė**
    - Why: **Varškė** = cottage cheese (sūris is hard cheese).
-5. sultys ↔ **juice**
+5. juice ↔ **sultys**
    - Why: **Sultys** = juice (always plural).
-6. saldainiai ↔ **sweets**
+6. sweets ↔ **saldainiai**
    - Why: **Saldainiai** = sweets.
 
 #### z-food-4: Perskaitykite tekstą. Pažymėkite: teisingas ar neteisingas.
@@ -380,19 +380,19 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 
 #### z-vrb-1: Sujunkite veiksmažodį ir reikšmę.
 
-*Match each verb with its meaning.*
+*Match each English verb with the Lithuanian verb.*
 
-1. gyventi ↔ **to live**
+1. to live ↔ **gyventi**
    - Why: **Gyventi** = to live: *gyvenu Vilniuje*.
-2. dirbti ↔ **to work**
+2. to work ↔ **dirbti**
    - Why: **Dirbti** = to work.
-3. žinoti ↔ **to know**
+3. to know ↔ **žinoti**
    - Why: **Žinoti** = to know: *nežinau* = I don't know.
-4. suprasti ↔ **to understand**
+4. to understand ↔ **suprasti**
    - Why: **Suprasti** = to understand: *suprantu*.
-5. vėluoti ↔ **to be late**
+5. to be late ↔ **vėluoti**
    - Why: **Vėluoti** = to be late.
-6. daryti ↔ **to do**
+6. to do ↔ **daryti**
    - Why: **Daryti** = to do: *Ką tu darai?*
 
 #### z-vrb-2: Pasirinkite tinkamą veiksmažodį.
