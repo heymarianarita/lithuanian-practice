@@ -31,15 +31,19 @@ const list = xs => xs.map(esc).join(', ');
 function item(q, n) {
   const ans = q.answer != null ? q.answer : q.answers ? q.answers[0] : '';
   const gap = q.q && q.q.split('___').length === 2;
+  // Choice items show every option, with the wrong ones crossed out.
+  const shown = ['mcq', 'choose', 'tf'].includes(q.type)
+    ? [`**${esc(ans)}**`].concat(q.options.filter(o => o !== ans).map(o => `~~${esc(o)}~~`)).join(' / ')
+    : `**${esc(ans)}**`;
   let line;
   switch (q.type) {
     case 'pair': line = `${md(q.q)} ↔ **${esc(ans)}**`; break;
     case 'odd': line = `Odd one out: **${esc(ans)}** (the others: ${list(q.options.filter(o => o !== ans))})`; break;
-    case 'tf': line = `${md(q.q)} → **${esc(ans)}**`; break;
+    case 'tf': line = `${md(q.q)} → ${shown}`; break;
     case 'clue': line = `${md(q.q)} → **${esc(ans)}**`; break;
     case 'order': line = `“${md(q.q)}” → **${esc(ans)}**`; break;
     case 'match': line = `${md(q.q)} ` + q.pairs.map(([l, r]) => `${esc(l)} = **${esc(r)}**`).join('; '); break;
-    default: line = gap ? md(q.q.replace('___', '\u0000')).replace('\u0000', `**${esc(ans)}**`) : `${md(q.q)} → **${esc(ans)}**`;
+    default: line = gap ? md(q.q.replace('___', '\u0000')).replace('\u0000', shown) : `${md(q.q)} → ${shown}`;
   }
   const also = (q.answers && q.answers.length > 1 ? q.answers.slice(1) : []).concat(q.typeAlts || []);
   return `${n}. ${line}${also.length ? ` (also accepted: ${list(also)})` : ''}`;
@@ -64,7 +68,7 @@ export function render() {
     `- **Part 3: Word list** (${words} words), English → Lithuanian, for the vocabulary drill.`,
     '- **Part 4: Open questions**: forms and rules I was not sure about.',
     '',
-    'Each item shows the correct answer in **bold**.',
+    'Each item shows the correct answer in **bold**. Where the learner chooses, the wrong options are ~~crossed out~~: they should all be wrong.',
     '');
 
   // Exercises are numbered in the order they appear here; Part 4 refers to them by that number.

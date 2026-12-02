@@ -7,7 +7,7 @@ Everything the practice site asks, shown with the answer it accepts as correct. 
 - **Part 3: Word list** (332 words), English → Lithuanian, for the vocabulary drill.
 - **Part 4: Open questions**: forms and rules I was not sure about.
 
-Each item shows the correct answer in **bold**.
+Each item shows the correct answer in **bold**. Where the learner chooses, the wrong options are ~~crossed out~~: they should all be wrong.
 
 ## Part 1: Exercises
 
@@ -28,12 +28,12 @@ Each item shows the correct answer in **bold**.
 
 *Choose the right word for the situation.*
 
-1. (9:00) **Labas rytas**, ponia Ona!
-2. (20:00) **Labas vakaras**, Mantai!
-3. (You leave your teacher.) **Viso gero**!
-4. (You leave a friend.) **Ate**!
-5. — Kaip sekasi? — **Puikiai**, ačiū. (great)
-6. — Ačiū! — **Nėra už ką**.
+1. (9:00) **Labas rytas** / ~~Labas vakaras~~ / ~~Labanakt~~, ponia Ona!
+2. (20:00) **Labas vakaras** / ~~Laba diena~~ / ~~Labas rytas~~, Mantai!
+3. (You leave your teacher.) **Viso gero** / ~~Ate~~ / ~~Labukas~~!
+4. (You leave a friend.) **Ate** / ~~Laba diena~~ / ~~Atsiprašau~~!
+5. — Kaip sekasi? — **Puikiai** / ~~Blogai~~ / ~~Negerai~~, ačiū. (great)
+6. — Ačiū! — **Nėra už ką** / ~~Atsiprašau~~ / ~~Labanakt~~.
 
 #### Greetings and polite phrases: Exercise 3. Raskite žodį, kuris netinka.
 
@@ -73,11 +73,11 @@ Each item shows the correct answer in **bold**.
 
 *Work out the sum and choose the answer.*
 
-1. du + trys = ? → **penki**
-2. septyni + aštuoni = ? → **penkiolika**
-3. dešimt + dvidešimt = ? → **trisdešimt**
-4. šimtas − vienas = ? → **devyniasdešimt devyni**
-5. dvylika + aštuoni = ? → **dvidešimt**
+1. du + trys = ? → **penki** / ~~keturi~~ / ~~šeši~~
+2. septyni + aštuoni = ? → **penkiolika** / ~~keturiolika~~ / ~~šešiolika~~ / ~~septyniolika~~
+3. dešimt + dvidešimt = ? → **trisdešimt** / ~~trylika~~ / ~~keturiasdešimt~~
+4. šimtas − vienas = ? → **devyniasdešimt devyni** / ~~devyniolika~~ / ~~devyniasdešimt~~
+5. dvylika + aštuoni = ? → **dvidešimt** / ~~aštuoniolika~~ / ~~dvidešimt du~~
 
 #### Telling the time: Exercise 7. Kelinta valanda? Parašykite.
 
@@ -104,12 +104,12 @@ Each item shows the correct answer in **bold**.
 
 *Before noon (prieš pietus) or after noon (po pietų)?*
 
-1. 6.30 → **prieš pietus**
-2. 13.00 → **po pietų**
-3. 10.00 → **prieš pietus**
-4. 16.30 → **po pietų**
-5. 11.30 → **prieš pietus**
-6. 19.00 → **po pietų**
+1. 6.30 → **prieš pietus** / ~~po pietų~~
+2. 13.00 → **po pietų** / ~~prieš pietus~~
+3. 10.00 → **prieš pietus** / ~~po pietų~~
+4. 16.30 → **po pietų** / ~~prieš pietus~~
+5. 11.30 → **prieš pietus** / ~~po pietų~~
+6. 19.00 → **po pietų** / ~~prieš pietus~~
 
 ### Žodynas (vocabulary): Time words
 
@@ -152,10 +152,10 @@ Each item shows the correct answer in **bold**.
 
 > Labas! Mano vardas yra Rūta. Aš esu lietuvė. Gyvenu Kaune. Mano šeima nėra didelė. Turiu vieną brolį, bet neturiu sesers. Mano brolis Tomas yra vedęs. Jo žmona yra ispanė. Ji kalba ispaniškai ir truputį lietuviškai. Jie turi dukterį Onutę.
 
-1. Rūta gyvena Vilniuje. → **Neteisingas**
-2. Rūta turi seserį. → **Neteisingas**
-3. Tomo žmona kalba ispaniškai. → **Teisingas**
-4. Onutė yra Tomo duktė. → **Teisingas**
+1. Rūta gyvena Vilniuje. → **Neteisingas** / ~~Teisingas~~
+2. Rūta turi seserį. → **Neteisingas** / ~~Teisingas~~
+3. Tomo žmona kalba ispaniškai. → **Teisingas** / ~~Neteisingas~~
+4. Onutė yra Tomo duktė. → **Teisingas** / ~~Neteisingas~~
 
 #### Family vocabulary: Exercise 14. Parašykite, kas tai yra.
 
@@ -192,13 +192,13 @@ Each item shows the correct answer in **bold**.
 
 *Agnė’s family. Choose the missing word (when typing, the English is given).*
 
-1. Agnė ir jos **vyras** Darius gyvena Kaune.
-2. Darius **dirba** banke.
-3. Jie turi **sūnų**, jo vardas Matas.
-4. Matas dar yra **mažas** berniukas.
-5. Agnė dirba **universitete**.
-6. Agnės **močiutė** gyvena arti.
-7. Sekmadienį visa šeima **pietauja** pas močiutę.
+1. Agnė ir jos **vyras** / ~~sūnus~~ / ~~brolis~~ Darius gyvena Kaune.
+2. Darius **dirba** / ~~valgo~~ / ~~geria~~ banke.
+3. Jie turi **sūnų** / ~~dukterį~~ / ~~vyrą~~, jo vardas Matas.
+4. Matas dar yra **mažas** / ~~senas~~ / ~~aukšta~~ berniukas.
+5. Agnė dirba **universitete** / ~~universitetas~~ / ~~universitetą~~.
+6. Agnės **močiutė** / ~~senelis~~ / ~~dėdė~~ gyvena arti.
+7. Sekmadienį visa šeima **pietauja** / ~~dirba~~ / ~~studijuoja~~ pas močiutę.
 
 #### Family vocabulary: Exercise 18. Perskaitykite tekstą. Teisingas ar neteisingas?
 
@@ -206,22 +206,22 @@ Each item shows the correct answer in **bold**.
 
 > Agnė ir jos vyras Darius gyvena Kaune. Darius dirba banke. Jie turi sūnų, jo vardas Matas. Matas dar yra mažas berniukas. Agnė dirba universitete. Agnės močiutė gyvena arti. Sekmadienį visa šeima pietauja pas močiutę.
 
-1. Darius dirba universitete. → **Neteisingas**
-2. Agnė ir Darius turi dukterį. → **Neteisingas**
-3. Matas yra Agnės sūnus. → **Teisingas**
-4. Močiutė gyvena toli. → **Neteisingas**
-5. Sekmadienį šeima pietauja pas močiutę. → **Teisingas**
+1. Darius dirba universitete. → **Neteisingas** / ~~Teisingas~~
+2. Agnė ir Darius turi dukterį. → **Neteisingas** / ~~Teisingas~~
+3. Matas yra Agnės sūnus. → **Teisingas** / ~~Neteisingas~~
+4. Močiutė gyvena toli. → **Neteisingas** / ~~Teisingas~~
+5. Sekmadienį šeima pietauja pas močiutę. → **Teisingas** / ~~Neteisingas~~
 
 #### Family vocabulary: Exercise 19. Perskaitykite pokalbį ir pasirinkite tinkamą žodį.
 
 *Rūta and Gintaras look at a family photo. Choose the missing word (when typing, the English is given).*
 
-1. Rūta: Gintarai, kas yra šis vyras? — Gintaras: Čia mano **tėtis**.
-2. Rūta: Koks yra tavo tėčio **vardas**? — Gintaras: Algis.
-3. Rūta: O kas yra ši jauna mergina? — Gintaras: Čia mano **sesuo** Ieva.
-4. Rūta: Ar Ieva dirba? — Gintaras: Ne, ji yra **studentė**.
-5. Rūta: O kas yra ši sena moteris? — Gintaras: Čia mano **močiutė**.
-6. Rūta: O šis berniukas? — Gintaras: Čia aš. Čia aš dar labai **mažas**.
+1. Rūta: Gintarai, kas yra šis vyras? — Gintaras: Čia mano **tėtis** / ~~mama~~ / ~~sesuo~~.
+2. Rūta: Koks yra tavo tėčio **vardas** / ~~šeima~~ / ~~namas~~? — Gintaras: Algis.
+3. Rūta: O kas yra ši jauna mergina? — Gintaras: Čia mano **sesuo** / ~~brolis~~ / ~~senelis~~ Ieva.
+4. Rūta: Ar Ieva dirba? — Gintaras: Ne, ji yra **studentė** / ~~studentas~~ / ~~dėstytojas~~.
+5. Rūta: O kas yra ši sena moteris? — Gintaras: Čia mano **močiutė** / ~~pusseserė~~ / ~~anūkė~~.
+6. Rūta: O šis berniukas? — Gintaras: Čia aš. Čia aš dar labai **mažas** / ~~maža~~ / ~~senas~~.
 
 ### Žodynas (vocabulary): Describing words
 
@@ -240,12 +240,12 @@ Each item shows the correct answer in **bold**.
 
 *Choose the word with the meaning in brackets.*
 
-1. Šis filmas yra labai **įdomus**. (interesting)
-2. Mano dėstytoja yra **rimta**. (serious)
-3. Šiandien aš esu **laimingas**. (happy; a man is speaking)
-4. Mūsų šuo yra labai **mielas**. (cute)
-5. Ji yra **linksma** ir protinga. (cheerful)
-6. Šis parkas yra **tylus**. (quiet)
+1. Šis filmas yra labai **įdomus** / ~~tylus~~ / ~~alkanas~~. (interesting)
+2. Mano dėstytoja yra **rimta** / ~~alkana~~ / ~~triukšminga~~. (serious)
+3. Šiandien aš esu **laimingas** / ~~piktas~~ / ~~liūdnas~~. (happy; a man is speaking)
+4. Mūsų šuo yra labai **mielas** / ~~sotus~~ / ~~aukštas~~. (cute)
+5. Ji yra **linksma** / ~~liūdna~~ / ~~pikta~~ ir protinga. (cheerful)
+6. Šis parkas yra **tylus** / ~~triukšmingas~~ / ~~įdomus~~. (quiet)
 
 #### Adjectives and comparison: Exercise 22. Atspėkite žodį.
 
@@ -318,10 +318,10 @@ Each item shows the correct answer in **bold**.
 
 > Mano vardas yra Jonas. Paprastai rytą aš valgau košę ir geriu arbatą. Kavos negeriu. Pietauju kavinėje prie universiteto. Valgau vištieną ir duoną. Vakare vakarieniauju namie. Mėgstu žuvį, bet nemėgstu mėsos.
 
-1. Jonas rytą geria kavą. → **Neteisingas**
-2. Jonas pietauja kavinėje. → **Teisingas**
-3. Kavinė yra prie universiteto. → **Teisingas**
-4. Jonas mėgsta mėsą. → **Neteisingas**
+1. Jonas rytą geria kavą. → **Neteisingas** / ~~Teisingas~~
+2. Jonas pietauja kavinėje. → **Teisingas** / ~~Neteisingas~~
+3. Kavinė yra prie universiteto. → **Teisingas** / ~~Neteisingas~~
+4. Jonas mėgsta mėsą. → **Neteisingas** / ~~Teisingas~~
 
 #### Food, meals and market words: Exercise 29. Sujunkite žodžius.
 
@@ -365,14 +365,14 @@ Each item shows the correct answer in **bold**.
 
 *Choose the word that fits the meaning. All the options have the right ending.*
 
-1. Citrina yra labai **rūgšti**.
-2. Medus yra **saldus**.
-3. Pomidoras yra **raudonas**.
-4. Pienas yra **baltas**.
-5. Bananas yra **geltonas**.
-6. Ši duona nėra sena, ji yra **šviežia**.
-7. Šis kumpis yra **rūkytas**. (smoked)
-8. Agurkas yra **žalias**.
+1. Citrina yra labai **rūgšti** / ~~saldi~~ / ~~riebi~~.
+2. Medus yra **saldus** / ~~rūgštus~~ / ~~rūkytas~~.
+3. Pomidoras yra **raudonas** / ~~mėlynas~~ / ~~baltas~~.
+4. Pienas yra **baltas** / ~~geltonas~~ / ~~raudonas~~.
+5. Bananas yra **geltonas** / ~~mėlynas~~ / ~~baltas~~.
+6. Ši duona nėra sena, ji yra **šviežia** / ~~saldi~~ / ~~rūkyta~~.
+7. Šis kumpis yra **rūkytas** / ~~saldus~~ / ~~žalias~~. (smoked)
+8. Agurkas yra **žalias** / ~~raudonas~~ / ~~geltonas~~.
 
 #### Food, meals and market words: Exercise 33. Atspėkite žodį.
 
@@ -392,11 +392,11 @@ Each item shows the correct answer in **bold**.
 
 > Šeštadienį Rūta ir jos brolis Tomas eina į turgų. Rūta perka didelį moliūgą ir kopūstą. Tomas labai mėgsta vaisius: jis perka obuolį, kriaušę ir citriną. Pardavėja yra labai draugiška ir duoda jam maišelį. Vakare Rūta verda sriubą, o Tomas kepa pyragą.
 
-1. Rūta perka vaisius. → **Neteisingas**
-2. Tomas perka citriną. → **Teisingas**
-3. Pardavėja nėra draugiška. → **Neteisingas**
-4. Vakare Tomas verda sriubą. → **Neteisingas**
-5. Moliūgas yra didelis. → **Teisingas**
+1. Rūta perka vaisius. → **Neteisingas** / ~~Teisingas~~
+2. Tomas perka citriną. → **Teisingas** / ~~Neteisingas~~
+3. Pardavėja nėra draugiška. → **Neteisingas** / ~~Teisingas~~
+4. Vakare Tomas verda sriubą. → **Neteisingas** / ~~Teisingas~~
+5. Moliūgas yra didelis. → **Teisingas** / ~~Neteisingas~~
 
 ### Žodynas (vocabulary): Verb meanings
 
@@ -415,12 +415,12 @@ Each item shows the correct answer in **bold**.
 
 *Choose the verb with the meaning in brackets.*
 
-1. Aš **žiūriu** filmą. (am watching)
-2. Mes **važiuojame** į Vilnių. (are going by car)
-3. Jie **kalba** angliškai. (speak)
-4. Aš **myliu** mamą ir tėtį. (love)
-5. Tu **vaikščioji** parke. (are walking)
-6. Jonas **geria** kavą. (is drinking)
+1. Aš **žiūriu** / ~~myliu~~ / ~~geriu~~ filmą. (am watching)
+2. Mes **važiuojame** / ~~einame~~ / ~~sėdime~~ į Vilnių. (are going by car)
+3. Jie **kalba** / ~~supranta~~ / ~~žino~~ angliškai. (speak)
+4. Aš **myliu** / ~~mėgstu~~ / ~~turiu~~ mamą ir tėtį. (love)
+5. Tu **vaikščioji** / ~~skubi~~ / ~~sėdi~~ parke. (are walking)
+6. Jonas **geria** / ~~valgo~~ / ~~turi~~ kavą. (is drinking)
 
 #### Present-tense verbs: Exercise 37. Raskite žodį, kuris netinka.
 
@@ -449,12 +449,12 @@ Each item shows the correct answer in **bold**.
 
 *Choose the right form of būti / nebūti.*
 
-1. Aš **esu** iš Lietuvos. (also accepted: nesu)
-2. Mes **esame** studentai. (also accepted: nesame)
-3. Jos **yra** seserys. (also accepted: nėra)
-4. Tu **nesi** vokietis. (also accepted: esi)
-5. Tomas **nėra** namie. (also accepted: yra)
-6. Ar jūs **esate** dėstytoja? (also accepted: nesate)
+1. Aš **esu** / ~~yra~~ / ~~esi~~ iš Lietuvos. (also accepted: nesu)
+2. Mes **esame** / ~~esate~~ / ~~yra~~ studentai. (also accepted: nesame)
+3. Jos **yra** / ~~esate~~ / ~~esi~~ seserys. (also accepted: nėra)
+4. Tu **nesi** / ~~nėra~~ / ~~nesu~~ vokietis. (also accepted: esi)
+5. Tomas **nėra** / ~~nesi~~ / ~~nesame~~ namie. (also accepted: yra)
+6. Ar jūs **esate** / ~~esame~~ / ~~esi~~ dėstytoja? (also accepted: nesate)
 
 #### Būti and nebūti (to be): Exercise 40. Atsakykite neigiamai.
 
@@ -483,13 +483,13 @@ Each item shows the correct answer in **bold**.
 
 *Choose the verb form: asking someone to do something.*
 
-1. Mantai, **gerk** arbatos!
-2. Ona ir Rūta, prašom, **ragaukite** pyrago!
-3. Pone Jonai, **imkite** dar vieną bandelę!
-4. Lina, **paduok** man sūrio!
-5. Tomai, **įpilk** pieno į kavą!
-6. Draugai, **eikime** į kavinę!
-7. Sauliau, **valgyk** košę!
+1. Mantai, **gerk** / ~~gerti~~ / ~~geria~~ arbatos!
+2. Ona ir Rūta, prašom, **ragaukite** / ~~ragauja~~ / ~~ragauti~~ pyrago!
+3. Pone Jonai, **imkite** / ~~imk~~ / ~~ima~~ dar vieną bandelę!
+4. Lina, **paduok** / ~~paduoda~~ / ~~paduoti~~ man sūrio!
+5. Tomai, **įpilk** / ~~įpila~~ / ~~įpilti~~ pieno į kavą!
+6. Draugai, **eikime** / ~~eina~~ / ~~eiti~~ į kavinę!
+7. Sauliau, **valgyk** / ~~valgo~~ / ~~valgyti~~ košę!
 
 #### Patikti, mėgti, norėti: Exercise 43. Parašykite tinkamą formą.
 
@@ -535,12 +535,12 @@ Each item shows the correct answer in **bold**.
 
 *Choose į (places), pas (people) or namo (home).*
 
-1. Aš einu **į** teatrą.
-2. Mes važiuojame **pas** senelę.
-3. Ji eina **pas** gydytoją.
-4. Jie važiuoja **į** Palangą.
-5. Tu eini **pas** brolį.
-6. Vakare aš einu **namo**. (home)
+1. Aš einu **į** / ~~pas~~ teatrą.
+2. Mes važiuojame **pas** / ~~į~~ senelę.
+3. Ji eina **pas** / ~~į~~ gydytoją.
+4. Jie važiuoja **į** / ~~pas~~ Palangą.
+5. Tu eini **pas** / ~~į~~ brolį.
+6. Vakare aš einu **namo** / ~~į namą~~ / ~~pas namą~~. (home)
 
 #### Verbs with objects: accusative or genitive: Exercise 47. Atsakykite neigiamai.
 
@@ -580,24 +580,24 @@ Each item shows the correct answer in **bold**.
 
 *Some (genitive) or one whole thing (accusative)?*
 
-1. Andriau, paduok **duonos**! (some bread)
-2. Imk vieną **bandelę**.
-3. Įpilk man **pieno**, prašom. (some milk)
-4. Ragauk **sūrio**! (some cheese)
-5. Paduok man **knygą**. (the book)
+1. Andriau, paduok **duonos** / ~~duoną~~! (some bread)
+2. Imk vieną **bandelę** / ~~bandelės~~.
+3. Įpilk man **pieno** / ~~pieną~~, prašom. (some milk)
+4. Ragauk **sūrio** / ~~sūrį~~! (some cheese)
+5. Paduok man **knygą** / ~~knygos~~. (the book)
 
 #### Motion verbs: į and pas: Exercise 51. Pasirinkite tinkamą žodį.
 
 *Choose the right word. The case of the next word tells you which one fits.*
 
-1. Aš esu **iš** Lietuvos.
-2. Rytoj aš einu **pas** gydytoją.
-3. Šeštadienį mes važiuojame **į** Palangą.
-4. Bankas yra **prie** universiteto.
-5. Aš geriu kavą **be** pieno.
-6. Aš dirbu **po** pietų.
-7. Mes susitinkame devintą valandą **prieš** pietus.
-8. Vakare aš einu **namo**.
+1. Aš esu **iš** / ~~į~~ / ~~pas~~ Lietuvos.
+2. Rytoj aš einu **pas** / ~~į~~ / ~~prie~~ gydytoją.
+3. Šeštadienį mes važiuojame **į** / ~~pas~~ / ~~iš~~ Palangą.
+4. Bankas yra **prie** / ~~į~~ / ~~pas~~ universiteto.
+5. Aš geriu kavą **be** / ~~po~~ / ~~į~~ pieno.
+6. Aš dirbu **po** / ~~prieš~~ / ~~į~~ pietų.
+7. Mes susitinkame devintą valandą **prieš** / ~~po~~ / ~~be~~ pietus.
+8. Vakare aš einu **namo** / ~~į~~ / ~~pas~~.
 
 #### Cases in the singular and plural: Exercise 52. Parašykite tinkamą formą. Kur?
 
@@ -640,14 +640,14 @@ Each item shows the correct answer in **bold**.
 
 *Add į, pas, prie or iš where one is needed. Choose — when no preposition is needed.*
 
-1. Šiandien vakare aš einu **į** teatrą.
-2. Ar tu važiuoji **pas** senelius?
-3. Mano sesuo gyvena **—** Klaipėdoje.
-4. Kavinė yra **prie** parko.
-5. Mūsų dėstytoja yra **iš** Latvijos.
-6. Rytoj mes susitinkame **prie** stoties.
-7. Vakare aš važiuoju **—** namo.
-8. Jonas skuba **pas** gydytoją.
+1. Šiandien vakare aš einu **į** / ~~pas~~ / ~~prie~~ / ~~iš~~ / ~~—~~ teatrą.
+2. Ar tu važiuoji **pas** / ~~į~~ / ~~prie~~ / ~~iš~~ / ~~—~~ senelius?
+3. Mano sesuo gyvena **—** / ~~į~~ / ~~pas~~ / ~~prie~~ / ~~iš~~ Klaipėdoje.
+4. Kavinė yra **prie** / ~~į~~ / ~~pas~~ / ~~iš~~ / ~~—~~ parko.
+5. Mūsų dėstytoja yra **iš** / ~~į~~ / ~~pas~~ / ~~prie~~ / ~~—~~ Latvijos.
+6. Rytoj mes susitinkame **prie** / ~~į~~ / ~~pas~~ / ~~iš~~ / ~~—~~ stoties.
+7. Vakare aš važiuoju **—** / ~~į~~ / ~~pas~~ / ~~prie~~ / ~~iš~~ namo.
+8. Jonas skuba **pas** / ~~į~~ / ~~prie~~ / ~~iš~~ / ~~—~~ gydytoją.
 
 #### Motion verbs: į and pas: Exercise 56. Baikite sakinius. Važiuoju …
 
@@ -665,27 +665,27 @@ Each item shows the correct answer in **bold**.
 
 *Which beginning fits each form? Man patinka + kas?, Aš mėgstu + ką?, Aš noriu + ko?*
 
-1. sultys → **Man patinka …**
-2. grietinę → **Aš mėgstu …**
-3. žuvies → **Aš noriu …**
-4. spurgą → **Aš mėgstu …**
-5. košė → **Man patinka …**
-6. sumuštinio → **Aš noriu …**
-7. vištieną → **Aš mėgstu …**
-8. picos → **Aš noriu …**
+1. sultys → **Man patinka …** / ~~Aš mėgstu …~~ / ~~Aš noriu …~~
+2. grietinę → **Aš mėgstu …** / ~~Man patinka …~~ / ~~Aš noriu …~~
+3. žuvies → **Aš noriu …** / ~~Man patinka …~~ / ~~Aš mėgstu …~~
+4. spurgą → **Aš mėgstu …** / ~~Man patinka …~~ / ~~Aš noriu …~~
+5. košė → **Man patinka …** / ~~Aš mėgstu …~~ / ~~Aš noriu …~~
+6. sumuštinio → **Aš noriu …** / ~~Man patinka …~~ / ~~Aš mėgstu …~~
+7. vištieną → **Aš mėgstu …** / ~~Man patinka …~~ / ~~Aš noriu …~~
+8. picos → **Aš noriu …** / ~~Man patinka …~~ / ~~Aš mėgstu …~~
 
 #### Patikti, mėgti, norėti: Exercise 58. Išbraukite netinkamas formas.
 
 *Cross out the wrong forms: pick the one that fits.*
 
-1. Aš noriu **sūrio**.
-2. Ar jūs mėgstate **žuvį**?
-3. Man labai patinka **pica**.
-4. Mano brolis nemėgsta **grietinės**.
-5. Vakare aš negeriu **kavos**.
-6. Ar tau patinka šis **tortas**?
-7. Rytą mes valgome **košę**.
-8. Lina nori **bandelės** ir arbatos.
+1. Aš noriu **sūrio** / ~~sūris~~ / ~~sūrį~~.
+2. Ar jūs mėgstate **žuvį** / ~~žuvis~~ / ~~žuvies~~?
+3. Man labai patinka **pica** / ~~picą~~ / ~~picos~~.
+4. Mano brolis nemėgsta **grietinės** / ~~grietinė~~ / ~~grietinę~~.
+5. Vakare aš negeriu **kavos** / ~~kava~~ / ~~kavą~~.
+6. Ar tau patinka šis **tortas** / ~~tortą~~ / ~~torto~~?
+7. Rytą mes valgome **košę** / ~~košė~~ / ~~košės~~.
+8. Lina nori **bandelės** / ~~bandelė~~ / ~~bandelę~~ ir arbatos.
 
 #### Genitive (kilmininkas): ko?: Exercise 59. Parašykite tinkamą formą.
 
@@ -706,14 +706,14 @@ Each item shows the correct answer in **bold**.
 
 *Some (genitive) or the whole thing / one (accusative)? Cross out the wrong form.*
 
-1. Mama, duok man **duonos**! (some bread)
-2. Turguje aš perku vieną **moliūgą**.
-3. Prašom, duokite man **medaus**. (some honey)
-4. Jonas perka vieną **kopūstą**.
-5. Pardavėja, duokite dar vieną **citriną**.
-6. Ar tu perki **sūrio**? (some cheese)
-7. Mes neperkame **mėsos**.
-8. Prašom, imk gabaliuką **pyrago**.
+1. Mama, duok man **duonos** / ~~duoną~~! (some bread)
+2. Turguje aš perku vieną **moliūgą** / ~~moliūgo~~.
+3. Prašom, duokite man **medaus** / ~~medų~~. (some honey)
+4. Jonas perka vieną **kopūstą** / ~~kopūsto~~.
+5. Pardavėja, duokite dar vieną **citriną** / ~~citrinos~~.
+6. Ar tu perki **sūrio** / ~~sūrį~~? (some cheese)
+7. Mes neperkame **mėsos** / ~~mėsą~~.
+8. Prašom, imk gabaliuką **pyrago** / ~~pyragą~~.
 
 ### Gramatika (grammar): Agreement and plurals
 
@@ -721,12 +721,12 @@ Each item shows the correct answer in **bold**.
 
 *Choose the adjective form that agrees with the noun.*
 
-1. Šis filmas yra **įdomus**.
-2. Šie vaikai yra **linksmi**.
-3. Ta moteris yra **aukšta**.
-4. Mūsų dėstytojai yra **malonūs**.
-5. Tos mergaitės yra **protingos**.
-6. Mano brolis yra **didelis**.
+1. Šis filmas yra **įdomus** / ~~įdomi~~ / ~~įdomūs~~.
+2. Šie vaikai yra **linksmi** / ~~linksmas~~ / ~~linksmos~~.
+3. Ta moteris yra **aukšta** / ~~aukštas~~ / ~~aukštos~~.
+4. Mūsų dėstytojai yra **malonūs** / ~~malonus~~ / ~~malonios~~.
+5. Tos mergaitės yra **protingos** / ~~protingi~~ / ~~protinga~~.
+6. Mano brolis yra **didelis** / ~~didelė~~ / ~~dideli~~.
 
 #### Plural nouns and numbers: Exercise 62. Parašykite daugiskaitą.
 
@@ -791,13 +791,13 @@ Each item shows the correct answer in **bold**.
 
 *Cross out the wrong form: one or more? masculine or feminine?*
 
-1. Parke sėdi **linksmos** senelės.
-2. Mano **mažas** brolis gyvena Kaune.
-3. Ar šie **tylūs** vaikai yra tavo anūkai?
-4. Ta **aukšta** mergina yra mano pusseserė.
-5. Mūsų **draugiški** dėstytojai dirba universitete.
-6. Mano **gera** teta gyvena Palangoje.
-7. Kur dirba tavo **protingos** seserys?
+1. Parke sėdi **linksmos** / ~~linksma~~ senelės.
+2. Mano **mažas** / ~~maži~~ brolis gyvena Kaune.
+3. Ar šie **tylūs** / ~~tylus~~ vaikai yra tavo anūkai?
+4. Ta **aukšta** / ~~aukštos~~ mergina yra mano pusseserė.
+5. Mūsų **draugiški** / ~~draugiškas~~ dėstytojai dirba universitete.
+6. Mano **gera** / ~~geros~~ teta gyvena Palangoje.
+7. Kur dirba tavo **protingos** / ~~protinga~~ seserys?
 
 #### Adjectives and comparison: Exercise 68. Parašykite tinkamą formą.
 
@@ -818,12 +818,12 @@ Each item shows the correct answer in **bold**.
 
 *Choose the right possessive (whose?).*
 
-1. Čia yra Jonas. **Jo** sesuo gyvena Vilniuje.
-2. Čia yra Lina ir Rūta. **Jų** tėvai yra lietuviai.
-3. — Kur **tavo** brolis? — Mano brolis yra namie. (also accepted: jūsų)
-4. Mes gyvename Kaune. **Mūsų** namas yra prie parko.
-5. Ponia, ar čia **jūsų** telefonas?
-6. Marija turi šunį. **Jos** šuo yra mažas.
+1. Čia yra Jonas. **Jo** / ~~Jos~~ / ~~Jų~~ sesuo gyvena Vilniuje.
+2. Čia yra Lina ir Rūta. **Jų** / ~~Jos~~ / ~~Jo~~ tėvai yra lietuviai.
+3. — Kur **tavo** / ~~tu~~ / ~~tau~~ brolis? — Mano brolis yra namie. (also accepted: jūsų)
+4. Mes gyvename Kaune. **Mūsų** / ~~Jūsų~~ / ~~Jų~~ namas yra prie parko.
+5. Ponia, ar čia **jūsų** / ~~tavo~~ / ~~mūsų~~ telefonas?
+6. Marija turi šunį. **Jos** / ~~Jo~~ / ~~Jų~~ šuo yra mažas.
 
 #### Patikti, mėgti, norėti: Exercise 70. Parašykite tinkamą įvardį.
 
@@ -840,13 +840,13 @@ Each item shows the correct answer in **bold**.
 
 *Choose koks / kokia / kokie or šis / tas in the right form.*
 
-1. **Koks** tavo telefono numeris?
-2. **Kokia** šiandien diena?
-3. **Kokie** tavo tėvai?
-4. **Ši** kavinė yra prie banko.
-5. **Tie** berniukai yra broliai.
-6. **Ta** moteris yra mano teta.
-7. **Šios** mergaitės yra lietuvės.
+1. **Koks** / ~~Kokia~~ / ~~Kokie~~ tavo telefono numeris?
+2. **Kokia** / ~~Koks~~ / ~~Kokios~~ šiandien diena?
+3. **Kokie** / ~~Kokios~~ / ~~Koks~~ tavo tėvai?
+4. **Ši** / ~~Šis~~ / ~~Šios~~ kavinė yra prie banko.
+5. **Tie** / ~~Tos~~ / ~~Tas~~ berniukai yra broliai.
+6. **Ta** / ~~Tas~~ / ~~Tos~~ moteris yra mano teta.
+7. **Šios** / ~~Šie~~ / ~~Ši~~ mergaitės yra lietuvės.
 
 #### Pronouns and gender: Exercise 72. Pakeiskite įvardžiu.
 
@@ -862,14 +862,14 @@ Each item shows the correct answer in **bold**.
 
 *Choose the question word. The answer tells you which one.*
 
-1. **Kur** tu dirbi? — Aš dirbu banke.
-2. **Iš kur** yra tavo sesuo? — Ji yra iš Kauno.
-3. **Kelintą** valandą pietaujame? — Pietaujame pirmą valandą.
-4. **Kada** jūs atostogaujate? — Atostogaujame vasarą.
-5. **Koks** tavo vardas? — Mano vardas Rūta.
-6. **Kokia** yra tavo mama? — Ji yra labai draugiška.
-7. **Kas** dirba kavinėje? — Lina dirba kavinėje.
-8. **Ar** tu mėgsti žuvį? — Ne, nemėgstu.
+1. **Kur** / ~~Kada~~ / ~~Kas~~ tu dirbi? — Aš dirbu banke.
+2. **Iš kur** / ~~Kur~~ / ~~Kas~~ yra tavo sesuo? — Ji yra iš Kauno.
+3. **Kelintą** / ~~Kada~~ / ~~Kokia~~ valandą pietaujame? — Pietaujame pirmą valandą.
+4. **Kada** / ~~Kur~~ / ~~Kelintą~~ jūs atostogaujate? — Atostogaujame vasarą.
+5. **Koks** / ~~Kokia~~ / ~~Kas~~ tavo vardas? — Mano vardas Rūta.
+6. **Kokia** / ~~Koks~~ / ~~Kas~~ yra tavo mama? — Ji yra labai draugiška.
+7. **Kas** / ~~Kur~~ / ~~Ar~~ dirba kavinėje? — Lina dirba kavinėje.
+8. **Ar** / ~~Kas~~ / ~~Kada~~ tu mėgsti žuvį? — Ne, nemėgstu.
 
 ### Gramatika (grammar): Sentence building
 
@@ -921,27 +921,27 @@ Each item shows the correct answer in **bold**.
 
 #### Greetings and polite phrases
 
-1. Which greeting do you use at about 13:00? → **Laba diena**
-2. Which greeting do you use at about 21:00? → **Labas vakaras**
-3. Which goodbye is informal, for a friend? → **Ate**
-4. Which of these goodbyes is formal? → **Viso gero**
-5. Someone says "Ačiū." What can you answer? → **Prašom**
-6. What does "Nieko tokio" mean? → **No problem**
-7. How do you ask "How are you?" → **Kaip sekasi?**
-8. Which answer to "Kaip sekasi?" means "not good"? → **Negerai**
-9. What does "Malonu susipažinti" mean? → **Nice to meet you**
+1. Which greeting do you use at about 13:00? → **Laba diena** / ~~Labas rytas~~ / ~~Labas vakaras~~ / ~~Labanakt~~
+2. Which greeting do you use at about 21:00? → **Labas vakaras** / ~~Laba diena~~ / ~~Labas rytas~~ / ~~Iki pasimatymo~~
+3. Which goodbye is informal, for a friend? → **Ate** / ~~Viso gero~~ / ~~Sudie~~ / ~~Iki pasimatymo~~
+4. Which of these goodbyes is formal? → **Viso gero** / ~~Ate~~ / ~~Iki~~ / ~~Viso~~
+5. Someone says "Ačiū." What can you answer? → **Prašom** / ~~Atsiprašau~~ / ~~Labanakt~~ / ~~Iki~~
+6. What does "Nieko tokio" mean? → **No problem** / ~~Nice to meet you~~ / ~~See you tomorrow~~ / ~~Thank you very much~~
+7. How do you ask "How are you?" → **Kaip sekasi?** / ~~Kas atsitiko?~~ / ~~Koks tavo vardas?~~ / ~~Iš kur tu esi?~~
+8. Which answer to "Kaip sekasi?" means "not good"? → **Negerai** / ~~Gerai~~ / ~~Puikiai~~ / ~~Normaliai~~
+9. What does "Malonu susipažinti" mean? → **Nice to meet you** / ~~Excuse me~~ / ~~Good night~~ / ~~What is your name?~~
 10. Match each phrase to its meaning. Labas rytas = **Good morning**; Laba diena = **Good day**; Labas vakaras = **Good evening**; Labanakt = **Good night**
 
 #### Pronouns and gender
 
-1. Which pronoun replaces "Viktorija"? → **ji**
-2. Which pronoun replaces "Marija ir Lina"? → **jos**
-3. Which pronoun replaces "Andrius ir Inga"? → **jie**
-4. Which pronoun replaces "studentas ir studentė"? → **jie**
-5. Which pronoun replaces "Aš ir tu"? → **mes**
-6. Which pronoun means both plural "you" and formal "you"? → **jūs**
-7. Which of these names is feminine? → **Lina**
-8. Which of these nouns is masculine? → **Naglis**
+1. Which pronoun replaces "Viktorija"? → **ji** / ~~jis~~ / ~~jos~~ / ~~jie~~
+2. Which pronoun replaces "Marija ir Lina"? → **jos** / ~~jie~~ / ~~ji~~ / ~~mes~~
+3. Which pronoun replaces "Andrius ir Inga"? → **jie** / ~~jos~~ / ~~jis~~ / ~~mes~~
+4. Which pronoun replaces "studentas ir studentė"? → **jie** / ~~jos~~ / ~~jis~~ / ~~ji~~
+5. Which pronoun replaces "Aš ir tu"? → **mes** / ~~jūs~~ / ~~jie~~ / ~~tu~~
+6. Which pronoun means both plural "you" and formal "you"? → **jūs** / ~~tu~~ / ~~jie~~ / ~~mes~~
+7. Which of these names is feminine? → **Lina** / ~~Tomas~~ / ~~Paulius~~ / ~~Balys~~
+8. Which of these nouns is masculine? → **Naglis** / ~~Elzė~~ / ~~dėstytoja~~ / ~~studentė~~
 9. Kristina yra lietuvė. **ji** kalba lietuviškai. (she)
 10. Match the pronoun to its meaning. aš = **I**; tu = **you (informal)**; jis = **he**; ji = **she**; mes = **we**; jie = **they (masc./mixed)**
 
@@ -954,20 +954,20 @@ Each item shows the correct answer in **bold**.
 5. Ar jūs **esate** ponia Viktorija? (to be)
 6. Aš **nesu** lietuvis. (I am not)
 7. Ana **nėra** namie. (she is not)
-8. Which form means "we are not"? → **nesame**
-9. How do you negate most Lithuanian verbs? → **Add the prefix ne- to the verb**
+8. Which form means "we are not"? → **nesame** / ~~nesu~~ / ~~nesate~~ / ~~nėra~~
+9. How do you negate most Lithuanian verbs? → **Add the prefix ne- to the verb** / ~~Add "ne" after the verb~~ / ~~Use "nėra" before the verb~~ / ~~Change the ending to -o~~
 10. Aš esu lietuvė. **o** jūs? (and you? — contrast)
-11. Which word means "or" in a statement? → **arba**
+11. Which word means "or" in a statement? → **arba** / ~~ar~~ / ~~o~~ / ~~bet~~
 
 #### Question words
 
 1. **koks** tavo vardas? (what — vardas is masculine)
 2. **kokia** tavo pavardė? (what — pavardė is feminine)
-3. Which question means "Where are you from?" → **Iš kur tu esi?**
-4. Which little word starts a yes/no question? → **Ar**
-5. Which question word means "When?" → **Kada**
-6. What does "Kokia tavo tautybė?" ask for? → **Your nationality**
-7. Which answer fits "Kokia tavo tautybė?" → **Aš esu vokietis.**
+3. Which question means "Where are you from?" → **Iš kur tu esi?** / ~~Kur tu esi?~~ / ~~Kaip tu esi?~~ / ~~Kada tu esi?~~
+4. Which little word starts a yes/no question? → **Ar** / ~~Kas~~ / ~~Koks~~ / ~~Kaip~~
+5. Which question word means "When?" → **Kada** / ~~Kur~~ / ~~Kaip~~ / ~~Kas~~
+6. What does "Kokia tavo tautybė?" ask for? → **Your nationality** / ~~Your last name~~ / ~~Your address~~ / ~~Your phone number~~
+7. Which answer fits "Kokia tavo tautybė?" → **Aš esu vokietis.** / ~~Mano vardas yra Karstenas.~~ / ~~Aš gyvenu Vilniuje.~~ / ~~Aš studijuoju lietuvių kalbą.~~
 8. Match the question word to its meaning. Kas = **who / what**; Kaip = **how**; Kur = **where**; Kada = **when**; Iš kur = **from where**; Kelintą valandą = **at what time**
 
 ### 2 skyrius: Čia mano draugas (This is my friend)
@@ -981,8 +981,8 @@ Each item shows the correct answer in **bold**.
 5. Labas, **Baly**! (Balys)
 6. Labas, **Dariau**! (Darius)
 7. Labas, **Živile**! (Živilė)
-8. What is the vocative of "ponas"? → **pone**
-9. How is the vocative marked in writing? → **It is separated by commas**
+8. What is the vocative of "ponas"? → **pone** / ~~ponai~~ / ~~ponas~~ / ~~ponau~~
+9. How is the vocative marked in writing? → **It is separated by commas** / ~~It is written with a capital letter~~ / ~~It follows "iš"~~ / ~~It is underlined~~
 
 #### Genitive (kilmininkas): ko?
 
@@ -995,8 +995,8 @@ Each item shows the correct answer in **bold**.
 7. Viešbutis yra prie **pilies**. (pilis)
 8. Mes esame prie **viešbučio**. (viešbutis)
 9. Stalas yra iš **medžio**. (medis — made of wood)
-10. Which of these prepositions is followed by the genitive? → **iš**
-11. Which question does the genitive answer? → **Ko?**
+10. Which of these prepositions is followed by the genitive? → **iš** / ~~į~~ / ~~pas~~ / ~~aplink~~
+11. Which question does the genitive answer? → **Ko?** / ~~Kur?~~ / ~~Ką?~~ / ~~Kas?~~
 
 #### Nationalities and languages
 
@@ -1008,8 +1008,8 @@ Each item shows the correct answer in **bold**.
 6. Jis yra švedas. Jis kalba **švediškai**.
 7. Ji yra iš Amerikos. Ji yra **amerikietė**. (American, feminine)
 8. Viktorija yra iš Belgijos. Ji yra **belgė**. (Belgian, feminine)
-9. Are nationalities capitalised in Lithuanian? → **No, they use a small letter**
-10. Which sentence is correct? → **Ji kalba angliškai**
+9. Are nationalities capitalised in Lithuanian? → **No, they use a small letter** / ~~Yes, always~~ / ~~Only for women~~ / ~~Only for men~~
+10. Which sentence is correct? → **Ji kalba angliškai** / ~~Ji kalba anglas~~ / ~~Ji yra angliškai~~ / ~~Ji kalba angliška~~
 11. “Build the sentence: Karstenas is German.” → **Karstenas yra vokietis** (also accepted: Karstenas vokietis yra)
 
 #### Present-tense verbs
@@ -1026,8 +1026,8 @@ Each item shows the correct answer in **bold**.
 10. Jūs **vaikščiojate** parke. (vaikščioti)
 11. Senelis **sėdi** prie berniuko. (sėdėti)
 12. Mes **atostogaujame**. (atostogauti — we are on holiday)
-13. Which form means "he/she" for the verb gyventi? → **gyvena**
-14. What is special about the he/she and they forms in the present tense? → **They are identical (jis dirba, jie dirba)**
+13. Which form means "he/she" for the verb gyventi? → **gyvena** / ~~gyvenu~~ / ~~gyveni~~ / ~~gyvename~~
+14. What is special about the he/she and they forms in the present tense? → **They are identical (jis dirba, jie dirba)** / ~~They always end in -u~~ / ~~They need ne-~~ / ~~They change with gender~~
 
 ### 3 skyrius (Where we live, numbers and email)
 
@@ -1043,8 +1043,8 @@ Each item shows the correct answer in **bold**.
 8. Aš esu **viešbutyje**. (viešbutis)
 9. Ji yra **pilyje**. (pilis)
 10. Mes susitinkame **bare**. (baras)
-11. Which question does the locative answer? → **Kur?**
-12. Which sentence means "I live in Palanga"? → **Gyvenu Palangoje**
+11. Which question does the locative answer? → **Kur?** / ~~Ką?~~ / ~~Ko?~~ / ~~Kada?~~
+12. Which sentence means "I live in Palanga"? → **Gyvenu Palangoje** / ~~Gyvenu Palangą~~ / ~~Gyvenu Palangos~~ / ~~Gyvenu į Palangoje~~
 
 #### Numbers
 
@@ -1060,17 +1060,17 @@ Each item shows the correct answer in **bold**.
 10. Write in Lithuanian: 100 → **šimtas**
 11. Write in Lithuanian: 116 → **šimtas šešiolika**
 12. Write in Lithuanian: 205 → **du šimtai penki**
-13. Which number is "septyniasdešimt"? → **70**
+13. Which number is "septyniasdešimt"? → **70** / ~~17~~ / ~~7~~ / ~~700~~
 14. Match the number to the digit. penki = **5**; šeši = **6**; aštuoni = **8**; devyni = **9**; dešimt = **10**
 
 ### 4 skyrius: Kada ir kur susitinkame? (When and where do we meet?)
 
 #### Accusative (galininkas): ką?
 
-1. A noun ending in -as ends in what in the accusative? → **-ą**
-2. A noun ending in -is ends in what in the accusative? → **-į**
-3. A noun ending in -ė ends in what in the accusative? → **-ę**
-4. A noun ending in -us ends in what in the accusative? → **-ų**
+1. A noun ending in -as ends in what in the accusative? → **-ą** / ~~-į~~ / ~~-ę~~ / ~~-ų~~
+2. A noun ending in -is ends in what in the accusative? → **-į** / ~~-ą~~ / ~~-ę~~ / ~~-ų~~
+3. A noun ending in -ė ends in what in the accusative? → **-ę** / ~~-ą~~ / ~~-į~~ / ~~-ų~~
+4. A noun ending in -us ends in what in the accusative? → **-ų** / ~~-ą~~ / ~~-į~~ / ~~-ę~~
 5. Važiuoju į **Vilnių**. (Vilnius)
 6. Einu į **parką**. (parkas)
 7. Važiuoju į **kavinę**. (kavinė)
@@ -1078,7 +1078,7 @@ Each item shows the correct answer in **bold**.
 9. Važiuoju į **Palangą**. (Palanga)
 10. Einu į **pilį**. (pilis)
 11. Aš geriu **arbatą**. (arbata)
-12. Which question does the accusative answer? → **Ką?**
+12. Which question does the accusative answer? → **Ką?** / ~~Ko?~~ / ~~Kur?~~ / ~~Kas?~~
 
 #### Motion verbs: į and pas
 
@@ -1088,11 +1088,11 @@ Each item shows the correct answer in **bold**.
 4. Mes **važiuojame** į teatrą. (važiuoti)
 5. Jie **skuba** į universitetą. (skubėti)
 6. Mes **susitinkame** prie baro. (susitikti)
-7. Which preposition fits? Aš einu **į** banką.
-8. Which preposition fits? Tu važiuoji **pas** gydytoją.
+7. Which preposition fits? Aš einu **į** / ~~pas~~ / ~~prie~~ / ~~iš~~ banką.
+8. Which preposition fits? Tu važiuoji **pas** / ~~į~~ / ~~prie~~ / ~~iš~~ gydytoją.
 9. Važiuoju **pas** draugą. (to a friend — preposition)
-10. How do you say "I am going home" (on foot)? → **Einu namo**
-11. Which sentence means "I am in the park" (not moving)? → **Aš esu parke**
+10. How do you say "I am going home" (on foot)? → **Einu namo** / ~~Einu į namą~~ / ~~Einu namą~~ / ~~Einu pas namą~~
+11. Which sentence means "I am in the park" (not moving)? → **Aš esu parke** / ~~Aš einu į parką~~ / ~~Aš esu į parką~~ / ~~Aš einu parke~~
 12. “Build the sentence: I am going to the bank.” → **Aš einu į banką** (also accepted: Į banką aš einu)
 13. “Build the sentence: I am going to (see) my mum.” → **Aš važiuoju pas mamą** (also accepted: Pas mamą aš važiuoju)
 
@@ -1108,16 +1108,16 @@ Each item shows the correct answer in **bold**.
 8. Pavasaris = spring. "In spring" is: → **pavasarį**
 9. Vasara = summer. "In summer" is: → **vasarą**
 10. Match the frequency word. visada = **always**; dažnai = **often**; kartais = **sometimes**; retai = **rarely**; niekada = **never**; kasdien = **every day**
-11. Which sentence means "I never work"? → **Niekada nedirbu**
-12. What does "Niekada neinu" mean? → **I never go**
-13. Which word means "today"? → **šiandien**
-14. What does "po to" mean? → **after that**
+11. Which sentence means "I never work"? → **Niekada nedirbu** / ~~Niekada dirbu~~ / ~~Niekada nedirba~~ / ~~Niekada dirbi~~
+12. What does "Niekada neinu" mean? → **I never go** / ~~I always go~~ / ~~I sometimes go~~ / ~~I am going home~~
+13. Which word means "today"? → **šiandien** / ~~rytoj~~ / ~~kasdien~~ / ~~kartais~~
+14. What does "po to" mean? → **after that** / ~~before that~~ / ~~together~~ / ~~far from here~~
 15. “Build the sentence: On Friday I go to the lake.” → **Penktadienį aš važiuoju į ežerą** (also accepted: Aš penktadienį važiuoju į ežerą)
 
 #### Telling the time
 
-1. What does "Kelinta dabar valanda?" ask? → **What time is it now?**
-2. Which question means "At what time?" → **Kelintą valandą?**
+1. What does "Kelinta dabar valanda?" ask? → **What time is it now?** / ~~At what time do we meet?~~ / ~~What day is it?~~ / ~~How many hours?~~
+2. Which question means "At what time?" → **Kelintą valandą?** / ~~Kelinta dabar valanda?~~ / ~~Kokia diena?~~ / ~~Kur tu eini?~~
 3. Dabar yra **penkta** valanda. (5)
 4. Dabar yra **aštunta** valanda. (8)
 5. Dabar yra **trylikta** valanda. (13)
@@ -1126,9 +1126,9 @@ Each item shows the correct answer in **bold**.
 8. Susitinkame **trečią** valandą. (3 o'clock)
 9. Susitinkame **ketvirtą** valandą. (4 o'clock)
 10. 11:30 is **pusė** dvyliktos. (half)
-11. "Susitinkame pusę aštuntos." When do they meet? → **7:30**
-12. Which is 14:30? → **pusė penkioliktos**
-13. What does "prieš pietus" mean? → **a.m. (before noon)**
+11. "Susitinkame pusę aštuntos." When do they meet? → **7:30** / ~~8:30~~ / ~~8:00~~ / ~~6:30~~
+12. Which is 14:30? → **pusė penkioliktos** / ~~pusė keturioliktos~~ / ~~penkiolikta valanda~~ / ~~pusė šešioliktos~~
+13. What does "prieš pietus" mean? → **a.m. (before noon)** / ~~p.m. (after noon)~~ / ~~at night~~ / ~~at the weekend~~
 14. Match the time word. rytas = **morning**; diena = **day**; vakaras = **evening**; naktis = **night**; valanda = **hour**; savaitė = **week**
 
 ### 5 skyrius: Čia mano šeima (This is my family)
@@ -1136,15 +1136,15 @@ Each item shows the correct answer in **bold**.
 #### Family vocabulary
 
 1. Match the family word to its meaning. sesuo = **sister**; brolis = **brother**; senelė = **grandmother**; anūkas = **grandson**; teta = **aunt**; dėdė = **uncle**
-2. Which word does NOT belong? tėtis, mama, duktė, … → **moteris**
-3. Which word means "parents"? → **tėvai**
-4. Jono duktė turi sūnų. Jonas yra **senelis**.
-5. Lina turi vyrą. Lina yra **ištekėjusi**.
-6. Mano brolis turi žmoną. Jis yra **vedęs**.
-7. Violetos sesuo turi dukterį Onutę. Violeta yra Onutės **teta**.
-8. Which word means a female cousin? → **pusseserė**
-9. Which word means "person, human being"? → **žmogus**
-10. Which word means "dog"? → **šuo**
+2. Which word does NOT belong? tėtis, mama, duktė, … → **moteris** / ~~senelis~~ / ~~teta~~ / ~~vaikas~~
+3. Which word means "parents"? → **tėvai** / ~~vaikai~~ / ~~giminės~~ / ~~seneliai~~
+4. Jono duktė turi sūnų. Jonas yra **senelis** / ~~tėtis~~ / ~~dėdė~~ / ~~brolis~~.
+5. Lina turi vyrą. Lina yra **ištekėjusi** / ~~vedęs~~ / ~~išsiskyręs~~ / ~~miręs~~.
+6. Mano brolis turi žmoną. Jis yra **vedęs** / ~~ištekėjusi~~ / ~~išsiskyrusi~~ / ~~mirusi~~.
+7. Violetos sesuo turi dukterį Onutę. Violeta yra Onutės **teta** / ~~mama~~ / ~~senelė~~ / ~~pusseserė~~.
+8. Which word means a female cousin? → **pusseserė** / ~~dukterėčia~~ / ~~anūkė~~ / ~~močiutė~~
+9. Which word means "person, human being"? → **žmogus** / ~~vyras~~ / ~~vaikinas~~ / ~~vaikas~~
+10. Which word means "dog"? → **šuo** / ~~katė~~ / ~~vaikas~~ / ~~žmogus~~
 11. **ši** mergaitė yra mano sesuo. (this — feminine)
 12. **šis** vyras yra mano tėtis. (this — masculine)
 
@@ -1166,11 +1166,11 @@ Each item shows the correct answer in **bold**.
 14. Neturiu **šuns**. (šuo)
 15. Jis žino **tiesą**. (tiesa)
 16. Aš nežinau **tiesos**. (tiesa)
-17. Which case do turėti, mylėti, žiūrėti and mėgti take in a positive sentence? → **accusative (ką?)**
-18. Which case do these verbs take in a negative sentence? → **genitive (ko?)**
-19. Which verb is used only for people, your country and pets? → **mylėti**
-20. Which sentence means "I watch a film"? → **Aš žiūriu filmą**
-21. Which sentence means "I look at the picture"? → **Aš žiūriu į paveikslą**
+17. Which case do turėti, mylėti, žiūrėti and mėgti take in a positive sentence? → **accusative (ką?)** / ~~genitive (ko?)~~ / ~~locative (kur?)~~ / ~~vocative~~
+18. Which case do these verbs take in a negative sentence? → **genitive (ko?)** / ~~accusative (ką?)~~ / ~~locative (kur?)~~ / ~~nominative (kas?)~~
+19. Which verb is used only for people, your country and pets? → **mylėti** / ~~turėti~~ / ~~žiūrėti~~ / ~~mėgti~~
+20. Which sentence means "I watch a film"? → **Aš žiūriu filmą** / ~~Aš žiūriu į filmą~~ / ~~Aš žiūriu filmo~~ / ~~Aš žiūriu filmas~~
+21. Which sentence means "I look at the picture"? → **Aš žiūriu į paveikslą** / ~~Aš žiūriu paveikslą~~ / ~~Aš žiūriu paveikslo~~ / ~~Aš žiūriu paveikslas~~
 22. “Build the sentence: I do not have a phone.” → **Aš neturiu telefono**
 
 #### Plural nouns and numbers
@@ -1188,8 +1188,8 @@ Each item shows the correct answer in **bold**.
 11. duktė → **dukterys** (plural)
 12. sesuo → **seserys** (plural)
 13. Čia yra du **broliai**. (brolis)
-14. Which is the feminine form of "du" (two)? → **dvi**
-15. Which is the feminine form of "keturi" (four)? → **keturios**
+14. Which is the feminine form of "du" (two)? → **dvi** / ~~du~~ / ~~dvidešimt~~ / ~~trys~~
+15. Which is the feminine form of "keturi" (four)? → **keturios** / ~~keturi~~ / ~~ketvirta~~ / ~~keturiolika~~
 
 #### Possessives and "this / that"
 
@@ -1200,31 +1200,31 @@ Each item shows the correct answer in **bold**.
 5. Čia yra **mūsų** šeima. (our)
 6. Ar **jūsų** vardas Jonas? (your — formal/plural)
 7. **jų** vaikai gyvena Vilniuje. (their)
-8. Do mano, tavo, jo, jos, mūsų, jūsų and jų change form? → **No, they never change**
-9. Which means "those" (feminine plural)? → **tos**
-10. Which means "these" (feminine plural)? → **šios**
+8. Do mano, tavo, jo, jos, mūsų, jūsų and jų change form? → **No, they never change** / ~~Yes, with the gender of the noun~~ / ~~Yes, only in the plural~~ / ~~Only after prepositions~~
+9. Which means "those" (feminine plural)? → **tos** / ~~tie~~ / ~~tas~~ / ~~ta~~
+10. Which means "these" (feminine plural)? → **šios** / ~~šie~~ / ~~ši~~ / ~~šis~~
 11. Match the pronoun to its possessive. aš = **mano**; tu = **tavo**; jis = **jo**; ji = **jos**; mes = **mūsų**; jie / jos = **jų**
 
 ### 6 skyrius (Describing people and things)
 
 #### Adjectives and comparison
 
-1. Tomas yra **aukštas**. (tall)
-2. Lina yra **draugiška**. (friendly)
-3. Sesuo yra **graži**. (beautiful)
-4. Mūsų sūnus jau **didelis** berniukas. (big)
+1. Tomas yra **aukštas** / ~~aukšta~~ / ~~aukšti~~ / ~~aukštos~~. (tall)
+2. Lina yra **draugiška** / ~~draugiškas~~ / ~~draugiški~~ / ~~draugiškos~~. (friendly)
+3. Sesuo yra **graži** / ~~gražus~~ / ~~gražūs~~ / ~~gražios~~. (beautiful)
+4. Mūsų sūnus jau **didelis** / ~~didelė~~ / ~~dideli~~ / ~~didelės~~ berniukas. (big)
 5. geras → **geri** (masculine plural)
 6. tylus → **tylūs** (masculine plural)
 7. vidurinis → **viduriniai** (masculine plural)
 8. gera → **geros** (feminine plural)
 9. graži → **gražios** (feminine plural)
 10. vidurinė → **vidurinės** (feminine plural)
-11. Which fits "**Kokie** vaikai?" (What are the children like?)
-12. Which fits "**Kokios** moterys?" (What are the women like?)
-13. What does "jaunesnis" mean? → **younger**
-14. What does "vyriausias" mean? → **oldest**
+11. Which fits "**Kokie** / ~~Koks~~ / ~~Kokia~~ / ~~Kokios~~ vaikai?" (What are the children like?)
+12. Which fits "**Kokios** / ~~Kokie~~ / ~~Kokia~~ / ~~Koks~~ moterys?" (What are the women like?)
+13. What does "jaunesnis" mean? → **younger** / ~~youngest~~ / ~~older~~ / ~~oldest~~
+14. What does "vyriausias" mean? → **oldest** / ~~older~~ / ~~youngest~~ / ~~younger~~
 15. Lina yra **jaunesnė** už Joną. (younger — feminine)
-16. After "už" (than), which case follows? → **accusative (ką?)**
+16. After "už" (than), which case follows? → **accusative (ką?)** / ~~genitive (ko?)~~ / ~~locative (kur?)~~ / ~~vocative~~
 17. Match the adjective to its meaning. tylus = **quiet**; triukšmingas = **noisy**; piktas = **angry**; rimtas = **serious**; laimingas = **happy**
 
 ### 7 skyrius (Food)
@@ -1243,9 +1243,9 @@ Each item shows the correct answer in **bold**.
 10. Aš nemėgstu **grietinės**. (grietinė)
 11. Jie geria **vandenį**. (vanduo)
 12. Mano duktė nevalgo **mėsos**. (mėsa)
-13. Which verb means "to like" and takes kam? (dative)? → **patikti**
-14. When do you say "mėgti" rather than "patikti"? → **When you like something consistently**
-15. Which sentence means "I want coffee"? → **Aš noriu kavos**
+13. Which verb means "to like" and takes kam? (dative)? → **patikti** / ~~mėgti~~ / ~~norėti~~ / ~~valgyti~~
+14. When do you say "mėgti" rather than "patikti"? → **When you like something consistently** / ~~When you try something for the first time~~ / ~~Only in negative sentences~~ / ~~Only for people~~
+15. Which sentence means "I want coffee"? → **Aš noriu kavos** / ~~Aš noriu kavą~~ / ~~Aš noriu kava~~ / ~~Aš noriu kavai~~
 16. “Build the sentence: I like this cake.” → **Man patinka šis pyragas** (also accepted: Šis pyragas man patinka)
 
 #### Imperative and "some / one"
@@ -1259,25 +1259,25 @@ Each item shows the correct answer in **bold**.
 7. Jonai, prašom **įpilk** dar truputį vandens. (įpilti — you, singular)
 8. Mama, **būk** laiminga! (būti — you, singular)
 9. Draugai, **važiuokite** į parką! (važiuoti — you, plural)
-10. Which means "let's go"? → **eikime**
-11. Which means "Andrew, pass me some pie"? → **Andriau, paduok pyrago**
-12. Which means "Marija, take one bun"? → **Marija, imk bandelę**
-13. What does the genitive mean in "imk pyrago"? → **Some, an indefinite amount**
-14. With which noun would you NOT use the "some" genitive? → **knyga (a book)**
+10. Which means "let's go"? → **eikime** / ~~eik~~ / ~~eikite~~ / ~~einu~~
+11. Which means "Andrew, pass me some pie"? → **Andriau, paduok pyrago** / ~~Andriau, paduok pyragą~~ / ~~Andriau, paduok pyragas~~ / ~~Andriau, paduoti pyrago~~
+12. Which means "Marija, take one bun"? → **Marija, imk bandelę** / ~~Marija, imk bandelės~~ / ~~Marija, imk bandelė~~ / ~~Marija, imk bandeles~~
+13. What does the genitive mean in "imk pyrago"? → **Some, an indefinite amount** / ~~One, an exact number~~ / ~~A negative~~ / ~~A place~~
+14. With which noun would you NOT use the "some" genitive? → **knyga (a book)** / ~~duona (bread)~~ / ~~kava (coffee)~~ / ~~sūris (cheese)~~
 
 #### Food, meals and market words
 
 1. Match the market words. turgus = **market**; pardavėjas = **seller**; kaina = **price**; daržovės = **vegetables**; agurkas = **cucumber**; maišelis = **bag**
 2. Match the verb to its meaning. pusryčiauti = **to have breakfast**; pietauti = **to have dinner**; vakarieniauti = **to have supper**; gerti = **to drink**; valgyti = **to eat**; ragauti = **to taste**
-3. Which word is the opposite of "alkanas" (hungry)? → **sotus**
-4. What does "kepta vištiena" mean? → **roast chicken**
-5. What does "virtas kiaušinis" mean? → **a boiled egg**
-6. What does "paprastai" mean? → **usually**
-7. Which is "November"? → **lapkritis**
-8. Which is "December"? → **gruodis**
-9. Which means "to put in" (the verb įdėti)? → **to put**
-10. Which verb means "to pour in"? → **įpilti**
-11. Which verb means "to take"? → **imti**
+3. Which word is the opposite of "alkanas" (hungry)? → **sotus** / ~~virtas~~ / ~~kepta~~ / ~~didelė~~
+4. What does "kepta vištiena" mean? → **roast chicken** / ~~a boiled egg~~ / ~~a big bun~~ / ~~a hungry girl~~
+5. What does "virtas kiaušinis" mean? → **a boiled egg** / ~~roast chicken~~ / ~~a big bun~~ / ~~a full man~~
+6. What does "paprastai" mean? → **usually** / ~~never~~ / ~~tomorrow~~ / ~~together~~
+7. Which is "November"? → **lapkritis** / ~~gruodis~~ / ~~pavasaris~~ / ~~vakaras~~
+8. Which is "December"? → **gruodis** / ~~lapkritis~~ / ~~pavasaris~~ / ~~rytas~~
+9. Which means "to put in" (the verb įdėti)? → **to put** / ~~to pour~~ / ~~to take~~ / ~~to taste~~
+10. Which verb means "to pour in"? → **įpilti** / ~~įdėti~~ / ~~imti~~ / ~~ragauti~~
+11. Which verb means "to take"? → **imti** / ~~paduoti~~ / ~~ragauti~~ / ~~gerti~~
 
 ## Part 3: Word list
 
