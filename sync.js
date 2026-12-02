@@ -14,7 +14,8 @@
     if (!configured) return Promise.resolve(null);
     if (!clientP) {
       clientP = new Promise((resolve, reject) => {
-        // detectSessionInUrl + pkce: coming back from Google, the ?code= in the address is swapped for a session.
+        // detectSessionInUrl + pkce: coming back from Google or the email link, the ?code= in the address
+        // is swapped for a session. That needs the key this browser saved when sign-in started.
         const make = () => {
           const c = window.supabase.createClient(cfg.url, cfg.key, {
             auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'ltA1.auth.v2' }
@@ -22,9 +23,11 @@
           const q = new URLSearchParams(location.search);
           if (q.has('code') || q.has('error')) {
             urlError = q.get('error_description') || q.get('error') || '';
-            const back = sessionStorage.getItem(BACK_TO) || location.hash;
-            sessionStorage.removeItem(BACK_TO);
-            c.auth.getSession().finally(() => {
+            const back = localStorage.getItem(BACK_TO) || location.hash;
+            localStorage.removeItem(BACK_TO);
+            c.auth.getSession().then(({ data }) => {
+              if (!(data && data.session) && !urlError) urlError = 'Open the sign-in link in the same browser where you asked for it, or ask for a new link.';
+            }).finally(() => {
               history.replaceState(null, '', location.pathname + back);
               window.dispatchEvent(new HashChangeEvent('hashchange'));
             });
@@ -55,13 +58,14 @@
   window.LT_SYNC = {
     configured,
     google: configured && !!cfg.google,
-    // Google sends you back to a web address, so it cannot work from a file opened directly.
+    // Google and the email link send you back to a web address, so they cannot work from a file opened directly.
     googleHere: /^https?:$/.test(location.protocol),
+    linkHere: /^https?:$/.test(location.protocol),
     user,
     urlError: () => urlError,
     async signInWithGoogle() {
       const c = await client();
-      sessionStorage.setItem(BACK_TO, '#/account');
+      localStorage.setItem(BACK_TO, '#/account');
       const { error } = await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
       fail(error);
     },
@@ -71,7 +75,8 @@
     },
     async sendCode(email) {
       const c = await client();
-      const { error } = await c.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+      localStorage.setItem(BACK_TO, '#/account');
+      const { error } = await c.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
       fail(error);
     },
     async verifyCode(email, token) {

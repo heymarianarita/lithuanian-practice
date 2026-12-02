@@ -30,7 +30,7 @@ Scores are saved in `localStorage` under keys ending in `.v2`. Without signing i
 
 ## Sign in and sync (optional)
 
-Signing in saves your progress to an account so the phone and the laptop share it. It uses [Supabase](https://supabase.com) (free plan): you sign in with your email and a 6-digit code, no password. Until `sync-config.js` is filled in, the site stays local-only and the **Sign in** page says sign-in is not switched on.
+Signing in saves your progress to an account so the phone and the laptop share it. It uses [Supabase](https://supabase.com) (free plan): you sign in with Google or with a link sent to your email, no password. Until `sync-config.js` is filled in, the site stays local-only and the **Sign in** page says sign-in is not switched on.
 
 How syncing works: the site syncs when you open it, after every finished round and after a settings change. Attempts from both devices are combined (nothing is overwritten). For per-question counts the device that has seen the question more often wins. **Delete all data** while signed in also clears the account. Signing out keeps your progress on the device.
 
@@ -43,9 +43,10 @@ One-time setup (about 10 minutes):
    window.LT_SYNC_CONFIG = { url: 'https://xxxx.supabase.co', key: 'sb_publishable_...' };
    ```
    This key is safe to publish on GitHub Pages; the table rules from step 2 protect the data. Never put the `service_role` / secret key here.
-4. Open **Authentication → Emails → Templates**. In both **Magic Link** and **Confirm signup**, add the code to the message body, for example `<p>Your code: <b>{{ .Token }}</b></p>`, and save. (Without this, the email only has a link, and the site asks for the code.)
-5. Open **Authentication → URL Configuration** and set **Site URL** to your GitHub Pages address.
-6. Upload the changed `sync-config.js`, open the site, click **Sign in**, enter your email and the code.
+4. Open **Authentication → URL Configuration**. Set **Site URL** to your GitHub Pages address, and add the same address (plus `http://localhost:8765/` for testing) under **Redirect URLs**. The email link and Google only send you back to addresses on this list.
+5. Upload the changed `sync-config.js`, open the site, click **Sign in**, enter your email, and click **Sign in** in the email **in the same browser**. The email uses Supabase's default template; nothing needs editing.
+
+The email link (like Google) needs the site's web address, so it does not work when `index.html` is opened as a file. If you later set up your own email sender (custom SMTP) in Supabase, you can add `{{ .Token }}` to the Magic Link and Confirm signup templates; the site then also accepts the 6-digit code ("Got a 6-digit code instead?").
 
 ### Sign in with Google (optional, on top of the email code)
 

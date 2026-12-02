@@ -1276,6 +1276,7 @@
           h('p', { class: 'fine' }, 'It needs a free Supabase project. The steps are in README.md under “Sign in and sync”; once sync-config.js has the project address and key, this page shows a sign-in form.')));
     }
     if (acct.user) {
+      signin = { step: 'email', email: '', busy: false, error: '', info: '' };
       return mount(h('h1', { tabindex: '-1' }, 'Account'),
         h('div', { class: 'card account' },
           h('p', null, 'Signed in as ', h('strong', null, acct.user.email || 'you'), '.'),
@@ -1293,7 +1294,6 @@
     }
 
     const err = signin.error && h('p', { class: 'sync-status bad', role: 'alert' }, signin.error);
-    const info = signin.info && h('p', { class: 'fine', role: 'status' }, signin.info);
     const run = async (fn) => {
       signin.busy = true; signin.error = ''; viewAccount();
       try { await fn(); } catch (e) {
@@ -1304,12 +1304,13 @@
     };
 
     const urlErr = SYNC.urlError && SYNC.urlError();
+    const urlAlert = urlErr && h('p', { class: 'sync-status bad', role: 'alert' }, `Sign-in did not finish: ${urlErr}`);
+    const fileNote = !SYNC.linkHere && h('p', { class: 'fine' }, 'Signing in sends you back to the site’s web address, so it works on the online site (or a local server), not when index.html is opened as a file.');
     const google = SYNC.google && h('div', { class: 'card account' },
-      urlErr && h('p', { class: 'sync-status bad', role: 'alert' }, `Google sign-in did not finish: ${urlErr}`),
       h('button', { class: 'btn google', type: 'button', disabled: !SYNC.googleHere || signin.busy || null,
         onclick: () => run(() => SYNC.signInWithGoogle()) },
-        h('span', { class: 'g-mark', 'aria-hidden': 'true' }, 'G'), 'Continue with Google'),
-      !SYNC.googleHere && h('p', { class: 'fine' }, 'Google sign-in works on the online site (or a local server), not when index.html is opened as a file. Use the email code here instead.'));
+        h('span', { class: 'g-mark', 'aria-hidden': 'true' }, 'G'), 'Continue with Google'));
+    const page = (...cards) => mount(h('h1', { tabindex: '-1' }, 'Sign in'), intro, urlAlert, fileNote, cards);
 
     if (signin.step === 'email') {
       const email = h('input', { class: 'field', id: 'acc-email', type: 'email', autocomplete: 'email', inputmode: 'email', required: true, value: signin.email || null, placeholder: 'you@example.com' });
@@ -1318,20 +1319,21 @@
         const v = email.value.trim();
         signin.email = v;
         if (!/^\S+@\S+\.\S+$/.test(v)) { signin.error = 'Enter your email address.'; viewAccount(); return; }
-        run(async () => { await SYNC.sendCode(v); signin.step = 'code'; signin.info = `We sent a code to ${v}. It can take a minute; check your spam folder too.`; });
+        run(async () => { await SYNC.sendCode(v); signin.step = 'sent'; });
       } },
         h('label', { for: 'acc-email' }, h('strong', null, 'Your email')),
         email,
-        h('p', { class: 'fine' }, 'We email you a short code. No password needed.'),
+        h('p', { class: 'fine' }, 'We email you a sign-in link. No password needed.'),
         err,
-        h('button', { class: 'btn primary', type: 'submit', disabled: signin.busy || null }, signin.busy ? 'Sending…' : 'Send me a code'));
-      mount(h('h1', { tabindex: '-1' }, 'Sign in'), intro, google, google && h('p', { class: 'or' }, 'or use your email'), form);
-      if (!signin.busy && !google) email.focus();
+        h('button', { class: 'btn primary', type: 'submit', disabled: !SYNC.linkHere || signin.busy || null }, signin.busy ? 'Sending…' : 'Email me a sign-in link'));
+      page(google, google && h('p', { class: 'or' }, 'or use your email'), form);
+      if (!signin.busy && !google && SYNC.linkHere) email.focus();
       return;
     }
 
+    // A 6-digit code only arrives if the Supabase email template includes {{ .Token }} (needs custom SMTP).
     const code = h('input', { class: 'field code', id: 'acc-code', type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9]*', maxlength: '10', required: true, placeholder: '123456' });
-    const form = h('form', { class: 'card account', novalidate: true, onsubmit: ev => {
+    const codeForm = h('form', { class: 'account', novalidate: true, onsubmit: ev => {
       ev.preventDefault();
       const v = code.value.replace(/\D/g, '');
       if (v.length < 6) { signin.error = 'Enter the code from the email.'; viewAccount(); return; }
@@ -1342,16 +1344,18 @@
         syncNow();
       });
     } },
-      info,
       h('label', { for: 'acc-code' }, h('strong', null, 'Code from the email')),
       code,
+      h('button', { class: 'btn', type: 'submit', disabled: signin.busy || null }, signin.busy ? 'Checking…' : 'Sign in with the code'));
+    page(h('div', { class: 'card account', role: 'status' },
+      h('p', null, h('strong', null, 'Check your email.')),
+      h('p', null, `We sent a sign-in link to ${signin.email}. Click `, h('strong', null, 'Sign in'), ' in that email, ', h('strong', null, 'in this same browser'), '. This page signs you in by itself.'),
+      h('p', { class: 'fine' }, 'It can take a minute; check your spam folder too. On a phone, if the link opens inside the mail app, choose “Open in browser”.'),
       err,
       h('div', { class: 'cta-row' },
-        h('button', { class: 'btn primary', type: 'submit', disabled: signin.busy || null }, signin.busy ? 'Checking…' : 'Sign in'),
-        h('button', { class: 'btn ghost', type: 'button', onclick: () => { signin = { step: 'email', email: signin.email, busy: false, error: '', info: '' }; viewAccount(); } }, 'Use a different email')),
-      h('p', { class: 'fine' }, 'If the email has a link instead of a code, the sign-in email template still needs the code added (README.md, step 4).'));
-    mount(h('h1', { tabindex: '-1' }, 'Sign in'), intro, form);
-    if (!signin.busy) code.focus();
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { signin = { step: 'email', email: signin.email, busy: false, error: '', info: '' }; viewAccount(); } }, 'Use a different email'),
+        h('button', { class: 'btn ghost', type: 'button', disabled: signin.busy || null, onclick: () => run(async () => { await SYNC.sendCode(signin.email); announce('Sent a new link.'); }) }, 'Send a new link')),
+      h('details', { class: 'code-alt', open: signin.error ? true : null }, h('summary', null, 'Got a 6-digit code instead?'), codeForm)));
   }
 
   /* ---------- boot ---------- */

@@ -346,6 +346,7 @@ function fakeCloud() {
     configured: true,
     google: true,
     googleHere: false,
+    linkHere: true,
     urlError: () => '',
     signInWithGoogle: async () => { cloud.google = true; },
     user: async () => cloud.user,
@@ -371,7 +372,7 @@ async function syncFlow(browser, shots) {
   await page.goto(URL + '#/account');
   ok((await page.locator('.nav a[data-nav="account"]').innerText()) === 'Sign in', 'sync: nav shows "Sign in"');
   const gBtn = page.getByRole('button', { name: 'Continue with Google' });
-  ok(await gBtn.isDisabled() && /not when index\.html is opened as a file/.test(await page.locator('#app').innerText()), 'sync: Google button explains it needs the online site when opened as a file');
+  ok(await gBtn.isDisabled(), 'sync: Google button is off when the site is opened as a file');
   await page.evaluate(() => { window.LT_SYNC.googleHere = true; location.hash = '#/history'; });
   await page.goto(URL + '#/account');
   await page.evaluate(() => { window.LT_SYNC.googleHere = true; location.hash = '#/'; location.hash = '#/account'; });
@@ -381,19 +382,21 @@ async function syncFlow(browser, shots) {
   ok((await cloud()).google === true, 'sync: Google button starts Google sign-in');
   if (shots) await page.screenshot({ path: path.join(OUT, 'account-google.png') });
   await page.locator('#acc-email').fill('not-an-email');
-  await page.getByRole('button', { name: 'Send me a code' }).click();
+  await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
   ok(/Enter your email/.test(await page.locator('#app').innerText()), 'sync: rejects a bad email');
   await page.locator('#acc-email').fill('mariana@example.com');
-  await page.getByRole('button', { name: 'Send me a code' }).click();
-  await page.waitForSelector('#acc-code');
+  await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
+  await page.waitForSelector('.code-alt');
+  ok(/Check your email/.test(await page.locator('#app').innerText()), 'sync: tells you to click the link in this browser');
+  await page.locator('.code-alt summary').click();
   ok((await cloud()).sent === 'mariana@example.com', 'sync: code requested for the email');
   if (shots) await page.screenshot({ path: path.join(OUT, 'account-code.png') });
   await page.locator('#acc-code').fill('111111');
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByRole('button', { name: 'Sign in with the code' }).click();
   await page.waitForSelector('[role="alert"]');
   ok(/invalid/i.test(await page.locator('[role="alert"]').innerText()), 'sync: wrong code shows the error');
   await page.locator('#acc-code').fill('123456');
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByRole('button', { name: 'Sign in with the code' }).click();
   await page.waitForFunction(() => /Synced at/.test((document.getElementById('sync-status') || {}).textContent || ''));
   ok((await page.locator('h1').innerText()) === 'Account', 'sync: signed in');
   ok((await page.locator('.nav a[data-nav="account"]').innerText()) === 'Account', 'sync: nav shows "Account"');
