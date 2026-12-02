@@ -168,15 +168,15 @@
   });
 
   ex({
-    id: 'g-agr-3', group: G, area: 'agreement', topic: 'plural', type: 'choose',
-    instr: 'Pasirinkite tinkamą skaitvardį.', gloss: 'Choose the number form that matches the gender of the noun.',
+    id: 'g-agr-3', group: G, area: 'agreement', topic: 'plural', type: 'fill',
+    instr: 'Parašykite skaitvardžius žodžiais.', gloss: 'Write the number in words, in the form that matches the gender of the noun.',
     items: [
-      { q: 'Čia yra ___ kavinės.', a: 'dvi', opts: ['du'], typeHint: '(2)', why: `Kavinė is feminine → <b>dvi</b>.` },
-      { q: 'Ten stovi ___ studentai.', a: 'keturi', opts: ['keturios'], typeHint: '(4)', why: `Studentai is masculine → <b>keturi</b>.` },
-      { q: 'Čia yra ___ mergaitės.', a: 'penkios', opts: ['penki'], typeHint: '(5)', why: `Mergaitė is feminine → <b>penkios</b>.` },
-      { q: 'Parke yra ___ berniukai.', a: 'šeši', opts: ['šešios'], typeHint: '(6)', why: `Berniukas is masculine → <b>šeši</b>.` },
-      { q: 'Ten sėdi ___ moterys.', a: 'aštuonios', opts: ['aštuoni'], typeHint: '(8)', why: `Moteris is feminine → <b>aštuonios</b>.` },
-      { q: 'Šeimoje yra ___ seserys.', a: 'septynios', opts: ['septyni'], typeHint: '(7)', why: `Sesuo is feminine → <b>septynios</b>.` }
+      { q: 'Čia yra ___ (2) kavinės.', a: 'dvi', why: `Kavinė is feminine → <b>dvi</b> (masculine: du).` },
+      { q: 'Ten stovi ___ (4) studentai.', a: 'keturi', why: `Studentai is masculine → <b>keturi</b> (feminine: keturios).` },
+      { q: 'Čia yra ___ (5) mergaitės.', a: 'penkios', why: `Mergaitė is feminine → <b>penkios</b> (masculine: penki).` },
+      { q: 'Parke yra ___ (6) berniukai.', a: 'šeši', why: `Berniukas is masculine → <b>šeši</b> (feminine: šešios).` },
+      { q: 'Ten sėdi ___ (8) moterys.', a: 'aštuonios', why: `Moteris is feminine → <b>aštuonios</b> (masculine: aštuoni).` },
+      { q: 'Šeimoje yra ___ (7) seserys.', a: 'septynios', why: `Sesuo is feminine → <b>septynios</b> (masculine: septyni).` }
     ]
   });
 

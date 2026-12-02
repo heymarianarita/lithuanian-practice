@@ -678,28 +678,22 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 7. Mano **dukterys** yra mažos. (duktė)
    - Why: Exception: duktė → **dukterys** (like seserys).
 
-#### g-agr-3: Pasirinkite tinkamą skaitvardį.
+#### g-agr-3: Parašykite skaitvardžius žodžiais.
 
-*Choose the number form that matches the gender of the noun.*
+*Write the number in words, in the form that matches the gender of the noun.*
 
-1. Čia yra **dvi** kavinės.
-   - Wrong options: du
-   - Why: Kavinė is feminine → **dvi**.
-2. Ten stovi **keturi** studentai.
-   - Wrong options: keturios
-   - Why: Studentai is masculine → **keturi**.
-3. Čia yra **penkios** mergaitės.
-   - Wrong options: penki
-   - Why: Mergaitė is feminine → **penkios**.
-4. Parke yra **šeši** berniukai.
-   - Wrong options: šešios
-   - Why: Berniukas is masculine → **šeši**.
-5. Ten sėdi **aštuonios** moterys.
-   - Wrong options: aštuoni
-   - Why: Moteris is feminine → **aštuonios**.
-6. Šeimoje yra **septynios** seserys.
-   - Wrong options: septyni
-   - Why: Sesuo is feminine → **septynios**.
+1. Čia yra **dvi** (2) kavinės.
+   - Why: Kavinė is feminine → **dvi** (masculine: du).
+2. Ten stovi **keturi** (4) studentai.
+   - Why: Studentai is masculine → **keturi** (feminine: keturios).
+3. Čia yra **penkios** (5) mergaitės.
+   - Why: Mergaitė is feminine → **penkios** (masculine: penki).
+4. Parke yra **šeši** (6) berniukai.
+   - Why: Berniukas is masculine → **šeši** (feminine: šešios).
+5. Ten sėdi **aštuonios** (8) moterys.
+   - Why: Moteris is feminine → **aštuonios** (masculine: aštuoni).
+6. Šeimoje yra **septynios** (7) seserys.
+   - Why: Sesuo is feminine → **septynios** (masculine: septyni).
 
 #### g-agr-4: Parašykite aukštesniojo arba aukščiausiojo laipsnio formą.
 
