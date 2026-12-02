@@ -28,6 +28,15 @@ They follow rules the cards teach, but the words themselves do not appear there:
 - ***žemas*** given as the opposite of *aukštas* for people ("short"). The card lists it this way; some speakers prefer *žemo ūgio*.
 - ***Labukas***: the site treats it as an informal greeting only following the phrases card, and never as a goodbye (`z-phr-2`).
 
+## Word drill (`data/vocab.js`)
+
+- ***keptas / kepta*** (roast, baked) and ***virtas / virta*** (boiled): the card gives *kepta* and *virtas*; the drill accepts both genders.
+- ***gydytojas / gydytoja*** (doctor): the notes only have the accusative *gydytoją*; the nominative is derived from it.
+- ***pietauti*** "to have dinner (midday meal)" and ***vakarieniauti*** "to have supper (evening meal)", following the card.
+- ***pyragas*** "pie, sponge cake" vs ***tortas*** "layer cake (torte)": is that how the course separates them?
+- ***Laba*** and ***Viso*** as informal "hi" and "bye", following the phrases card.
+- Nationalities are drilled in the masculine only, because the card only lists those.
+
 ## Extra answers accepted when gap items are typed
 
 When "Type the answer instead of choosing" is on, these items also accept a second answer, because without the options both are correct Lithuanian:

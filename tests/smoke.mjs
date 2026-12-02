@@ -31,7 +31,7 @@ async function newPage(browser, width = 1000, init = noSync) {
 }
 
 const qData = (page, id) => page.evaluate(i => {
-  const q = window.LT_QUESTIONS.find(x => x.id === i);
+  const q = window.LT_QUESTIONS.find(x => x.id === i) || window.LT_APP.item(i);
   return q && JSON.parse(JSON.stringify(q));
 }, id);
 
@@ -129,7 +129,7 @@ async function run(browser, r) {
 
   // Home: mock test first, plan empty until a mock exists
   ok((await page.locator('#hero-h').innerText()) === 'Find out where you stand', 'home: first visit invites a mock test');
-  ok(await page.locator('.plan-list').count() === 0, 'home: no plan before the first mock test');
+  ok(await page.locator('.plan .plan-list').count() === 0, 'home: no plan before the first mock test');
   ok(await page.locator('.browse h3', { hasText: 'Žodynas' }).count() === 1 && await page.locator('.browse h3', { hasText: 'Gramatika' }).count() === 1, 'home: browse lists Žodynas and Gramatika');
 
   // 1. Gramatika right, Žodynas wrong → Žodynas weaker
@@ -149,7 +149,7 @@ async function run(browser, r) {
   await page.getByRole('button', { name: 'See your practice plan' }).click();
   await page.waitForSelector('.hero.last');
   ok(/^0%|^60%/.test(await page.locator('#hero-h').innerText()) && await page.getByRole('button', { name: 'Practise your 16 mistakes' }).count() === 1, 'home: the result leads, and the main button is the 16 mistakes');
-  const rows = await page.locator('.plan-list .prow').allInnerTexts();
+  const rows = await page.locator('.plan .plan-list .prow').allInnerTexts();
   ok(rows.length >= 1 && rows.every(r => /Žodynas · 0 of \d+ right last time/.test(r) || /Weak spots/.test(r)), 'home plan: then the weakest areas (all Žodynas here)');
   ok(/Žodynas is your weaker side/.test(await page.locator('.last').innerText()), 'home: last mock card names the weaker side');
   if (shots) await page.screenshot({ path: path.join(OUT, 'home-plan.png'), fullPage: true });
@@ -308,6 +308,7 @@ async function run(browser, r) {
   await page.context().close();
 
   await syncFlow(browser, shots);
+  await wordFlow(browser, shots);
 
   // 8. Phone width
   const phone = await newPage(browser, 390);
@@ -332,6 +333,97 @@ async function run(browser, r) {
   await overflow('history');
   if (shots) await phone.screenshot({ path: path.join(OUT, 'phone-history.png'), fullPage: true });
   ok(phone.errors.length === 0, 'phone: no console errors' + (phone.errors.length ? ': ' + phone.errors.slice(0, 3).join(' | ') : ''));
+  await phone.context().close();
+}
+
+// Word drill: English cue, Lithuanian answer, typed and chosen; misses come back and stay first for next time.
+async function wordFlow(browser, shots) {
+  const page = await newPage(browser);
+  await page.goto(URL + '#/');
+  await page.locator('.words-row .prow').click();
+  await page.waitForSelector('#words-start');
+  ok((await page.locator('#hero-h').innerText()) === 'Learn the words', 'words: Home row opens the word drill page');
+  const cats = await page.evaluate(() => window.LT_VOCAB.length);
+  ok(await page.locator('.cats .cat').count() === cats, `words: ${cats} groups to pick from`);
+  await page.getByRole('button', { name: 'Clear' }).click();
+  ok(await page.locator('#words-start').isDisabled(), 'words: start is off with no group picked');
+  await page.locator('.cat', { hasText: 'Family and relatives' }).locator('input').check();
+  await page.locator('.cat', { hasText: 'Food and drink' }).locator('input').check();
+  await page.locator('.mode input[name="wround"][value="10"]').check({ force: true });
+  ok((await page.locator('#words-start').innerText()) === 'Start: 10 words', 'words: start button shows the round size');
+  if (shots) await page.screenshot({ path: path.join(OUT, 'words-page.png'), fullPage: true });
+
+  // Typed round: first word wrong, the rest right.
+  await page.locator('#words-start').click();
+  await page.waitForSelector('.step');
+  ok(/10 to go/.test(await page.locator('.count').innerText()), 'words: counter shows words to go');
+  const head = await page.locator('.exhead').innerText();
+  ok(/Parašykite lietuviškai/.test(head) && /(Family and relatives|Food and drink)/.test(head), 'words: typed instruction and the word group in the header');
+  let first = null, screens = 0, cats2 = new Set();
+  while (await page.locator('.step').count() && screens < 30) {
+    screens++;
+    const { q } = await answerCurrent(page, q => (first == null || q.id === first.id ? (first ? 'right' : 'wrong') : 'right'));
+    ok(q.word && q.type === 'fill', `words: item ${screens} is a typed word (${q.q})`) || null;
+    cats2.add(q.cat);
+    if (!first) first = q;
+    await page.locator('#check').click();
+    const fb = page.locator('.bar.fb');
+    if (screens === 1) {
+      ok(await fb.locator('.ans').count() && await fb.locator('.why').count() && await fb.locator('a[target="_blank"]').count() === 1, 'words: wrong answer shows the right word, a note and a revision link');
+      ok(/comes back later/.test(await fb.innerText()), 'words: a missed word comes back');
+      if (shots) await page.screenshot({ path: path.join(OUT, 'words-feedback.png') });
+    }
+    await page.locator('#next').click();
+    await page.waitForFunction(() => !document.querySelector('.bar.fb'));
+  }
+  ok(screens === 11, `words: 10 words plus the missed one again (${screens} screens)`);
+  ok([...cats2].every(c => c === 'family' || c === 'food'), 'words: only the picked groups');
+  await page.waitForSelector('.result-head');
+  ok(/^9 out of 10/.test(await page.locator('.result-head h1').innerText()), 'words: scored on the first try (9 of 10)');
+  ok(/By group of words/.test(await page.locator('.groups').innerText()) && await page.locator('.groups .gbar').count() >= 1, 'words: results by group of words');
+  ok(await page.getByRole('button', { name: 'Practise the 1 word I missed' }).count() === 1, 'words: offers the missed word');
+  if (shots) await page.screenshot({ path: path.join(OUT, 'words-results.png'), fullPage: true });
+  const missedFirst = await page.evaluate(id => window.LT_APP.WORDS.find(w => w.id === id) && JSON.parse(localStorage.getItem('ltA1.qstats.v2'))[id].lastWrong, first.id);
+  ok(missedFirst === true, 'words: a word missed on the first try stays marked as missed');
+
+  // Choosing round: 4 different options, the answer among them.
+  await page.goto(URL + '#/words');
+  ok(/Words I keep missing \(1\)/.test(await page.locator('.hero').innerText()), 'words: "Words I keep missing" lists it');
+  await page.locator('.mode input[name="mode"][value="choose"]').check({ force: true });
+  await page.locator('#words-start').click();
+  await page.waitForSelector('.step');
+  ok(/Pasirinkite lietuvišką žodį/.test(await page.locator('.exhead').innerText()), 'words: choosing instruction');
+  let good = 0, n = 0;
+  while (await page.locator('.step').count() && n < 20) {
+    n++;
+    const li = page.locator('.step .item');
+    const q = await qData(page, await li.getAttribute('data-qid'));
+    const opts = await li.locator('.opt input').evaluateAll(xs => xs.map(x => x.value));
+    if (opts.length === 4 && new Set(opts).size === 4 && opts.includes(q.answer)) good++;
+    await answerItem(page, li, q, 'right');
+    await page.locator('#check').click();
+    await page.locator('#next').click();
+    await page.waitForFunction(() => !document.querySelector('.bar.fb'));
+  }
+  ok(good === n && n === 10, `words: ${good} of ${n} choice screens had 4 different options including the answer`);
+  ok(/^10 out of 10/.test(await page.locator('.result-head h1').innerText()), 'words: all right in the choosing round');
+
+  await page.goto(URL + '#/history');
+  ok(await page.locator('table.tbl.wide tbody tr', { hasText: 'Words:' }).count() === 2, 'words: rounds listed in History');
+  ok(!/Žodynas \(vocabulary\)\s+\d+%/.test(await page.locator('#lt-h').locator('..').innerText()), 'words: rounds stay out of the Žodynas / Gramatika reading');
+  ok(page.errors.length === 0, 'words: no console errors' + (page.errors.length ? ': ' + page.errors.slice(0, 3).join(' | ') : ''));
+  await page.context().close();
+
+  const phone = await newPage(browser, 390);
+  await phone.goto(URL + '#/words');
+  await phone.waitForSelector('#words-start');
+  let w = await phone.evaluate(() => document.documentElement.scrollWidth);
+  ok(w <= 390, `phone 390px: words page fits (${w}px)`);
+  await phone.locator('#words-start').click();
+  await phone.waitForSelector('.step');
+  w = await phone.evaluate(() => document.documentElement.scrollWidth);
+  ok(w <= 390, `phone 390px: word item fits (${w}px)`);
+  if (shots) await phone.screenshot({ path: path.join(OUT, 'phone-words.png') });
   await phone.context().close();
 }
 

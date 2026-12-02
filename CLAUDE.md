@@ -58,6 +58,7 @@ The user's teacher said the exam is similar to the workbook exercises: short num
 - Practise by area or topic (instant feedback).
 - Weak spots (items previously wrong).
 - Retry missed (missed items plus a few fresh ones from the same topics; misses repeat until right; score is first-try).
+- Word drill (added at the user's request): English cue, type or choose the Lithuanian, words from `data/vocab.js` grouped by theme (only course vocabulary). Misses repeat until right; first-try score; missed words come first next round. Kept out of the Žodynas/Gramatika readings.
 - Every wrong answer shows: the user's answer, the correct answer, a short explanation, and a link to the matching revision card (opens in a new tab during a test so state is not lost).
 
 ### 4. Group feedback on the results page

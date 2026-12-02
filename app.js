@@ -15,6 +15,10 @@
   const PAGE_MAX = { match: 2, order: 4 };   // items per page for loose questions (others: DEFAULT_PAGE_MAX)
   const DEFAULT_PAGE_MAX = 6;
   const HOME_TOPIC_MIN = 4;                  // a topic is listed under an area on Home once it has this many items there
+  const WORD_ROUNDS = [10, 20, 0];           // word drill round lengths (0 = every selected word)
+  const WORD_ROUND_DEFAULT = 20;
+  const WORD_OPTIONS = 4;                    // answers to choose from in a word drill (choosing mode)
+  const WORD_PAGE_MAX = 8;                   // words per exercise screen in a word drill
   const KEYS = { hist: 'ltA1.history.v2', stats: 'ltA1.qstats.v2', set: 'ltA1.settings.v2', sync: 'ltA1.sync.v2' };
 
   /* ---------- data ---------- */
@@ -33,6 +37,14 @@
   const areaTitle = id => (areaById[id] ? areaById[id].title : id);
   const groupName = id => (groupById[id] ? `${groupById[id].title} (${groupById[id].en})` : id);
   const areasOf = g => AREAS.filter(a => a.group === g);
+
+  const WORD_CATS = window.LT_VOCAB || [];
+  const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const WORDS = WORD_CATS.flatMap(c => c.words.map(([en, lt, note, topic]) =>
+    ({ id: `w-${c.id}-${slug(en)}`, cat: c.id, en, lt: [].concat(lt), note: note || '', topic: topic || c.topic })));
+  const catById = Object.fromEntries(WORD_CATS.map(c => [c.id, c]));
+  const wordById = Object.fromEntries(WORDS.map(w => [w.id, w]));
+  const catsLabel = ids => (ids.length === WORD_CATS.length ? 'all groups' : ids.length <= 2 ? ids.map(c => catById[c] ? catById[c].title : c).join(', ') : plural(ids.length, 'group'));
 
   const TYPE_INSTR = {
     mcq: ['Pasirinkite tinkamą atsakymą.', 'Choose the right answer.'],
@@ -408,6 +420,54 @@
     return pagesFromItems(missed.concat(extra));
   }
 
+  /* ---------- word drill: English cue, Lithuanian answer ---------- */
+  // Items are built when a round starts, so they follow the Typing / Choosing switch; the id stays the same either way.
+  function wordItem(w) {
+    const alt = w.lt.slice(1);
+    const why = `<b>${w.lt[0]}</b> = ${w.en}.` + (alt.length ? ` Also right: <i>${alt.join('</i>, <i>')}</i>.` : '') + (w.note ? ' ' + w.note : '');
+    const base = { id: w.id, word: true, cat: w.cat, q: w.en, topic: w.topic, group: 'zodynas', area: null, why };
+    let item;
+    if (settings.typeGaps) item = Object.assign(base, { type: 'fill', answers: w.lt });
+    else {
+      const taken = new Set(w.lt);
+      const others = [];
+      for (const x of shuffle(WORDS.filter(x => x.cat === w.cat && x.en !== w.en))) {
+        if (others.length >= WORD_OPTIONS - 1) break;
+        if (!x.lt.some(a => taken.has(a))) { others.push(x.lt[0]); x.lt.forEach(a => taken.add(a)); }
+      }
+      item = Object.assign(base, { type: 'mcq', answer: w.lt[0], options: [w.lt[0]].concat(others), ltOptions: true });
+    }
+    qById[item.id] = item;
+    return item;
+  }
+  const wordStat = w => stats[w.id];
+  const wordKnown = w => { const st = wordStat(w); return !!(st && st.correct && !st.lastWrong); };
+  const wordsMissed = () => WORDS.filter(w => { const st = wordStat(w); return st && st.lastWrong; });
+  // Words you got wrong last time come first, then new ones, then the ones you know least well.
+  function pickWords(cats, size) {
+    const k = w => {
+      const st = wordStat(w);
+      const base = !st ? 1 : st.lastWrong ? 0 : 2 + st.correct / st.seen + st.seen * 0.1;
+      return base + Math.random() * 0.9;
+    };
+    const pool = WORDS.filter(w => cats.includes(w.cat)).map(w => ({ w, k: k(w) })).sort((a, b) => a.k - b.k).map(x => x.w);
+    return size ? pool.slice(0, size) : pool;
+  }
+  function wordPages(words) {
+    const [instr, gloss] = settings.typeGaps
+      ? ['Parašykite lietuviškai.', 'Write the word in Lithuanian.']
+      : ['Pasirinkite lietuvišką žodį.', 'Choose the Lithuanian word.'];
+    const byCat = new Map();
+    words.forEach(w => { if (!byCat.has(w.cat)) byCat.set(w.cat, []); byCat.get(w.cat).push(wordItem(w)); });
+    const pages = [];
+    for (const [cat, items] of byCat) chunk(shuffle(items), WORD_PAGE_MAX).forEach(c => pages.push({ src: null, cat, instr, gloss, text: null, bank: null, items: c }));
+    return shuffle(pages);
+  }
+  function startWords(words, title, cats) {
+    if (!words.length) { announce('Pick at least one group of words.'); return; }
+    startSession('words', wordPages(words), title, { cats: cats || [...new Set(words.map(w => w.cat))] });
+  }
+
   /* ---------- session ---------- */
   // With "type the answer" on, a choice item with a gap becomes a typed item (same id, so stats carry over).
   const typeable = q => (q.type === 'choose' || q.type === 'mcq') && !q.noType && q.q && q.q.includes('___');
@@ -443,6 +503,8 @@
     go('#/test');
   }
   // Changing the hash fires hashchange, which renders; only render directly when the hash is already there.
+  // Retry and word rounds bring a missed item back until it is right; the score is the first try.
+  const repeatsMisses = s => s.mode === 'retry' || s.mode === 'words';
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 
   function tally(items, okFn) {
@@ -474,6 +536,13 @@
       total, correct, pct: pct(correct, total), secs: Math.round((Date.now() - s.started) / 1000),
       missed: s.uniq.filter(q => !s.first[q.id]).map(q => q.id)
     }, t);
+    if (s.mode === 'words') {
+      // A word round is recall only, so it stays out of the Žodynas / Gramatika and area readings.
+      entry.byGroup = {}; entry.byArea = {};
+      entry.byCat = {};
+      s.uniq.forEach(q => { const c = entry.byCat[q.cat] || (entry.byCat[q.cat] = [0, 0]); c[1]++; if (s.first[q.id]) c[0]++; });
+      entry.cats = s.meta.cats;
+    }
     history.push(entry);
     saveAll();
     queueSync();
@@ -509,6 +578,16 @@
         h('span', { class: 'gbar-l' }, h('span', { class: 'gdot', 'aria-hidden': 'true' }), groupName(g.id)),
         h('div', { class: 'gbar-track', role: 'img', 'aria-label': `${groupById[g.id].title}: ${v[0]} of ${v[1]}, ${p} percent` }, h('span', { style: `width:${p}%` })),
         h('span', { class: 'gbar-n' }, h('strong', null, p + '%'), ` ${v[0]} of ${v[1]}`));
+    }));
+  }
+
+  function catBars(byCat) {
+    return h('div', { class: 'gbars' }, Object.entries(byCat).filter(([c]) => catById[c]).map(([c, v]) => {
+      const p = pct(v[0], v[1]);
+      return h('div', { class: 'gbar ' + band(p) },
+        h('span', { class: 'gbar-l' }, catById[c].title),
+        h('span', { class: 'gbar-n' }, h('strong', null, p + '%'), ` ${v[0]} of ${v[1]}`),
+        h('div', { class: 'gbar-track', role: 'img', 'aria-label': `${catById[c].title}: ${v[0]} of ${v[1]}, ${p} percent` }, h('span', { style: `width:${p}%` })));
     }));
   }
 
@@ -577,6 +656,7 @@
     if (name === 'results' && session && session.done) return viewResults();
     if (name === 'revise') { mark('revise'); return arg ? viewCard(decodeURIComponent(arg)) : viewReviseIndex(); }
     if (name === 'history') { mark('history'); return viewHistory(); }
+    if (name === 'words') { mark('words'); return viewWords(); }
     if (name === 'account') { mark('account'); return viewAccount(); }
     mark('home');
     return viewHome();
@@ -613,6 +693,13 @@
       later.length > 0 && h('section', { class: 'plan home-sec', 'aria-labelledby': 'plan-h' },
         h('h2', { id: 'plan-h' }, 'Up next'),
         h('ul', { class: 'plan-list' }, later.map(planRow))),
+      h('section', { class: 'home-sec', 'aria-labelledby': 'words-h' },
+        h('h2', { id: 'words-h' }, 'Learn the words'),
+        h('ul', { class: 'plan-list words-row' }, planRow({
+          title: 'Word drill: English → Lietuvių',
+          sub: `Family, food, places, feelings and more · ${WORDS.length} words`,
+          start: () => go('#/words')
+        }))),
       h('section', { class: 'browse home-sec', 'aria-labelledby': 'browse-h' },
         h('div', { class: 'sec-head' },
           h('h2', { id: 'browse-h' }, 'Practise by topic'),
@@ -660,15 +747,15 @@
       answerMode());
   }
 
-  function answerMode() {
+  function answerMode(legend) {
     const set = on => () => {
       if (settings.typeGaps === on) return;
       settings.typeGaps = on; saveSettings();
-      document.querySelectorAll('.mode input').forEach(i => { i.checked = (i.value === 'type') === on; });
+      document.querySelectorAll('.mode input[name="mode"]').forEach(i => { i.checked = (i.value === 'type') === on; });
       announce(on ? 'You will type the answers.' : 'You will choose the answers.');
     };
     return h('fieldset', { class: 'mode' },
-      h('legend', null, 'Fill the gaps by'),
+      h('legend', null, legend || 'Fill the gaps by'),
       h('div', { class: 'seg' },
         h('label', null, h('input', { type: 'radio', name: 'mode', value: 'type', checked: settings.typeGaps ? true : null, onchange: set(true) }), h('span', null, 'Typing')),
         h('label', null, h('input', { type: 'radio', name: 'mode', value: 'choose', checked: settings.typeGaps ? null : true, onchange: set(false) }), h('span', null, 'Choosing'))));
@@ -731,6 +818,65 @@
             h('div', { class: 'chips' }, topics.map(t =>
               h('button', { class: 'chip-btn', type: 'button', 'aria-label': `Practise ${topicTitle(t)} (${a.title})`, onclick: () => startSession('topic', pickTopic(t, a.id), `Topic: ${topicTitle(t)} · ${a.title}`) }, topicTitle(t))))));
       })));
+  }
+
+  /* ---------- Words: pick the groups for a word drill ---------- */
+  const wordRound = () => (WORD_ROUNDS.includes(settings.wordRound) ? settings.wordRound : WORD_ROUND_DEFAULT);
+  const wordCats = () => (Array.isArray(settings.wordCats) ? settings.wordCats.filter(c => catById[c]) : WORD_CATS.map(c => c.id));
+
+  function viewWords() {
+    const picked = new Set(wordCats());
+    const missed = wordsMissed();
+    const boxes = [];
+    const count = () => sum(WORD_CATS.filter(c => picked.has(c.id)).map(c => c.words.length));
+    const startBtn = h('button', { class: 'btn primary big', type: 'button', id: 'words-start', onclick: () => {
+      const cats = WORD_CATS.map(c => c.id).filter(c => picked.has(c));
+      startWords(pickWords(cats, wordRound()), 'Words: ' + catsLabel(cats), cats);
+    } });
+    const refresh = () => {
+      const n = count(), size = wordRound();
+      startBtn.disabled = n === 0;
+      startBtn.textContent = n === 0 ? 'Pick at least one group' : `Start: ${size && size < n ? size : n} words`;
+    };
+    const save = () => { settings.wordCats = WORD_CATS.map(c => c.id).filter(c => picked.has(c)); saveSettings(); refresh(); };
+    const setAll = on => { WORD_CATS.forEach(c => (on ? picked.add(c.id) : picked.delete(c.id))); boxes.forEach(b => { b.checked = on; }); save(); };
+
+    const cats = h('ul', { class: 'cats' }, WORD_CATS.map(c => {
+      const known = WORDS.filter(w => w.cat === c.id && wordKnown(w)).length;
+      const box = h('input', { type: 'checkbox', checked: picked.has(c.id) ? true : null, onchange: e => { if (e.target.checked) picked.add(c.id); else picked.delete(c.id); save(); } });
+      boxes.push(box);
+      const p = pct(known, c.words.length);
+      return h('li', null, h('label', { class: 'cat' }, box,
+        h('span', { class: 'cat-main' },
+          h('span', { class: 'cat-t' }, c.title),
+          h('span', { class: 'topic-sub' }, known ? `${known} of ${c.words.length} words known` : `${c.words.length} words`),
+          known > 0 && h('span', { class: 'meter thin ' + band(p), 'aria-hidden': 'true' }, h('span', { style: `width:${p}%` })))));
+    }));
+
+    const round = h('fieldset', { class: 'mode' },
+      h('legend', null, 'Words per round'),
+      h('div', { class: 'seg' }, WORD_ROUNDS.map(n => h('label', null,
+        h('input', { type: 'radio', name: 'wround', value: String(n), checked: wordRound() === n ? true : null, onchange: () => { settings.wordRound = n; saveSettings(); refresh(); } }),
+        h('span', null, n ? String(n) : 'All')))));
+
+    refresh();
+    mount(
+      h('section', { class: 'hero words-hero', 'aria-labelledby': 'hero-h' },
+        h('p', { class: 'eyebrow' }, 'Žodynas · word drill'),
+        h('h1', { id: 'hero-h', tabindex: '-1' }, 'Learn the words'),
+        h('p', { class: 'hero-text' }, `You see the English and give the Lithuanian. Words you miss come back until you get them right, and next time the ones you missed come first. ${WORDS.length} words from your course.`),
+        h('div', { class: 'cta-row' }, startBtn,
+          missed.length > 0 && h('button', { class: 'btn', type: 'button', onclick: () => startWords(wordRound() ? missed.slice(0, wordRound()) : missed, 'Words: the ones I missed') }, `Words I keep missing (${missed.length})`)),
+        answerMode('Answer by'),
+        round),
+      h('section', { class: 'home-sec', 'aria-labelledby': 'cats-h' },
+        h('div', { class: 'sec-head' },
+          h('h2', { id: 'cats-h' }, 'Which words?'),
+          h('p', { class: 'fine' },
+            h('button', { class: 'linkish', type: 'button', onclick: () => setAll(true) }, 'Select all'), ' · ',
+            h('button', { class: 'linkish', type: 'button', onclick: () => setAll(false) }, 'Clear'))),
+        cats)
+    );
   }
 
   /* ---------- Revise ---------- */
@@ -810,7 +956,7 @@
       if (resp === o) inp.checked = true;
       inputs.push(inp);
       inp.addEventListener('change', showBlank);
-      return h('label', { class: 'opt', lang: q.type === 'mcq' ? null : 'lt' }, inp,
+      return h('label', { class: 'opt', lang: q.type === 'mcq' && !q.ltOptions ? null : 'lt' }, inp,
         i < 9 && h('span', { class: 'k', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'ot' }, o));
     }));
     showBlank();
@@ -996,13 +1142,13 @@
       checked = true;
       const r = w.get(), res = check(q, r);
       if (!(q.id in s.first)) { s.first[q.id] = res.ok; s.firstResp[q.id] = r; recordFirst(q, res.ok); }
-      else recordLater(q, res.ok);
+      else if (s.mode !== 'words') recordLater(q, res.ok);   // a missed word stays first in line for the next round
       s.right[q.id] = res.ok;
       s.answers[q.id] = { response: r };
       saveAll();
       w.lock(res);
       if (keys) keys.remove();
-      const again = s.mode === 'retry' && !res.ok;
+      const again = repeatsMisses(s) && !res.ok;
       if (again) s.steps.push(Object.assign({}, st));
       const last = s.idx + 1 >= s.steps.length;
       bar.className = 'bar fb ' + (res.ok ? 'ok' : 'bad');
@@ -1023,11 +1169,11 @@
     };
 
     const answeredCount = s.uniq.filter(x => s.answers[x.id]).length;
-    const left = s.mode === 'retry' ? s.uniq.filter(x => !s.right[x.id]).length : 0;
-    const progressPct = s.mode === 'retry'
+    const left = repeatsMisses(s) ? s.uniq.filter(x => !s.right[x.id]).length : 0;
+    const progressPct = repeatsMisses(s)
       ? Math.round(100 * (1 - left / Math.max(1, s.uniq.length)))
       : Math.round(100 * s.idx / total);
-    const counter = s.mode === 'retry' ? `${left} to go` : `${s.idx + 1} / ${total}`;
+    const counter = repeatsMisses(s) ? `${left} to go` : `${s.idx + 1} / ${total}`;
     const quit = () => { if (leaveGuard({ preventDefault() {} })) location.hash = '#/'; };
 
     const overview = mock && h('details', { class: 'overview', open: s.ovOpen ? true : null, ontoggle: e => { s.ovOpen = e.target.open; } },
@@ -1048,7 +1194,7 @@
     const exHead = h('div', { class: 'exhead' },
       h('p', { class: 'ex-no' },
         h('span', { class: 'ex-tag', lang: 'lt' }, `${exNo} pratimas`),
-        h('span', { class: 'ex-of' }, ` Exercise ${exNo} of ${s.pages.length}` + (mock ? '' : ` · ${groupById[q.group].title} · ${areaTitle(q.area)}`))),
+        h('span', { class: 'ex-of' }, ` Exercise ${exNo} of ${s.pages.length}` + (mock ? '' : ` · ${groupById[q.group].title} · ${q.word ? catById[q.cat].title : areaTitle(q.area)}`))),
       h('h1', { class: 'ex-h', id: 'ex-h', tabindex: '-1', lang: 'lt' }, page.instr),
       h('p', { class: 'gloss' }, page.gloss),
       st.n > 1 && h('p', { class: 'ex-same' },
@@ -1122,6 +1268,7 @@
     const headline = r.pct >= 85 ? 'Strong result.' : r.pct >= 70 ? 'Solid, with a few gaps to close.' : r.pct >= 50 ? 'Getting there. Revise the topics below, then try again.' : 'Start with the topics below, then retry the items you missed.';
     const missed = r.missed.map(id => qById[id]).filter(Boolean);
     const reading = groupReading(r.byGroup, r.byArea);
+    const words = r.mode === 'words';
 
     mount(
       h('section', { class: 'result-head' },
@@ -1130,23 +1277,32 @@
           h('h1', { tabindex: '-1' }, `${r.correct} out of ${r.total}`),
           h('p', { class: 'lede' }, headline),
           compare && h('p', { class: 'fine' }, compare),
-          h('p', { class: 'fine' }, `${r.label} · ${fmtTime(r.secs)}${s.mode === 'retry' ? ' · scored on your first try at each item' : ''}`))),
-      h('section', { class: 'card groups', 'aria-labelledby': 'grp-h' },
-        h('h2', { id: 'grp-h' }, 'Žodynas and Gramatika'),
-        groupBars(r.byGroup),
-        verdict(reading, { missed: r.missed })),
-      h('div', { class: 'cta-row' },
-        missed.length > 0 && h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('retry', pickRetry(r), 'Retry: missed items') }, 'Practise the items I missed'),
-        h('button', { class: 'btn', type: 'button', onclick: () => { session = null; location.hash = '#/'; } }, r.mode === 'mock' ? 'See your practice plan' : 'Back to home')),
+          h('p', { class: 'fine' }, `${r.label} · ${fmtTime(r.secs)}${repeatsMisses(s) ? ' · scored on your first try at each item' : ''}`))),
+      words
+        ? h('section', { class: 'card groups', 'aria-labelledby': 'grp-h' },
+          h('h2', { id: 'grp-h' }, 'By group of words'),
+          catBars(r.byCat || {}))
+        : h('section', { class: 'card groups', 'aria-labelledby': 'grp-h' },
+          h('h2', { id: 'grp-h' }, 'Žodynas and Gramatika'),
+          groupBars(r.byGroup),
+          verdict(reading, { missed: r.missed })),
+      words
+        ? h('div', { class: 'cta-row' },
+          missed.length > 0 && h('button', { class: 'btn primary', type: 'button', onclick: () => startWords(missed.map(q => wordById[q.id]).filter(Boolean), 'Words: the ones I missed') }, `Practise the ${plural(missed.length, 'word')} I missed`),
+          h('button', { class: missed.length ? 'btn' : 'btn primary', type: 'button', onclick: () => startWords(pickWords(r.cats || [], wordRound()), 'Words: ' + catsLabel(r.cats || [])) }, 'New round, same words'),
+          h('a', { class: 'btn ghost', href: '#/words', onclick: () => { session = null; } }, 'Choose other words'))
+        : h('div', { class: 'cta-row' },
+          missed.length > 0 && h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('retry', pickRetry(r), 'Retry: missed items') }, 'Practise the items I missed'),
+          h('button', { class: 'btn', type: 'button', onclick: () => { session = null; location.hash = '#/'; } }, r.mode === 'mock' ? 'See your practice plan' : 'Back to home')),
       weakTopics.length > 0 && h('section', null,
         h('h2', null, 'Topics to revise'),
         h('ul', { class: 'topics' }, weakTopics.map(([t, v]) => h('li', { class: 'topic' },
           h('div', { class: 'topic-main' }, h('span', { class: 'topic-name' }, topicTitle(t)), h('span', { class: 'topic-sub' }, `${v[0]} of ${v[1]} right`)),
           h('div', { class: 'meter-wrap' }, h('div', { class: 'meter ' + band(pct(v[0], v[1])), role: 'img', 'aria-label': `${pct(v[0], v[1])}%` }, h('span', { style: `width:${pct(v[0], v[1])}%` }))),
           h('div', { class: 'topic-actions' }, h('a', { class: 'btn small', href: '#/revise/' + t }, 'Revise')))))),
-      missed.length === 0 && h('p', { class: 'lede' }, 'No mistakes this time. Try a mock test again later to keep it fresh.'),
+      missed.length === 0 && h('p', { class: 'lede' }, words ? 'Every word right on the first try.' : 'No mistakes this time. Try a mock test again later to keep it fresh.'),
       missed.length > 0 && h('section', null,
-        h('h2', null, `Your mistakes (${missed.length})`),
+        h('h2', null, words ? `Words you missed (${missed.length})` : `Your mistakes (${missed.length})`),
         missed.map((q, i) => reviewItem(q, s.firstResp[q.id], missed.length <= 6 || i === 0)))
     );
   }
@@ -1408,7 +1564,7 @@
     window.addEventListener('beforeunload', ev => { if (session && !session.done) { ev.preventDefault(); ev.returnValue = ''; } });
     route();
   }
-  window.LT_APP = { groupReading, check, mergeData, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
+  window.LT_APP = { groupReading, check, mergeData, item: id => qById[id], WORDS, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
   boot();
   startSync();
 })();

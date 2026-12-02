@@ -21,6 +21,7 @@ Every round shows one item per screen, with its exercise instruction on top. Num
 - **Practise an area or topic**: "Check" marks the item straight away. The bottom panel shows the right answer, your answer, why, and a link to the revision card.
 - **Weak spots**: items you got wrong before.
 - **Retry missed** (from the results page): your missed items plus a few fresh ones from the same topics. Missed items come back until you get them right. The score counts first tries only.
+- **Word drill** (Words in the menu): you see the English and type or choose the Lithuanian, following the Typing / Choosing switch. Pick any of the word groups (family, people, food, market, places, feelings, describing words, time, phrases, verbs, nationalities, numbers) and a round of 10, 20 or all words. Missed words come back until right, are scored on the first try, and come first next round. Word rounds appear in History but stay out of the Žodynas / Gramatika reading.
 - **Results**: overall score, Žodynas and Gramatika side by side, which side is weaker (or "balanced"), the lowest area in the weaker side, and every mistake with your answer, the right answer, the reason, and a link to its revision card.
 - **History**: a chart (overall, Žodynas and Gramatika lines for mock tests; hollow points for practice rounds), a table of attempts, a long-term reading of where you are weaker across all attempts, and export/import.
 
@@ -133,9 +134,21 @@ x('days', 'Match …', [['pirmadienis', 'Monday'], ['antradienis', 'Tuesday']], 
 
 The first argument is the topic id. Changing a loose question's wording gives it a new id, so its old stats are forgotten.
 
+## Adding words to the word drill
+
+Words live in `data/vocab.js`, one group per block and one line per word:
+
+```js
+['sister', 'sesuo', 'Irregular: <i>sesers</i> (ko?), <i>seserį</i> (ką?).'],   // English, Lithuanian, note
+['grandmother', ['senelė', 'močiutė']],                                       // several accepted answers (the first is shown)
+['to go (on foot)', 'eiti', 'aš einu, tu eini, jis eina.', 'motion'],         // last value: revision card, if not the group's
+```
+
+The English cue must be unique within its group, because it makes the word's id (and its stats). Wrong options in choosing mode come from the same group, so keep at least 4 words per group.
+
 ## Settings in `app.js`
 
-These constants sit at the top of `app.js`: `MOCK_ITEMS` (40), `MOCK_EXERCISES` (8), `MOCK_GRAMMAR_SHARE` (0.6), `MOCK_FRESH_POOL` (2: a mock only uses items you have not seen while enough are left), `WEAKER_GAP` (10 points: a smaller gap between the groups counts as "balanced"), and the sizes of practice rounds.
+These constants sit at the top of `app.js`: `MOCK_ITEMS` (40), `MOCK_EXERCISES` (8), `MOCK_GRAMMAR_SHARE` (0.6), `MOCK_FRESH_POOL` (2: a mock only uses items you have not seen while enough are left), `WEAKER_GAP` (10 points: a smaller gap between the groups counts as "balanced"), the sizes of practice rounds, and the word drill settings (`WORD_ROUNDS`, `WORD_OPTIONS`, `WORD_PAGE_MAX`).
 
 ## Checking your changes
 

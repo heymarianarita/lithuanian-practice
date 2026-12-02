@@ -625,3 +625,17 @@ h3 { color: var(--ink); }
 .banner { border: 2.5px solid var(--edge); box-shadow: var(--pop); }
 .opts .opt.is-right .k { background: var(--right-dark); color: #fff; }
 .opts .opt.is-wrong .k { background: var(--wrong-ink); color: #fff; }
+
+/* ---------- word drill ---------- */
+.words-hero .mode + .mode { margin-top: .8rem; padding-top: 0; border-top: 0; }
+.cats { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.cat { display: flex; align-items: flex-start; gap: .75rem; height: 100%; padding: .85rem 1rem; background: var(--card); border: 2.5px solid var(--edge); border-radius: 14px; box-shadow: var(--pop); cursor: pointer; }
+.cat:hover { background: var(--soft); }
+.cat:has(input:checked) { background: var(--vocab-bg); box-shadow: 3px 3px 0 var(--vocab); }
+.cat input { flex: none; width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--ink); }
+.cat:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cat-main { display: flex; flex-direction: column; gap: .15rem; min-width: 0; flex: 1; }
+.cat-t { font-weight: 800; }
+.cat .meter.thin { margin-top: .35rem; display: block; }
+.linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.words-row { margin-bottom: 0; }

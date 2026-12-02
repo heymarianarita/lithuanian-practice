@@ -71,7 +71,32 @@ EX.forEach(e => { if (perArea[e.area]) perArea[e.area].ex++; });
 Q.forEach(q => { if (perArea[q.area]) perArea[q.area].items++; });
 for (const a of AREAS) if (perArea[a.id].ex < MIN_EXERCISES) errors.push(`area ${a.id}: only ${perArea[a.id].ex} exercises (need ${MIN_EXERCISES})`);
 
+// Word drill (data/vocab.js)
+const VOCAB = W.LT_VOCAB || [];
+const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const wordIds = new Set(), catIds = new Set();
+let wordCount = 0;
+for (const c of VOCAB) {
+  if (catIds.has(c.id)) errors.push(`vocab ${c.id}: duplicate group id`); catIds.add(c.id);
+  if (!c.title || !topicIds.has(c.topic)) errors.push(`vocab ${c.id}: needs a title and a known topic`);
+  if (!Array.isArray(c.words) || c.words.length < 4) errors.push(`vocab ${c.id}: needs at least 4 words (so there are wrong options to choose from)`);
+  for (const w of c.words || []) {
+    wordCount++;
+    const [en, lt, note, topic] = w;
+    const id = `w-${c.id}-${slug(String(en))}`;
+    const where = `vocab ${c.id} "${en}"`;
+    if (!en || !String(en).trim()) errors.push(`${where}: missing English cue`);
+    if (wordIds.has(id)) errors.push(`${where}: duplicate English cue in this group`); wordIds.add(id);
+    const lts = [].concat(lt);
+    if (!lts.length || lts.some(x => typeof x !== 'string' || !x.trim() || x !== x.trim() || /\s{2}/.test(x))) errors.push(`${where}: bad Lithuanian answer(s)`);
+    if (new Set(lts).size !== lts.length) errors.push(`${where}: repeated answer`);
+    if (topic && !topicIds.has(topic)) errors.push(`${where}: unknown topic "${topic}"`);
+    if (w.length > 4 || (note != null && typeof note !== 'string')) errors.push(`${where}: expected [en, lt, note?, topic?]`);
+  }
+}
+
 const loose = Q.filter(q => !q.ex).length;
+console.log(`Word drill: ${wordCount} words in ${VOCAB.length} groups.`);
 console.log(`Loaded ${dataFiles.length} data files: ${Q.length} items (${loose} loose, ${Q.length - loose} in ${EX.length} exercises), ${TOPICS.length} topics.`);
 for (const g of GROUPS) {
   const n = Q.filter(q => q.group === g.id).length;
