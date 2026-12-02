@@ -73,7 +73,7 @@
       } else if (type === 'mcq' || type === 'choose' || type === 'odd') {
         o.q = it.q || ''; o.answer = it.a; o.options = [it.a].concat(it.opts || []);
       } else if (type === 'tf') {
-        o.q = it.q; o.answer = it.a ? TRUE : FALSE; o.options = [TRUE, FALSE]; o.fixedOrder = true;
+        o.q = it.q; o.answer = it.a ? TRUE : FALSE; o.options = [TRUE, FALSE]; o.fixedOrder = true; o.fixedOpts = true;
       } else if (type === 'pair') {
         o.q = it.l; o.answer = it.r;
       } else if (type === 'fill' || type === 'clue') {

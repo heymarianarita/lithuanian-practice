@@ -298,25 +298,30 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 4. Odd one out: **laimingas** (the others: vedęs, ištekėjusi, išsiskyręs)
    - Why: Vedęs, ištekėjusi and išsiskyręs describe marital status. **Laimingas** = happy.
 
-#### z-cls-1: Perskaitykite tekstą ir įrašykite praleistus žodžius.
+#### z-cls-1: Perskaitykite tekstą ir pasirinkite tinkamą žodį.
 
-*Agnė’s family. Write the missing words from the box (one is not needed).*
-
-Word bank: vyras, dirba, sūnų, mažas, universitete, močiutė, pietauja, gyvena
+*Agnė’s family. Choose the missing word (when typing, the English is given).*
 
 1. Agnė ir jos **vyras** Darius gyvena Kaune.
+   - Wrong options: sūnus, brolis
    - Why: **Vyras** = husband: *jos vyras Darius*.
 2. Darius **dirba** banke.
+   - Wrong options: valgo, geria
    - Why: **Dirba** banke = works at a bank.
 3. Jie turi **sūnų**, jo vardas Matas.
+   - Wrong options: dukterį, vyrą
    - Why: *Turėti* + accusative: sūnus → **sūnų**.
 4. Matas dar yra **mažas** berniukas.
+   - Wrong options: senas, aukšta
    - Why: **Mažas** berniukas = a little boy.
 5. Agnė dirba **universitete**.
+   - Wrong options: universitetas, universitetą
    - Why: Where → locative: **universitete** (at the university).
 6. Agnės **močiutė** gyvena arti.
+   - Wrong options: senelis, dėdė
    - Why: **Močiutė** = grandmother (also *senelė*).
 7. Sekmadienį visa šeima **pietauja** pas močiutę.
+   - Wrong options: dirba, studijuoja
    - Why: **Pietauja** = has lunch / dinner.
 
 #### z-cls-2: Perskaitykite tekstą. Teisingas ar neteisingas?
@@ -336,23 +341,27 @@ Word bank: vyras, dirba, sūnų, mažas, universitete, močiutė, pietauja, gyve
 5. Sekmadienį šeima pietauja pas močiutę. → **Teisingas**
    - Why: *Sekmadienį visa šeima pietauja pas močiutę.*
 
-#### z-cls-3: Perskaitykite pokalbį ir įrašykite praleistus žodžius.
+#### z-cls-3: Perskaitykite pokalbį ir pasirinkite tinkamą žodį.
 
-*Rūta and Gintaras look at a family photo. Write the missing words from the box.*
-
-Word bank: tėtis, vardas, sesuo, studentė, močiutė, mažas
+*Rūta and Gintaras look at a family photo. Choose the missing word (when typing, the English is given).*
 
 1. Rūta: Gintarai, kas yra šis vyras? — Gintaras: Čia mano **tėtis**.
-   - Why: A man in a family photo, from the box → **tėtis** (dad).
+   - Wrong options: mama, sesuo
+   - Why: A man in the photo → **tėtis** (dad).
 2. Rūta: Koks yra tavo tėčio **vardas**? — Gintaras: Algis.
+   - Wrong options: šeima, namas
    - Why: *Koks yra … **vardas**?* = What is … name?
 3. Rūta: O kas yra ši jauna mergina? — Gintaras: Čia mano **sesuo** Ieva.
+   - Wrong options: brolis, senelis
    - Why: A young woman in his family → **sesuo** (sister).
 4. Rūta: Ar Ieva dirba? — Gintaras: Ne, ji yra **studentė**.
+   - Wrong options: studentas, dėstytojas
    - Why: She does not work: she is a **studentė** (a woman student).
 5. Rūta: O kas yra ši sena moteris? — Gintaras: Čia mano **močiutė**.
+   - Wrong options: pusseserė, anūkė
    - Why: An old woman → **močiutė** (grandmother).
 6. Rūta: O šis berniukas? — Gintaras: Čia aš. Čia aš dar labai **mažas**.
+   - Wrong options: maža, senas
    - Why: **Mažas** = little: *čia aš dar labai mažas*.
 
 ### Žodynas (vocabulary): Describing words
@@ -962,27 +971,33 @@ Word bank: tėtis, vardas, sesuo, studentė, močiutė, mažas
    - Wrong options: knygos
    - Why: A book cannot be divided, so no "some" genitive: accusative **knygą**.
 
-#### g-cas-7: Įrašykite tinkamą žodį.
+#### g-cas-7: Pasirinkite tinkamą žodį.
 
-*Write the right word from the box. The case of the next word tells you which one fits.*
-
-Word bank: iš, į, pas, prie, be, po, prieš, namo
+*Choose the right word. The case of the next word tells you which one fits.*
 
 1. Aš esu **iš** Lietuvos.
+   - Wrong options: į, pas
    - Why: **Iš** (from) + genitive: *iš Lietuvos*.
 2. Rytoj aš einu **pas** gydytoją.
+   - Wrong options: į, prie
    - Why: Going to a **person** → **pas** + accusative: *pas gydytoją*. *Į* is for places.
 3. Šeštadienį mes važiuojame **į** Palangą.
+   - Wrong options: pas, iš
    - Why: Going to a **place** → **į** + accusative: *į Palangą*.
 4. Bankas yra **prie** universiteto.
+   - Wrong options: į, pas
    - Why: **Prie** (at, next to) + genitive: *prie universiteto*.
 5. Aš geriu kavą **be** pieno.
+   - Wrong options: po, į
    - Why: **Be** (without) + genitive: *be pieno*.
 6. Aš dirbu **po** pietų.
+   - Wrong options: prieš, į
    - Why: **Po** (after) + genitive: *po pietų* = after lunch, p.m.
 7. Mes susitinkame devintą valandą **prieš** pietus.
+   - Wrong options: po, be
    - Why: **Prieš** (before) + accusative: *prieš pietus* = a.m. Compare *po pietų*, with the genitive.
 8. Vakare aš einu **namo**.
+   - Wrong options: į, pas
    - Why: Going home is **namo**, with no preposition (not *į namą*).
 
 #### g-cas-8: Parašykite tinkamą formą. Kur?
@@ -1458,27 +1473,33 @@ Word bank: iš, į, pas, prie, be, po, prieš, namo
 5. Rūta ir tu esate studentės. → **Jūs** esate studentės.
    - Why: "You" plural → **jūs** (verb: esate).
 
-#### g-cls-11: Įrašykite tinkamą klausiamąjį žodį.
+#### g-cls-11: Pasirinkite tinkamą klausiamąjį žodį.
 
-*Write the question word from the box. The answer tells you which one.*
-
-Word bank: Ar, Iš kur, Kada, Kas, Kelintą, Kokia, Koks, Kur
+*Choose the question word. The answer tells you which one.*
 
 1. **Kur** tu dirbi? — Aš dirbu banke.
+   - Wrong options: Kada, Kas
    - Why: The answer is a place (banke) → **Kur?**
 2. **Iš kur** yra tavo sesuo? — Ji yra iš Kauno.
+   - Wrong options: Kur, Kas
    - Why: The answer has *iš* + genitive → **Iš kur?**
 3. **Kelintą** valandą pietaujame? — Pietaujame pirmą valandą.
+   - Wrong options: Kada, Kokia
    - Why: At what hour → **Kelintą valandą?**
 4. **Kada** jūs atostogaujate? — Atostogaujame vasarą.
+   - Wrong options: Kur, Kelintą
    - Why: The answer is a time (vasarą) → **Kada?**
 5. **Koks** tavo vardas? — Mano vardas Rūta.
+   - Wrong options: Kokia, Kas
    - Why: *Vardas* is masculine → **Koks?**
 6. **Kokia** yra tavo mama? — Ji yra labai draugiška.
+   - Wrong options: Koks, Kas
    - Why: Asking what someone is like; mama is feminine → **Kokia?**
 7. **Kas** dirba kavinėje? — Lina dirba kavinėje.
+   - Wrong options: Kur, Ar
    - Why: The answer is a person → **Kas?**
 8. **Ar** tu mėgsti žuvį? — Ne, nemėgstu.
+   - Wrong options: Kas, Kada
    - Why: A yes / no question starts with **Ar**.
 
 ### Gramatika (grammar): Sentence building

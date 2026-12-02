@@ -161,18 +161,17 @@
 
   /* ---------- Gramatika: questions and sentence building ---------- */
   ex({
-    id: 'g-cls-11', group: G, area: 'pronouns', topic: 'questions', type: 'fill',
-    instr: 'Įrašykite tinkamą klausiamąjį žodį.', gloss: 'Write the question word from the box. The answer tells you which one.',
-    bank: ['Ar', 'Iš kur', 'Kada', 'Kas', 'Kelintą', 'Kokia', 'Koks', 'Kur'],
+    id: 'g-cls-11', group: G, area: 'pronouns', topic: 'questions', type: 'choose', noType: true,
+    instr: 'Pasirinkite tinkamą klausiamąjį žodį.', gloss: 'Choose the question word. The answer tells you which one.',
     items: [
-      { q: '___ tu dirbi? — Aš dirbu banke.', a: 'Kur', why: `The answer is a place (banke) → <b>Kur?</b>` },
-      { q: '___ yra tavo sesuo? — Ji yra iš Kauno.', a: 'Iš kur', why: `The answer has <i>iš</i> + genitive → <b>Iš kur?</b>` },
-      { q: '___ valandą pietaujame? — Pietaujame pirmą valandą.', a: 'Kelintą', why: `At what hour → <b>Kelintą valandą?</b>` },
-      { q: '___ jūs atostogaujate? — Atostogaujame vasarą.', a: 'Kada', why: `The answer is a time (vasarą) → <b>Kada?</b>` },
-      { q: '___ tavo vardas? — Mano vardas Rūta.', a: 'Koks', why: `<i>Vardas</i> is masculine → <b>Koks?</b>` },
-      { q: '___ yra tavo mama? — Ji yra labai draugiška.', a: 'Kokia', why: `Asking what someone is like; mama is feminine → <b>Kokia?</b>` },
-      { q: '___ dirba kavinėje? — Lina dirba kavinėje.', a: 'Kas', why: `The answer is a person → <b>Kas?</b>` },
-      { q: '___ tu mėgsti žuvį? — Ne, nemėgstu.', a: 'Ar', why: `A yes / no question starts with <b>Ar</b>.` }
+      { q: '___ tu dirbi? — Aš dirbu banke.', a: 'Kur', opts: ['Kada', 'Kas'], why: `The answer is a place (banke) → <b>Kur?</b>` },
+      { q: '___ yra tavo sesuo? — Ji yra iš Kauno.', a: 'Iš kur', opts: ['Kur', 'Kas'], why: `The answer has <i>iš</i> + genitive → <b>Iš kur?</b>` },
+      { q: '___ valandą pietaujame? — Pietaujame pirmą valandą.', a: 'Kelintą', opts: ['Kada', 'Kokia'], why: `At what hour → <b>Kelintą valandą?</b>` },
+      { q: '___ jūs atostogaujate? — Atostogaujame vasarą.', a: 'Kada', opts: ['Kur', 'Kelintą'], why: `The answer is a time (vasarą) → <b>Kada?</b>` },
+      { q: '___ tavo vardas? — Mano vardas Rūta.', a: 'Koks', opts: ['Kokia', 'Kas'], why: `<i>Vardas</i> is masculine → <b>Koks?</b>` },
+      { q: '___ yra tavo mama? — Ji yra labai draugiška.', a: 'Kokia', opts: ['Koks', 'Kas'], why: `Asking what someone is like; mama is feminine → <b>Kokia?</b>` },
+      { q: '___ dirba kavinėje? — Lina dirba kavinėje.', a: 'Kas', opts: ['Kur', 'Ar'], why: `The answer is a person → <b>Kas?</b>` },
+      { q: '___ tu mėgsti žuvį? — Ne, nemėgstu.', a: 'Ar', opts: ['Kas', 'Kada'], why: `A yes / no question starts with <b>Ar</b>.` }
     ]
   });
 
@@ -240,17 +239,16 @@
   /* ---------- Žodynas: people (reading text, dialogue) ---------- */
   const AGNE = 'Agnė ir jos vyras Darius gyvena Kaune. Darius dirba banke. Jie turi sūnų, jo vardas Matas. Matas dar yra mažas berniukas. Agnė dirba universitete. Agnės močiutė gyvena arti. Sekmadienį visa šeima pietauja pas močiutę.';
   ex({
-    id: 'z-cls-1', group: Z, area: 'people', topic: 'family', type: 'fill', ordered: true,
-    instr: 'Perskaitykite tekstą ir įrašykite praleistus žodžius.', gloss: 'Agnė’s family. Write the missing words from the box (one is not needed).',
-    bank: ['vyras', 'dirba', 'sūnų', 'mažas', 'universitete', 'močiutė', 'pietauja', 'gyvena'],
+    id: 'z-cls-1', group: Z, area: 'people', topic: 'family', type: 'choose', ordered: true,
+    instr: 'Perskaitykite tekstą ir pasirinkite tinkamą žodį.', gloss: 'Agnė’s family. Choose the missing word (when typing, the English is given).',
     items: [
-      { q: 'Agnė ir jos ___ Darius gyvena Kaune.', a: 'vyras', why: `<b>Vyras</b> = husband: <i>jos vyras Darius</i>.` },
-      { q: 'Darius ___ banke.', a: 'dirba', why: `<b>Dirba</b> banke = works at a bank.` },
-      { q: 'Jie turi ___, jo vardas Matas.', a: 'sūnų', why: `<i>Turėti</i> + accusative: sūnus → <b>sūnų</b>.` },
-      { q: 'Matas dar yra ___ berniukas.', a: 'mažas', why: `<b>Mažas</b> berniukas = a little boy.` },
-      { q: 'Agnė dirba ___.', a: 'universitete', why: `Where → locative: <b>universitete</b> (at the university).` },
-      { q: 'Agnės ___ gyvena arti.', a: 'močiutė', why: `<b>Močiutė</b> = grandmother (also <i>senelė</i>).` },
-      { q: 'Sekmadienį visa šeima ___ pas močiutę.', a: 'pietauja', why: `<b>Pietauja</b> = has lunch / dinner.` }
+      { q: 'Agnė ir jos ___ Darius gyvena Kaune.', a: 'vyras', opts: ['sūnus', 'brolis'], typeHint: '(husband)', why: `<b>Vyras</b> = husband: <i>jos vyras Darius</i>.` },
+      { q: 'Darius ___ banke.', a: 'dirba', opts: ['valgo', 'geria'], typeHint: '(works)', why: `<b>Dirba</b> banke = works at a bank.` },
+      { q: 'Jie turi ___, jo vardas Matas.', a: 'sūnų', opts: ['dukterį', 'vyrą'], typeHint: '(son)', why: `<i>Turėti</i> + accusative: sūnus → <b>sūnų</b>.` },
+      { q: 'Matas dar yra ___ berniukas.', a: 'mažas', opts: ['senas', 'aukšta'], typeHint: '(little)', why: `<b>Mažas</b> berniukas = a little boy.` },
+      { q: 'Agnė dirba ___.', a: 'universitete', opts: ['universitetas', 'universitetą'], typeHint: '(at the university)', why: `Where → locative: <b>universitete</b> (at the university).` },
+      { q: 'Agnės ___ gyvena arti.', a: 'močiutė', opts: ['senelis', 'dėdė'], typeHint: '(grandmother)', why: `<b>Močiutė</b> = grandmother (also <i>senelė</i>).` },
+      { q: 'Sekmadienį visa šeima ___ pas močiutę.', a: 'pietauja', opts: ['dirba', 'studijuoja'], typeHint: '(has lunch)', why: `<b>Pietauja</b> = has lunch / dinner.` }
     ]
   });
 
@@ -268,16 +266,15 @@
   });
 
   ex({
-    id: 'z-cls-3', group: Z, area: 'people', topic: 'family', type: 'fill', ordered: true,
-    instr: 'Perskaitykite pokalbį ir įrašykite praleistus žodžius.', gloss: 'Rūta and Gintaras look at a family photo. Write the missing words from the box.',
-    bank: ['tėtis', 'vardas', 'sesuo', 'studentė', 'močiutė', 'mažas'],
+    id: 'z-cls-3', group: Z, area: 'people', topic: 'family', type: 'choose', ordered: true,
+    instr: 'Perskaitykite pokalbį ir pasirinkite tinkamą žodį.', gloss: 'Rūta and Gintaras look at a family photo. Choose the missing word (when typing, the English is given).',
     items: [
-      { q: 'Rūta: Gintarai, kas yra šis vyras? — Gintaras: Čia mano ___.', a: 'tėtis', why: `A man in a family photo, from the box → <b>tėtis</b> (dad).` },
-      { q: 'Rūta: Koks yra tavo tėčio ___? — Gintaras: Algis.', a: 'vardas', why: `<i>Koks yra … <b>vardas</b>?</i> = What is … name?` },
-      { q: 'Rūta: O kas yra ši jauna mergina? — Gintaras: Čia mano ___ Ieva.', a: 'sesuo', why: `A young woman in his family → <b>sesuo</b> (sister).` },
-      { q: 'Rūta: Ar Ieva dirba? — Gintaras: Ne, ji yra ___.', a: 'studentė', why: `She does not work: she is a <b>studentė</b> (a woman student).` },
-      { q: 'Rūta: O kas yra ši sena moteris? — Gintaras: Čia mano ___.', a: 'močiutė', why: `An old woman → <b>močiutė</b> (grandmother).` },
-      { q: 'Rūta: O šis berniukas? — Gintaras: Čia aš. Čia aš dar labai ___.', a: 'mažas', why: `<b>Mažas</b> = little: <i>čia aš dar labai mažas</i>.` }
+      { q: 'Rūta: Gintarai, kas yra šis vyras? — Gintaras: Čia mano ___.', a: 'tėtis', opts: ['mama', 'sesuo'], typeHint: '(dad)', why: `A man in the photo → <b>tėtis</b> (dad).` },
+      { q: 'Rūta: Koks yra tavo tėčio ___? — Gintaras: Algis.', a: 'vardas', opts: ['šeima', 'namas'], typeHint: '(name)', why: `<i>Koks yra … <b>vardas</b>?</i> = What is … name?` },
+      { q: 'Rūta: O kas yra ši jauna mergina? — Gintaras: Čia mano ___ Ieva.', a: 'sesuo', opts: ['brolis', 'senelis'], typeHint: '(sister)', why: `A young woman in his family → <b>sesuo</b> (sister).` },
+      { q: 'Rūta: Ar Ieva dirba? — Gintaras: Ne, ji yra ___.', a: 'studentė', opts: ['studentas', 'dėstytojas'], typeHint: '(a student)', why: `She does not work: she is a <b>studentė</b> (a woman student).` },
+      { q: 'Rūta: O kas yra ši sena moteris? — Gintaras: Čia mano ___.', a: 'močiutė', opts: ['pusseserė', 'anūkė'], typeHint: '(grandmother)', why: `An old woman → <b>močiutė</b> (grandmother).` },
+      { q: 'Rūta: O šis berniukas? — Gintaras: Čia aš. Čia aš dar labai ___.', a: 'mažas', opts: ['maža', 'senas'], typeHint: '(little)', why: `<b>Mažas</b> = little: <i>čia aš dar labai mažas</i>.` }
     ]
   });
 

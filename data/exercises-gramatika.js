@@ -140,18 +140,17 @@
   });
 
   ex({
-    id: 'g-cas-7', group: G, area: 'cases', topic: 'motion', type: 'fill',
-    instr: 'Įrašykite tinkamą žodį.', gloss: 'Write the right word from the box. The case of the next word tells you which one fits.',
-    bank: ['iš', 'į', 'pas', 'prie', 'be', 'po', 'prieš', 'namo'],
+    id: 'g-cas-7', group: G, area: 'cases', topic: 'motion', type: 'choose', noType: true,
+    instr: 'Pasirinkite tinkamą žodį.', gloss: 'Choose the right word. The case of the next word tells you which one fits.',
     items: [
-      { q: 'Aš esu ___ Lietuvos.', a: 'iš', topic: 'genitive', why: `<b>Iš</b> (from) + genitive: <i>iš Lietuvos</i>.` },
-      { q: 'Rytoj aš einu ___ gydytoją.', a: 'pas', why: `Going to a <b>person</b> → <b>pas</b> + accusative: <i>pas gydytoją</i>. <i>Į</i> is for places.` },
-      { q: 'Šeštadienį mes važiuojame ___ Palangą.', a: 'į', why: `Going to a <b>place</b> → <b>į</b> + accusative: <i>į Palangą</i>.` },
-      { q: 'Bankas yra ___ universiteto.', a: 'prie', topic: 'genitive', why: `<b>Prie</b> (at, next to) + genitive: <i>prie universiteto</i>.` },
-      { q: 'Aš geriu kavą ___ pieno.', a: 'be', topic: 'genitive', why: `<b>Be</b> (without) + genitive: <i>be pieno</i>.` },
-      { q: 'Aš dirbu ___ pietų.', a: 'po', topic: 'clock', why: `<b>Po</b> (after) + genitive: <i>po pietų</i> = after lunch, p.m.` },
-      { q: 'Mes susitinkame devintą valandą ___ pietus.', a: 'prieš', topic: 'clock', why: `<b>Prieš</b> (before) + accusative: <i>prieš pietus</i> = a.m. Compare <i>po pietų</i>, with the genitive.` },
-      { q: 'Vakare aš einu ___.', a: 'namo', why: `Going home is <b>namo</b>, with no preposition (not <i>į namą</i>).` }
+      { q: 'Aš esu ___ Lietuvos.', a: 'iš', opts: ['į', 'pas'], topic: 'genitive', why: `<b>Iš</b> (from) + genitive: <i>iš Lietuvos</i>.` },
+      { q: 'Rytoj aš einu ___ gydytoją.', a: 'pas', opts: ['į', 'prie'], why: `Going to a <b>person</b> → <b>pas</b> + accusative: <i>pas gydytoją</i>. <i>Į</i> is for places.` },
+      { q: 'Šeštadienį mes važiuojame ___ Palangą.', a: 'į', opts: ['pas', 'iš'], why: `Going to a <b>place</b> → <b>į</b> + accusative: <i>į Palangą</i>.` },
+      { q: 'Bankas yra ___ universiteto.', a: 'prie', opts: ['į', 'pas'], topic: 'genitive', why: `<b>Prie</b> (at, next to) + genitive: <i>prie universiteto</i>.` },
+      { q: 'Aš geriu kavą ___ pieno.', a: 'be', opts: ['po', 'į'], topic: 'genitive', why: `<b>Be</b> (without) + genitive: <i>be pieno</i>.` },
+      { q: 'Aš dirbu ___ pietų.', a: 'po', opts: ['prieš', 'į'], topic: 'clock', why: `<b>Po</b> (after) + genitive: <i>po pietų</i> = after lunch, p.m.` },
+      { q: 'Mes susitinkame devintą valandą ___ pietus.', a: 'prieš', opts: ['po', 'be'], topic: 'clock', why: `<b>Prieš</b> (before) + accusative: <i>prieš pietus</i> = a.m. Compare <i>po pietų</i>, with the genitive.` },
+      { q: 'Vakare aš einu ___.', a: 'namo', opts: ['į', 'pas'], why: `Going home is <b>namo</b>, with no preposition (not <i>į namą</i>).` }
     ]
   });
 

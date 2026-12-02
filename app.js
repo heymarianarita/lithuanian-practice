@@ -944,7 +944,7 @@
       const rights = page.items.filter(x => x.type === 'pair').map(x => x.answer);
       opts = page.pairOpts || (page.pairOpts = shuffle(rights.length >= 3 ? rights.concat(q.extra || []) : q.pool));
     } else {
-      opts = q.fixedOrder || q.fixedOpts ? q.options : (s.orders[q.id] || (s.orders[q.id] = shuffle(q.options)));
+      opts = q.fixedOpts ? q.options : (s.orders[q.id] || (s.orders[q.id] = shuffle(q.options)));
     }
     const name = 'r' + uid();
     const inputs = [];
