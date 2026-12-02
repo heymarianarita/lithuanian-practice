@@ -244,7 +244,7 @@
     return String(resp);
   }
   function correctNode(q) {
-    if (TEXT_TYPES.has(q.type)) return h('strong', { lang: 'lt' }, q.answers.join(' / '));
+    if (TEXT_TYPES.has(q.type)) return h('strong', { lang: 'lt' }, q.typedFrom === 'order' ? q.answers[0] : q.answers.join(' / '));
     if (q.type === 'order') return h('strong', { lang: 'lt' }, q.answers[0]);
     if (q.type === 'match') return h('ul', { class: 'pairs' }, q.pairs.map(p => h('li', null, h('strong', null, p[0]), ' = ', p[1])));
     if (q.type === 'pair') return h('strong', null, `${q.q} ${q.answer}`);
@@ -474,22 +474,33 @@
   /* ---------- session ---------- */
   // With "type the answer" on, a choice item with a gap becomes a typed item (same id, so stats carry over).
   const typeable = q => (q.type === 'choose' || q.type === 'mcq') && !q.noType && q.q && q.q.includes('___');
-  const asTyped = q => (settings.typeGaps && typeable(q)
-    ? Object.assign({}, q, { type: 'fill', answers: [q.answer].concat(q.typeAlts || []), typedFrom: q.type, q: q.typeHint ? `${q.q} ${q.typeHint}` : q.q })
-    : q);
+  // Word-order items are written out in full; aš, tu, mes and jūs can be left out, as in normal Lithuanian.
+  const DROPPABLE = /^(aš|tu|mes|jūs)$/i;
+  const withoutPronoun = a => a.split(' ').filter(w => !DROPPABLE.test(w)).join(' ').replace(/^\p{Ll}/u, c => c.toUpperCase());
+  const asTyped = q => {
+    if (!settings.typeGaps) return q;
+    if (q.type === 'order') {
+      const answers = [...new Set(q.answers.concat(q.answers.map(withoutPronoun)))];
+      return Object.assign({}, q, { type: 'fill', answers, typedFrom: 'order', q: q.q.replace(/^Build the sentence: /, '') });
+    }
+    return typeable(q)
+      ? Object.assign({}, q, { type: 'fill', answers: [q.answer].concat(q.typeAlts || []), typedFrom: q.type, q: q.typeHint ? `${q.q} ${q.typeHint}` : q.q })
+      : q;
+  };
 
   // A page keeps one instruction: typed items get the typing instruction, and a page that mixes
   // typed and chosen items is split into two exercises.
-  const typedPage = p => Object.assign({}, p, {
-    instr: 'Įrašykite tinkamą žodį.',
-    gloss: /^Choose /.test(p.gloss) ? p.gloss.replace(/^Choose /, 'Write ') : 'Type the missing word.'
-  });
+  const typedPage = p => Object.assign({}, p, p.items.every(q => q.typedFrom === 'order')
+    ? { instr: 'Parašykite sakinius lietuviškai.', gloss: 'Write each sentence in Lithuanian.' }
+    : { instr: 'Įrašykite tinkamą žodį.', gloss: /^Choose /.test(p.gloss) ? p.gloss.replace(/^Choose /, 'Write ') : 'Type the missing word.' });
   function splitTyped(p) {
     const items = p.items.map(asTyped);
-    const typed = items.filter(q => q.typedFrom), kept = items.filter(q => !q.typedFrom);
-    if (!typed.length) return [Object.assign({}, p, { items })];
-    if (!kept.length) return [typedPage(Object.assign({}, p, { items }))];
-    return [typedPage(Object.assign({}, p, { items: typed })), Object.assign({}, p, { items: kept })];
+    const sentences = items.filter(q => q.typedFrom === 'order');
+    const words = items.filter(q => q.typedFrom && q.typedFrom !== 'order');
+    const kept = items.filter(q => !q.typedFrom);
+    if (!sentences.length && !words.length) return [Object.assign({}, p, { items })];
+    return [sentences, words].filter(g => g.length).map(g => typedPage(Object.assign({}, p, { items: g })))
+      .concat(kept.length ? [Object.assign({}, p, { items: kept })] : []);
   }
 
   function startSession(mode, pages, title, meta) {

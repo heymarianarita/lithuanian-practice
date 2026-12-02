@@ -49,6 +49,8 @@ async function answerItem(page, li, q, how) {
     }, [q.answer, right]);
   } else if (t === 'fill' || t === 'clue') {
     await li.locator('input.fill').fill(right ? q.answers[0] : 'xyz');
+  } else if (t === 'order' && await li.locator('input.fill').count()) {
+    await li.locator('input.fill').fill(right ? q.answers[0] : 'xyz');
   } else if (t === 'order') {
     let words = q.answers[0].replace(/[.!?]+$/, '').split(' ');
     if (!right) words = words.slice().reverse();
