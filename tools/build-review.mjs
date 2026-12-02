@@ -69,9 +69,12 @@ export function render() {
     '- **Part 4: Open questions**: forms and rules I was not sure about.',
     '',
     'Each item shows the correct answer in **bold**. "Wrong options" are the other choices offered: they should all be wrong. "Why" is the short explanation shown after a mistake.',
-    '',
-    '*This file is generated from the site’s data (`node tools/build-review.mjs`). Do not edit it by hand.*',
     '');
+
+  // Exercises are numbered in the order they appear here; Part 4 refers to them by that number.
+  const ordered = GROUPS.flatMap(g => AREAS.filter(x => x.group === g.id).flatMap(a => EX.filter(e => e.area === a.id)));
+  const exNo = new Map(ordered.map((e, i) => [e.id, i + 1]));
+  const num = id => { if (!exNo.has(id)) throw new Error(`TODO-CHECK.md mentions an unknown exercise: ${id}`); return exNo.get(id); };
 
   p('## Part 1: Exercises', '');
   for (const g of GROUPS) {
@@ -80,7 +83,7 @@ export function render() {
       if (!exs.length) continue;
       p(`### ${g.title} (${g.en}): ${a.title}`, '');
       for (const e of exs) {
-        p(`#### ${e.id}: ${md(e.instr)}`, '', `*${md(e.gloss)}*`, '');
+        p(`#### Exercise ${num(e.id)}. ${md(e.instr)}`, '', `*${md(e.gloss)}*`, '');
         if (e.bank) p(`Word bank: ${list(e.bank)}`, '');
         if (e.text) p(`> ${md(e.text)}`, '');
         e.items.forEach((q, i) => p(item(q, i + 1)));
@@ -113,7 +116,9 @@ export function render() {
   const todo = fs.readFileSync(path.join(root, 'TODO-CHECK.md'), 'utf8')
     .replace(/^# .*\n+/, '')
     .replace(/^(#+) /gm, '##$1 ')
-    .replace(/___/g, '\\_\\_\\_');
+    .replace(/___/g, '\\_\\_\\_')
+    .replace(/`([gz]-[a-z]+-\d+)` to `([gz]-[a-z]+-\d+)`/g, (_, a, b) => `Exercises ${num(a)} to ${num(b)}`)
+    .replace(/`([gz]-[a-z]+-\d+)`/g, (_, a) => `Exercise ${num(a)}`);
   p('## Part 4: Open questions', '', todo.trim(), '');
   return out.join('\n');
 }
