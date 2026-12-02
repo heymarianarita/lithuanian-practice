@@ -991,7 +991,7 @@
 
   function widgetText(q, ctx) {
     const inp = h('input', {
-      type: 'text', class: 'fill', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', lang: 'lt',
+      type: 'text', class: 'fill', autocomplete: 'off', autocapitalize: 'sentences', autocorrect: 'on', spellcheck: 'true', lang: 'lt',
       'aria-label': 'Your answer', size: q.strict ? 3 : null, placeholder: q.strict ? null : 'Type your answer'
     });
     inp.value = ctx.resp || '';
