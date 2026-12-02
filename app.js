@@ -908,9 +908,11 @@
       h('p', { class: 'crumb' }, h('a', { href: '#/revise' }, 'All topics')),
       h('h1', { tabindex: '-1' }, t.title),
       h('p', { class: 'topic-sub' }, `${CHAPTERS.find(c => c.id === t.chapter) ? chapterTitle(CHAPTERS.find(c => c.id === t.chapter)) + ' · ' : ''}${t.lessons}${m.seen ? ` · you are at ${m.pct}% on this topic` : ''}`),
-      h('p', { class: 'feeds' }, 'Tested in: ', feeds.map((a, k) => [k ? ' · ' : '', h('span', { class: 'chip ' + a.group }, `${groupById[a.group].title}: ${a.title}`)])),
+      feeds.length
+        ? h('p', { class: 'feeds' }, 'Tested in: ', feeds.map((a, k) => [k ? ' · ' : '', h('span', { class: 'chip ' + a.group }, `${groupById[a.group].title}: ${a.title}`)]))
+        : h('p', { class: 'feeds' }, 'For reading only: there are no practice questions on this topic.'),
       h('div', { class: 'card prose', html: t.html }),
-      h('div', { class: 'cta-row' },
+      feeds.length > 0 && h('div', { class: 'cta-row' },
         h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('topic', pickTopic(id), 'Topic: ' + t.title) }, 'Practise this topic')),
       h('p', { class: 'pager' },
         i > 0 && h('a', { href: '#/revise/' + TOPICS[i - 1].id }, 'Previous: ' + TOPICS[i - 1].title),

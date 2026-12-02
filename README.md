@@ -84,7 +84,8 @@ Every item carries three tags:
 - **group**: `zodynas` (vocabulary) or `gramatika` (grammar). This drives the Žodynas vs Gramatika comparison.
 - **area**: a smaller part of a group, e.g. `numbers` or `cases`. Groups and areas are defined in `data/areas.js`:
   - Žodynas: phrases, numbers, time, people, adjectives, food, verbmeaning
-  - Gramatika: verbs, cases, agreement, pronouns, sentence, sounds ("sounds and spelling")
+  - Gramatika: verbs, cases, agreement, pronouns, sentence
+  - Pronunciation is not tested: its revision card is for reading only.
 - **topic**: one of the 23 revision cards in `data/topics.js`. Wrong answers link to this card.
 
 The tag belongs to the item, not to the topic, so one card can feed both groups. For example, *pirmadienis = Monday* is Žodynas/time, but *antradienį* ("on Tuesday") is Gramatika/cases.

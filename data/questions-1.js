@@ -27,23 +27,6 @@
     [['Labas rytas', 'Good morning'], ['Laba diena', 'Good day'], ['Labas vakaras', 'Good evening'], ['Labanakt', 'Good night']],
     `Labas/laba agrees with the gender of the noun: rytas and vakaras are masculine, diena is feminine.`);
 
-  /* ---------- pronunciation ---------- */
-  tag('gramatika', 'sounds');
-  m('pronunciation', 'Which letter is a long "ee", as in "see"?', 'y', ['i', 'į', 'ė'],
-    `<b>y</b> is a long "ee". The plain <i>i</i> is short (as in "bit"), <i>į</i> is a nasalised long "ee" and <i>ė</i> is a long "ay".`);
-  m('pronunciation', 'Which letter sounds like the "oo" in "moon"?', 'ū', ['u', 'ų', 'o'],
-    `<b>ū</b> = "moon". The plain <i>u</i> is short ("put") and <i>ų</i> is a nasalised long "oo".`);
-  m('pronunciation', 'How is the letter ė pronounced?', 'A long "ay", as in "day", but longer', ['Like the "a" in "cat"', 'Like the "ee" in "see"', 'Like the "i" in "bit"'],
-    `<b>ė</b> is a distinctive, prolonged "ay". The plain <i>e</i> is the "a" in "cat".`);
-  m('pronunciation', 'Which letters are the nasalised vowels, written with a "tail"?', 'ą, ę, į, ų', ['a, e, i, u', 'ė, y, ū, o', 'č, š, ž, dž'],
-    `The tail (ogonek) marks the nasalised long vowels <b>ą ę į ų</b>.`);
-  m('pronunciation', 'Which of these is NOT a vowel?', 'č', ['ą', 'ę', 'ų'],
-    `<b>č</b> is a consonant ("ch" as in "church"). ą, ę and ų are nasal vowels.`);
-  m('pronunciation', 'How is "ch" pronounced in Lithuanian?', 'Like a hard H', ['Like "ch" in "church"', 'Like "sh"', 'Like "k"'],
-    `Lithuanian <b>ch</b> is a hard H. The "church" sound is written <b>č</b>.`);
-  m('pronunciation', 'Which word contains the diphthong "uo"?', 'duona', ['puiku', 'laimė', 'Kaunas'],
-    `<b>uo</b> is in duona, vanduo and suomė. <i>puiku</i> has ui, <i>laimė</i> has ai and <i>Kaunas</i> has au.`);
-
   /* ---------- pronouns & gender ---------- */
   tag('gramatika', 'pronouns');
   m('pronouns', 'Which pronoun replaces "Viktorija"?', 'ji', ['jis', 'jos', 'jie'],
@@ -212,10 +195,9 @@
   f('nationalities', 'Jis yra švedas. Jis kalba ___.', 'švediškai', `švedas → <b>švediškai</b>.`);
   f('nationalities', 'Ji yra iš Amerikos. Ji yra ___. (American, feminine)', 'amerikietė', `Amerika → <b>amerikietė</b> (feminine). The masculine is amerikietis.`);
   f('nationalities', 'Viktorija yra iš Belgijos. Ji yra ___. (Belgian, feminine)', 'belgė', `Belgija → <b>belgė</b>. The masculine is belgas.`);
-  tag('gramatika', 'sounds');
+  tag('gramatika', 'sentence');
   m('nationalities', 'Are nationalities capitalised in Lithuanian?', 'No, they use a small letter', ['Yes, always', 'Only for women', 'Only for men'],
     `Nationalities are not capitalised: <i>Aš esu vokietis</i>.`);
-  tag('gramatika', 'sentence');
   m('nationalities', 'Which sentence is correct?', 'Ji kalba angliškai', ['Ji kalba anglas', 'Ji yra angliškai', 'Ji kalba angliška'],
     `After <i>kalbėti</i> you need the language adverb (-iškai), not the person word.`);
   o('nationalities', 'Build the sentence: Karstenas is German.', ['Karstenas yra vokietis', 'Karstenas vokietis yra'],

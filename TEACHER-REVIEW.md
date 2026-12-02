@@ -2,8 +2,8 @@
 
 Everything the practice site asks, shown with the answer it accepts as correct. Please mark anything that is wrong, unnatural, or outside the A1.1 course (chapters 1 to 7).
 
-- **Part 1: Exercises** (48 exercises, 271 items), in the style of the workbook. These make up the mock test.
-- **Part 2: Question bank** (289 questions), used in practice by topic.
+- **Part 1: Exercises** (46 exercises, 260 items), in the style of the workbook. These make up the mock test.
+- **Part 2: Question bank** (282 questions), used in practice by topic.
 - **Part 3: Word list** (281 words), English → Lithuanian, for the vocabulary drill.
 - **Part 4: Open questions**: forms and rules I was not sure about.
 
@@ -881,51 +881,6 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 4. “What is your name?” → **Koks tavo vardas?**
    - Why: **Koks** (vardas is masculine) + *tavo vardas*.
 
-### Gramatika (grammar): Sounds and spelling
-
-#### g-snd-1: Pasirinkite, kaip parašyta teisingai.
-
-*Choose the correct spelling.*
-
-1. dog → **šuo**
-   - Wrong options: suo, šua
-   - Why: **šuo**: š ("sh") + the diphthong uo.
-2. thank you → **ačiū**
-   - Wrong options: aciu, ačių
-   - Why: **ačiū**: č ("ch") and a long ū at the end.
-3. ten → **dešimt**
-   - Wrong options: desimt, dešimpt
-   - Why: **dešimt**, with š.
-4. a Lithuanian man → **lietuvis**
-   - Wrong options: Lietuvis, lietuvys
-   - Why: Nationalities take a small letter; the ending is **-is**: **lietuvis**.
-5. in Vilnius → **Vilniuje**
-   - Wrong options: vilniuje, Vilniuję
-   - Why: Town names keep their capital letter: **Vilniuje**. The locative ends in plain -e.
-6. winter → **žiema**
-   - Wrong options: ziema, žėma
-   - Why: **žiema**: ž + the diphthong ie.
-
-#### g-snd-2: Pasirinkite tinkamą žodį.
-
-*Choose the word with the sound described.*
-
-1. Which word has the sound "ch" as in "church"? → **čia**
-   - Wrong options: šis, žiema, ji
-   - Why: The "church" sound is written **č**: **čia**. Š is "sh", ž is the "s" in "pleasure".
-2. Which word has a long "ee", written y? → **mokinys**
-   - Wrong options: mokinė, pilis, ir
-   - Why: **y** is a long "ee": moki**ny**s.
-3. Which word has the diphthong ie? → **diena**
-   - Wrong options: dėdė, eina, jis
-   - Why: d**ie**na. *Eina* has ei, and dėdė has ė, not ie.
-4. Which word has the nasal vowel ę? → **kavinę**
-   - Wrong options: kavinė, kava, vakare
-   - Why: kavin**ę** (accusative). Kavinė ends in ė, a long "ay" sound.
-5. Which word has the diphthong ui? → **puiku**
-   - Wrong options: duona, Kaunas, meilė
-   - Why: p**ui**ku. Duona has uo, Kaunas au, meilė ei.
-
 ## Part 2: Question bank
 
 ### 1 skyrius: Koks jūsų vardas? (What's your name?)
@@ -961,30 +916,6 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
    - Why: **Malonu susipažinti** = nice to meet you. The reply is *Man taip pat malonu* (nice to meet you too).
 10. Match each phrase to its meaning. Labas rytas = **Good morning**; Laba diena = **Good day**; Labas vakaras = **Good evening**; Labanakt = **Good night**
    - Why: Labas/laba agrees with the gender of the noun: rytas and vakaras are masculine, diena is feminine.
-
-#### Alphabet and pronunciation
-
-1. Which letter is a long "ee", as in "see"? → **y**
-   - Wrong options: i, į, ė
-   - Why: **y** is a long "ee". The plain *i* is short (as in "bit"), *į* is a nasalised long "ee" and *ė* is a long "ay".
-2. Which letter sounds like the "oo" in "moon"? → **ū**
-   - Wrong options: u, ų, o
-   - Why: **ū** = "moon". The plain *u* is short ("put") and *ų* is a nasalised long "oo".
-3. How is the letter ė pronounced? → **A long "ay", as in "day", but longer**
-   - Wrong options: Like the "a" in "cat", Like the "ee" in "see", Like the "i" in "bit"
-   - Why: **ė** is a distinctive, prolonged "ay". The plain *e* is the "a" in "cat".
-4. Which letters are the nasalised vowels, written with a "tail"? → **ą, ę, į, ų**
-   - Wrong options: a, e, i, u, ė, y, ū, o, č, š, ž, dž
-   - Why: The tail (ogonek) marks the nasalised long vowels **ą ę į ų**.
-5. Which of these is NOT a vowel? → **č**
-   - Wrong options: ą, ę, ų
-   - Why: **č** is a consonant ("ch" as in "church"). ą, ę and ų are nasal vowels.
-6. How is "ch" pronounced in Lithuanian? → **Like a hard H**
-   - Wrong options: Like "ch" in "church", Like "sh", Like "k"
-   - Why: Lithuanian **ch** is a hard H. The "church" sound is written **č**.
-7. Which word contains the diphthong "uo"? → **duona**
-   - Wrong options: puiku, laimė, Kaunas
-   - Why: **uo** is in duona, vanduo and suomė. *puiku* has ui, *laimė* has ai and *Kaunas* has au.
 
 #### Pronouns and gender
 

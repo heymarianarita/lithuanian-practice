@@ -39,7 +39,7 @@ Add `group` and `area` to every item (topic stays, it drives revision cards). A 
 - pronouns and questions: personal and possessive pronouns, šis/tas, man patinka, koks/kokia
 - sentence building
 
-Pronunciation and spelling: small extra area (put under Gramatika as "sounds and spelling", or its own tiny group; pick one and keep it consistent).
+Pronunciation and spelling: **not tested** (the user asked to remove the missing-letter, spelling-choice and sound items). The "Alphabet and pronunciation" card stays for reading only; do not add letter or sound questions.
 
 Note: many current topics mix both groups (e.g. "days": *pirmadienis = Monday* is Žodynas, *antradienį* "on Tuesday" is Gramatika/cases). Tag per item.
 

@@ -294,30 +294,4 @@
       { q: 'What is your name?', a: ['Koks tavo vardas?'], why: `<b>Koks</b> (vardas is masculine) + <i>tavo vardas</i>.` }
     ]
   });
-
-  /* ---------- sounds and spelling ---------- */
-  ex({
-    id: 'g-snd-1', group: G, area: 'sounds', topic: 'pronunciation', type: 'mcq',
-    instr: 'Pasirinkite, kaip parašyta teisingai.', gloss: 'Choose the correct spelling.',
-    items: [
-      { q: 'dog', a: 'šuo', opts: ['suo', 'šua'], why: `<b>šuo</b>: š ("sh") + the diphthong uo.` },
-      { q: 'thank you', a: 'ačiū', opts: ['aciu', 'ačių'], why: `<b>ačiū</b>: č ("ch") and a long ū at the end.` },
-      { q: 'ten', a: 'dešimt', opts: ['desimt', 'dešimpt'], why: `<b>dešimt</b>, with š.`, topic: 'numbers' },
-      { q: 'a Lithuanian man', a: 'lietuvis', opts: ['Lietuvis', 'lietuvys'], why: `Nationalities take a small letter; the ending is <b>-is</b>: <b>lietuvis</b>.`, topic: 'nationalities' },
-      { q: 'in Vilnius', a: 'Vilniuje', opts: ['vilniuje', 'Vilniuję'], why: `Town names keep their capital letter: <b>Vilniuje</b>. The locative ends in plain -e.`, topic: 'locative' },
-      { q: 'winter', a: 'žiema', opts: ['ziema', 'žėma'], why: `<b>žiema</b>: ž + the diphthong ie.`, topic: 'days' }
-    ]
-  });
-
-  ex({
-    id: 'g-snd-2', group: G, area: 'sounds', topic: 'pronunciation', type: 'mcq',
-    instr: 'Pasirinkite tinkamą žodį.', gloss: 'Choose the word with the sound described.',
-    items: [
-      { q: 'Which word has the sound "ch" as in "church"?', a: 'čia', opts: ['šis', 'žiema', 'ji'], why: `The "church" sound is written <b>č</b>: <b>čia</b>. Š is "sh", ž is the "s" in "pleasure".` },
-      { q: 'Which word has a long "ee", written y?', a: 'mokinys', opts: ['mokinė', 'pilis', 'ir'], why: `<b>y</b> is a long "ee": moki<b>ny</b>s.` },
-      { q: 'Which word has the diphthong ie?', a: 'diena', opts: ['dėdė', 'eina', 'jis'], why: `d<b>ie</b>na. <i>Eina</i> has ei, and dėdė has ė, not ie.` },
-      { q: 'Which word has the nasal vowel ę?', a: 'kavinę', opts: ['kavinė', 'kava', 'vakare'], why: `kavin<b>ę</b> (accusative). Kavinė ends in ė, a long "ay" sound.` },
-      { q: 'Which word has the diphthong ui?', a: 'puiku', opts: ['duona', 'Kaunas', 'meilė'], why: `p<b>ui</b>ku. Duona has uo, Kaunas au, meilė ei.` }
-    ]
-  });
 })();
