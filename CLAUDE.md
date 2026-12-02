@@ -77,7 +77,7 @@ The user's teacher said the exam is similar to the workbook exercises: short num
 
 ### 6. Home screen
 
-List topics under the two headings (Žodynas, Gramatika with its four sub-areas) instead of by chapter. Keep the mock-test button. No countdown to the exam date (the user asked to remove it).
+Redesigned after a design review (the user disliked the dark gradient banner). Top card depends on progress: before any mock it invites one ("Find out where you stand"); after a mock it shows the score, change since the last mock, the Žodynas/Gramatika bars, and the first plan step as the main button ("New mock test" secondary). The typing setting is a small Typing/Choosing switch inside that card. Then "Up next" (remaining plan rows, whole row clickable) and "Practise by topic" (two group cards, areas with a Practise button, topics behind a small disclosure). No countdown to the exam date (the user asked to remove it).
 
 ## Content rules (important)
 
@@ -92,7 +92,7 @@ List topics under the two headings (Žodynas, Gramatika with its four sub-areas)
 
 ## Design and accessibility (keep v1's choices)
 
-Bold, Duolingo-like but not childish (the user replaced the original Baltic theme): "Lemon lagoon" palette (chosen by the user from `tools/palettes.html`; they want it energising but harmonious): pale teal-white background, white cards, a navy-to-teal gradient mock-test card, lemon-yellow primary buttons with navy text, blue for selected and links, teal for Žodynas, coral for Gramatika, green/red for right/wrong, navy Continue button after a wrong answer. Colours are role-named variables in `:root` of `style.css` (`--primary`, `--accent`, `--vocab`, `--gram`, `--right-*`, `--wrong-*`, `--hero`, `--progress`); change the palette there. One sans-serif font only: Inter, with system fallbacks. No streaks, XP or levels. No decoration for its own sake. Right/wrong must never be colour-only. Visible focus, keyboard operable, respects reduced motion, works at 390 px wide.
+Bold, Duolingo-like but not childish (the user replaced the original Baltic theme): "Lemon lagoon" palette (chosen by the user from `tools/palettes.html`; they want it energising but harmonious): pale teal-white background, white cards, lemon-yellow primary buttons with navy text (one yellow action per screen), blue for selected and links, teal for Žodynas, coral for Gramatika, green/red for right/wrong, navy Continue button after a wrong answer. Colours are role-named variables in `:root` of `style.css` (`--primary`, `--accent`, `--vocab`, `--gram`, `--right-*`, `--wrong-*`, `--good`, `--low`, `--progress`); change the palette there. Score bars are coloured by score (teal / amber / red), and the group is shown by a small coloured dot on the label. One sans-serif font only: Inter, with system fallbacks. No streaks, XP or levels. No decoration for its own sake. Right/wrong must never be colour-only. Visible focus, keyboard operable, respects reduced motion, works at 390 px wide.
 
 ## Suggested order of work
 

@@ -128,9 +128,8 @@ async function run(browser, r) {
   ok(units.join() === 'weaker,balanced,single', `threshold logic: ${units.join(', ')}`);
 
   // Home: mock test first, plan empty until a mock exists
-  ok(await page.locator('.mockcard .eyebrow').count() === 0, 'home: no countdown on the mock card');
-  ok(await page.locator('.plan .empty').count() === 1, 'home: plan waits for a first mock test');
-  await page.locator('.browse summary').click();
+  ok((await page.locator('#hero-h').innerText()) === 'Find out where you stand', 'home: first visit invites a mock test');
+  ok(await page.locator('.plan-list').count() === 0, 'home: no plan before the first mock test');
   ok(await page.locator('.browse h3', { hasText: 'Žodynas' }).count() === 1 && await page.locator('.browse h3', { hasText: 'Gramatika' }).count() === 1, 'home: browse lists Žodynas and Gramatika');
 
   // 1. Gramatika right, Žodynas wrong → Žodynas weaker
@@ -148,15 +147,15 @@ async function run(browser, r) {
 
   // Home now shows the last mock and a plan built from it
   await page.getByRole('button', { name: 'See your practice plan' }).click();
-  await page.waitForSelector('.plan-list');
+  await page.waitForSelector('.hero.last');
+  ok(/^0%|^60%/.test(await page.locator('#hero-h').innerText()) && await page.getByRole('button', { name: 'Practise your 16 mistakes' }).count() === 1, 'home: the result leads, and the main button is the 16 mistakes');
   const rows = await page.locator('.plan-list .prow').allInnerTexts();
-  ok(/16 mistakes/.test(rows[0] || ''), 'home plan: first step is the 16 mistakes');
-  ok(rows.length >= 2 && rows.slice(1).every(r => /Žodynas · 0 of \d+ right/.test(r) || /Weak spots/.test(r)), 'home plan: then the weakest areas (all Žodynas here)');
+  ok(rows.length >= 1 && rows.every(r => /Žodynas · 0 of \d+ right last time/.test(r) || /Weak spots/.test(r)), 'home plan: then the weakest areas (all Žodynas here)');
   ok(/Žodynas is your weaker side/.test(await page.locator('.last').innerText()), 'home: last mock card names the weaker side');
   if (shots) await page.screenshot({ path: path.join(OUT, 'home-plan.png'), fullPage: true });
 
   // 2. Retry loop from the plan: first try wrong, later tries right
-  await page.getByRole('button', { name: 'Start: Your 16 mistakes' }).click();
+  await page.getByRole('button', { name: 'Practise your 16 mistakes' }).click();
   await page.waitForSelector('.step');
   const seenWrong = new Set();
   let steps = 0;
@@ -198,8 +197,7 @@ async function run(browser, r) {
   // 4b. "Type the answer" switch: gap items are typed when on, chosen when off
   const gapItem = async on => {
     await page.goto(URL + '#/');
-    if ((await page.locator('.check.switch input').isChecked()) !== on) await page.locator('.check.switch input').click();
-    await page.locator('.browse summary').click();
+    await page.locator(`.mode input[value="${on ? 'type' : 'choose'}"]`).check();
     await page.getByRole('button', { name: 'Practise Pronouns and questions', exact: true }).click();
     await page.waitForSelector('.step');
     for (let k = 0; k < 20; k++) {
@@ -220,13 +218,12 @@ async function run(browser, r) {
     if (typedOff) ok(!typedOff.typed && /^Pasirinkite/.test(typedOff.instr), `typing off: the same kind of item shows choices again (${typedOff.instr})`);
     else ok(true, 'typing off: no gap item came up in this round (skipped)');
     await page.goto(URL + '#/');
-    await page.locator('.check.switch input').check();
+    await page.locator('.mode input[value="type"]').check();
   } else ok(true, 'no typeable gap item came up in this round (skipped switch check)');
 
   // 5. Practice with typing: Cases area, on-screen letter keys, keyboard number keys
   const startCases = async () => {
     await page.goto(URL + '#/');
-    await page.locator('.browse summary').click();
     await page.getByRole('button', { name: 'Practise Cases', exact: true }).click();
     await page.waitForSelector('.step');
   };
@@ -408,7 +405,7 @@ async function syncFlow(browser, shots) {
   if (shots) await page.screenshot({ path: path.join(OUT, 'account-signed-in.png') });
 
   await page.goto(URL + '#/');
-  await page.locator('.check.switch input').first().uncheck();
+  await page.locator('.mode input[value="choose"]').first().check();
   await page.waitForFunction(() => window.__cloud.row.settings.typeGaps === false, null, { timeout: 5000 }).catch(() => {});
   ok((await cloud()).row.settings.typeGaps === false, 'sync: a settings change reaches the account');
 

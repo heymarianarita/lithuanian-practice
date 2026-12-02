@@ -505,8 +505,8 @@
       const v = byGroup[g.id];
       if (!v || !v[1]) return h('div', { class: 'gbar empty' }, h('span', { class: 'gbar-l' }, groupName(g.id)), h('span', { class: 'gbar-n' }, 'no questions this time'));
       const p = pct(v[0], v[1]);
-      return h('div', { class: 'gbar ' + g.id },
-        h('span', { class: 'gbar-l' }, groupName(g.id)),
+      return h('div', { class: `gbar ${g.id} ${band(p)}` },
+        h('span', { class: 'gbar-l' }, h('span', { class: 'gdot', 'aria-hidden': 'true' }), groupName(g.id)),
         h('div', { class: 'gbar-track', role: 'img', 'aria-label': `${groupById[g.id].title}: ${v[0]} of ${v[1]}, ${p} percent` }, h('span', { style: `width:${p}%` })),
         h('span', { class: 'gbar-n' }, h('strong', null, p + '%'), ` ${v[0]} of ${v[1]}`));
     }));
@@ -596,82 +596,91 @@
     : h('span', { class: 'meter-txt dim' }, 'Not practised yet'));
 
   /* ---------- Home ---------- */
+  // Top of Home depends on where you are: before any mock it invites one; after a mock the result
+  // is the headline and the first step of the plan is the main button.
   function viewHome() {
     const mocks = history.filter(e => e.mode === 'mock');
     const lastMock = mocks[mocks.length - 1] || null;
-    const share = g => Math.round(100 * (g === 'gramatika' ? MOCK_GRAMMAR_SHARE : 1 - MOCK_GRAMMAR_SHARE));
     const startMock = () => startSession('mock', pickMock(), 'Mock test');
+    const plan = lastMock ? planRows(lastMock) : [];
 
-    const hero = h('section', { class: 'mockcard', 'aria-labelledby': 'mock-h' },
-      h('h1', { id: 'mock-h', tabindex: '-1' }, lastMock ? 'Take another mock test' : 'Start with a mock test'),
-      h('p', null, `About ${MOCK_EXERCISES} workbook-style exercises, ${MOCK_ITEMS} items: ${share('gramatika')}% Gramatika, ${share('zodynas')}% Žodynas. No answers until the end, and you can go back and change any of them.`),
-      h('button', { class: 'btn primary big', type: 'button', onclick: startMock }, lastMock ? 'Start a new mock test' : 'Start the mock test'));
-
-    const groupSections = GROUPS.map(g => h('section', { class: 'grp', 'aria-labelledby': 'g-' + g.id },
-      h('h3', { id: 'g-' + g.id }, g.title, ' ', h('span', { class: 'en' }, `(${g.en})`)),
-      areasOf(g.id).map(a => {
-        const m = mastery(q => q.area === a.id);
-        const topics = areaTopics(a.id).filter(t => QUESTIONS.filter(q => q.area === a.id && q.topic === t).length >= HOME_TOPIC_MIN);
-        return h('section', { class: 'area', 'aria-labelledby': 'a-' + a.id },
-          h('div', { class: 'area-head' },
-            h('div', { class: 'topic-main' },
-              h('h4', { id: 'a-' + a.id }, a.title),
-              h('span', { class: 'topic-sub' }, `${a.desc} · ${m.n} items`)),
-            h('button', { class: 'btn small', type: 'button', onclick: () => startSession('area', pickArea(a.id), 'Area: ' + a.title) }, 'Practise', h('span', { class: 'sr-only' }, ' ' + a.title)),
-            h('div', { class: 'meter-wrap' }, meter(m, a.title + ': '))),
-          h('ul', { class: 'tlist' }, topics.map(t => {
-            const n = QUESTIONS.filter(q => q.area === a.id && q.topic === t).length;
-            return h('li', null,
-              h('a', { href: '#/revise/' + t }, topicTitle(t)),
-              h('span', { class: 'topic-sub' }, ` ${n} items`),
-              h('button', { class: 'btn small ghost', type: 'button', 'aria-label': `Practise ${topicTitle(t)} (${a.title})`, onclick: () => startSession('topic', pickTopic(t, a.id), `Topic: ${topicTitle(t)} · ${a.title}`) }, 'Practise'));
-          })));
-      })));
+    const top = lastMock ? statusCard(lastMock, mocks[mocks.length - 2], plan, startMock) : welcomeCard(startMock);
+    const later = plan.slice(1);
 
     mount(
       !storageOK && h('p', { class: 'banner' }, 'This browser is blocking saved data, so your scores will be lost when you close the page. Try a normal (non-private) window.'),
-      hero,
-      typeToggle(),
-      lastMock && lastMockCard(lastMock, mocks[mocks.length - 2]),
-      h('section', { class: 'plan', 'aria-labelledby': 'plan-h' },
-        h('h2', { id: 'plan-h' }, 'Practise what the test showed'),
-        lastMock ? planList(lastMock)
-          : h('p', { class: 'empty' }, 'Your practice plan appears here after your first mock test: first the items you missed, then your weakest areas, lowest first.')),
-      h('details', { class: 'browse' },
-        h('summary', null, 'Practise any area or topic'),
-        h('p', { class: 'fine' }, 'Practice rounds tell you straight away whether you were right and why. Topic names open the revision card.'),
-        groupSections)
+      top,
+      later.length > 0 && h('section', { class: 'plan home-sec', 'aria-labelledby': 'plan-h' },
+        h('h2', { id: 'plan-h' }, 'Up next'),
+        h('ul', { class: 'plan-list' }, later.map(planRow))),
+      h('section', { class: 'browse home-sec', 'aria-labelledby': 'browse-h' },
+        h('div', { class: 'sec-head' },
+          h('h2', { id: 'browse-h' }, 'Practise by topic'),
+          h('p', { class: 'fine' }, 'Instant feedback after every answer.')),
+        h('div', { class: 'grp-grid' }, GROUPS.map(groupTile)))
     );
   }
 
-  function typeToggle() {
-    return h('label', { class: 'check switch' },
-      h('input', { type: 'checkbox', checked: settings.typeGaps ? true : null, onchange: ev => { settings.typeGaps = ev.target.checked; saveSettings(); announce(settings.typeGaps ? 'Typing on.' : 'Typing off.'); } }),
-      h('span', null, h('strong', null, 'Type the answer instead of choosing'), h('br'),
-        h('span', { class: 'fine' }, 'Gap sentences (Tu eini ___ brolį.) ask you to type the word, in practice and in the mock test. Odd one out, true or false and matching stay as choices.')));
+  function welcomeCard(startMock) {
+    const share = g => Math.round(100 * (g === 'gramatika' ? MOCK_GRAMMAR_SHARE : 1 - MOCK_GRAMMAR_SHARE));
+    return h('section', { class: 'hero', 'aria-labelledby': 'hero-h' },
+      h('p', { class: 'eyebrow' }, 'Lithuanian A1.1 practice'),
+      h('h1', { id: 'hero-h', tabindex: '-1' }, 'Find out where you stand'),
+      h('p', { class: 'hero-text' }, 'Take a mock test built like the exam. Afterwards you get a practice plan made from your own mistakes.'),
+      h('ul', { class: 'facts' },
+        h('li', null, `${MOCK_ITEMS} questions`),
+        h('li', null, `${share('gramatika')}% grammar, ${share('zodynas')}% vocabulary`),
+        h('li', null, 'Answers at the end')),
+      h('div', { class: 'cta-row' },
+        h('button', { class: 'btn primary big', type: 'button', onclick: startMock }, 'Start the mock test')),
+      answerMode());
   }
 
-  function lastMockCard(e, prev) {
+  function statusCard(e, prev, plan, startMock) {
     const reading = groupReading(e.byGroup, e.byArea);
     const G = id => groupById[id].title;
-    const line = reading.kind === 'weaker' ? `${G(reading.weak)} is your weaker side (a ${reading.gap}-point gap).`
-      : reading.kind === 'balanced' ? `Balanced between ${G('zodynas')} and ${G('gramatika')}.` : '';
+    const line = reading.kind === 'weaker' ? `${G(reading.weak)} is your weaker side.`
+      : reading.kind === 'balanced' ? `${G('zodynas')} and ${G('gramatika')} are balanced.` : '';
     const d = prev ? e.pct - prev.pct : null;
-    return h('section', { class: 'card last', 'aria-labelledby': 'last-h' },
-      h('div', { class: 'last-head' },
-        h('h2', { id: 'last-h' }, 'Your last mock test'),
-        h('span', { class: 'big-score' }, h('strong', null, e.pct + '%'), ` ${e.correct} of ${e.total}`)),
-      h('p', { class: 'fine' }, fmtDate(e.t), d != null && ` · ${d === 0 ? 'same as' : (d > 0 ? 'up ' : 'down ') + Math.abs(d) + ' points from'} the one before`),
+    const first = plan[0];
+    return h('section', { class: 'hero last', 'aria-labelledby': 'hero-h' },
+      h('p', { class: 'eyebrow' }, `Your last mock test · ${fmtDate(e.t)}`),
+      h('div', { class: 'score-row' },
+        h('h1', { id: 'hero-h', tabindex: '-1', class: 'score-big' }, e.pct + '%', h('span', { class: 'sr-only' }, ` in your last mock test, ${e.correct} of ${e.total} right`)),
+        h('span', { class: 'score-sub', 'aria-hidden': 'true' }, `${e.correct} of ${e.total} right`),
+        d != null && h('span', { class: 'delta ' + (d > 0 ? 'up' : d < 0 ? 'down' : 'same') },
+          d === 0 ? 'Same as the test before' : `${d > 0 ? '▲ up' : '▼ down'} ${Math.abs(d)} since the test before`)),
       groupBars(e.byGroup),
-      line && h('p', { class: 'verdict-line' }, line));
+      line && h('p', { class: 'verdict-line' }, line),
+      h('div', { class: 'cta-row' },
+        first
+          ? h('button', { class: 'btn primary big', type: 'button', onclick: first.start }, first.cta)
+          : h('button', { class: 'btn primary big', type: 'button', onclick: startMock }, 'Start a new mock test'),
+        first && h('button', { class: 'btn', type: 'button', onclick: startMock }, 'Start a new mock test')),
+      answerMode());
   }
 
-  function planList(e) {
+  function answerMode() {
+    const set = on => () => {
+      if (settings.typeGaps === on) return;
+      settings.typeGaps = on; saveSettings();
+      document.querySelectorAll('.mode input').forEach(i => { i.checked = (i.value === 'type') === on; });
+      announce(on ? 'You will type the answers.' : 'You will choose the answers.');
+    };
+    return h('fieldset', { class: 'mode' },
+      h('legend', null, 'Fill the gaps by'),
+      h('div', { class: 'seg' },
+        h('label', null, h('input', { type: 'radio', name: 'mode', value: 'type', checked: settings.typeGaps ? true : null, onchange: set(true) }), h('span', null, 'Typing')),
+        h('label', null, h('input', { type: 'radio', name: 'mode', value: 'choose', checked: settings.typeGaps ? null : true, onchange: set(false) }), h('span', null, 'Choosing'))));
+  }
+
+  function planRows(e) {
     const rows = [];
     const missed = e.missed.filter(id => qById[id]);
     if (missed.length) rows.push({
       title: `Your ${plural(missed.length, 'mistake')}`,
-      sub: 'Missed items come back until you get them right, mixed with a few fresh ones from the same topics.',
+      cta: `Practise your ${plural(missed.length, 'mistake')}`,
+      sub: 'They come back until you get them right.',
       start: () => startSession('retry', pickRetry(e), 'Retry: missed items')
     });
     Object.entries(e.byArea || {})
@@ -681,20 +690,47 @@
       .slice(0, 3)
       .forEach(x => rows.push({
         title: areaTitle(x.a),
-        sub: `${groupById[areaById[x.a].group].title} · ${x.c} of ${x.n} right in your last mock test`,
+        cta: `Practise ${areaTitle(x.a)}`,
+        group: areaById[x.a].group,
+        sub: `${x.c} of ${x.n} right last time`,
         start: () => startSession('area', pickArea(x.a), 'Area: ' + areaTitle(x.a))
       }));
     const weak = pickWeak();
     if (history.length > 1 && weak.length >= 5) rows.push({
       title: 'Weak spots',
-      sub: `${plural(weak.length, 'item')} you have missed before, across all your attempts.`,
+      cta: 'Practise your weak spots',
+      sub: `${plural(weak.length, 'item')} you have missed before`,
       start: () => startSession('weak', pagesFromItems(pickWeak()), 'Weak spots')
     });
-    if (!rows.length) return h('p', { class: 'empty' }, 'Nothing missed in your last mock test. Take another one to check it holds, or practise any area below.');
-    return h('ol', { class: 'plan-list' }, rows.map((r, i) => h('li', { class: 'prow' },
-      h('span', { class: 'pno', 'aria-hidden': 'true' }, String(i + 1)),
-      h('div', { class: 'pmain' }, h('strong', null, r.title), h('span', { class: 'topic-sub' }, r.sub)),
-      h('button', { class: 'btn small', type: 'button', 'aria-label': 'Start: ' + r.title, onclick: r.start }, 'Start'))));
+    return rows;
+  }
+
+  function planRow(r) {
+    return h('li', null, h('button', { class: 'prow', type: 'button', onclick: r.start },
+      h('span', { class: 'pmain' },
+        h('strong', null, r.title),
+        h('span', { class: 'topic-sub' }, r.group && h('span', { class: 'gtag ' + r.group }, groupById[r.group].title), r.group && ' · ', r.sub)),
+      h('span', { class: 'chev', 'aria-hidden': 'true' }, '›')));
+  }
+
+  function groupTile(g) {
+    return h('section', { class: 'grp ' + g.id, 'aria-labelledby': 'g-' + g.id },
+      h('h3', { id: 'g-' + g.id }, h('span', { class: 'gdot', 'aria-hidden': 'true' }), g.title, ' ', h('span', { class: 'en' }, g.en)),
+      h('ul', { class: 'areas' }, areasOf(g.id).map(a => {
+        const m = mastery(q => q.area === a.id);
+        const topics = areaTopics(a.id).filter(t => QUESTIONS.filter(q => q.area === a.id && q.topic === t).length >= HOME_TOPIC_MIN);
+        return h('li', { class: 'area' },
+          h('div', { class: 'area-head' },
+            h('div', { class: 'topic-main' },
+              h('h4', null, a.title),
+              m.seen > 0 && h('span', { class: 'topic-sub' }, `${m.pct}% right so far`)),
+            h('button', { class: 'btn small', type: 'button', onclick: () => startSession('area', pickArea(a.id), 'Area: ' + a.title) }, 'Practise', h('span', { class: 'sr-only' }, ' ' + a.title))),
+          m.seen > 0 && h('div', { class: 'meter thin ' + band(m.pct), role: 'img', 'aria-label': `${a.title}: ${m.pct}% right so far` }, h('span', { style: `width:${m.pct}%` })),
+          topics.length > 1 && h('details', { class: 'topics' },
+            h('summary', null, `Or one of ${topics.length} topics`),
+            h('div', { class: 'chips' }, topics.map(t =>
+              h('button', { class: 'chip-btn', type: 'button', 'aria-label': `Practise ${topicTitle(t)} (${a.title})`, onclick: () => startSession('topic', pickTopic(t, a.id), `Topic: ${topicTitle(t)} · ${a.title}`) }, topicTitle(t))))));
+      })));
   }
 
   /* ---------- Revise ---------- */
@@ -1245,7 +1281,7 @@
         ],
       h('h2', null, 'Settings and backup'),
       h('div', { class: 'card' },
-        typeToggle(),
+        answerMode(),
         h('label', { class: 'check' },
           h('input', { type: 'checkbox', checked: settings.strict ? true : null, onchange: ev => { settings.strict = ev.target.checked; saveSettings(); } }),
           h('span', null, 'Strict spelling: typed answers must include letters like ą, č, ė exactly. When off, a missing mark inside a word still counts (you are shown the right spelling), but a missing mark on the last letter does not, because it usually changes the case (Palanga vs Palangą).')),
