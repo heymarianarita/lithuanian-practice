@@ -21,17 +21,17 @@ Every round shows one item per screen, with its exercise instruction on top. Num
 - **Practise an area or topic**: "Check" marks the item straight away. The bottom panel shows the right answer, your answer, why, and a link to the revision card.
 - **Weak spots**: items you got wrong before.
 - **Retry missed** (from the results page): your missed items plus a few fresh ones from the same topics. Missed items come back until you get them right. The score counts first tries only.
-- **Word drill** (Words in the menu): you see the English and type or choose the Lithuanian, following the Typing / Choosing switch. Pick any of the word groups (family, people, food, market, places, feelings, describing words, time, phrases, verbs, nationalities, numbers) and a round of 10, 20 or all words. Missed words come back until right, are scored on the first try, and come first next round. Word rounds appear in History but stay out of the Žodynas / Gramatika reading.
+- **Word drill** (Words in the menu): you see the English and type or choose the Lithuanian, following the Typing / Choosing switch. Pick any of the word groups (family, people, food, market, places, feelings, describing words, time, phrases, verbs, nationalities, numbers) and a round of 10, 20 or all words. Missed words come back until right, are scored on the first try, and come first next round. Word rounds appear in My progress but stay out of the Žodynas / Gramatika reading.
 - **Results**: overall score, Žodynas and Gramatika side by side, which side is weaker (or "balanced"), the lowest area in the weaker side, and every mistake with your answer, the right answer, the reason, and a link to its revision card.
-- **History**: a chart (overall, Žodynas and Gramatika lines for mock tests; hollow points for practice rounds), a table of attempts, a long-term reading of where you are weaker across all attempts, and export/import.
+- **My progress**: a chart (overall, Žodynas and Gramatika lines for mock tests; hollow points for practice rounds), a table of attempts, a long-term reading of where you are weaker across all attempts, sign-in and sync, settings, and export/import.
 
 ## Your scores
 
-Scores are saved in `localStorage` under keys ending in `.v2`. Without signing in they stay on the device and browser you used. Use **History → Export backup** to save a file, and **Import backup** to load it elsewhere. Backups from the first version of the site cannot be imported because they have no group data.
+Scores are saved in `localStorage` under keys ending in `.v2`. Without signing in they stay on the device and browser you used. Use **My progress → Export backup** to save a file, and **Import backup** to load it elsewhere. Backups from the first version of the site cannot be imported because they have no group data.
 
 ## Sign in and sync (optional)
 
-Signing in saves your progress to an account so the phone and the laptop share it. It uses [Supabase](https://supabase.com) (free plan): you sign in with Google or with a link sent to your email, no password. Until `sync-config.js` is filled in, the site stays local-only and the **Sign in** page says sign-in is not switched on.
+Signing in saves your progress to an account so the phone and the laptop share it. It uses [Supabase](https://supabase.com) (free plan): you sign in with Google or with a link sent to your email, no password. Until `sync-config.js` is filled in, the site stays local-only and the **Account and sync** section of **My progress** says sign-in is not switched on.
 
 How syncing works: the site syncs when you open it, after every finished round and after a settings change. Attempts from both devices are combined (nothing is overwritten). For per-question counts the device that has seen the question more often wins. **Delete all data** while signed in also clears the account. Signing out keeps your progress on the device.
 
@@ -45,7 +45,7 @@ One-time setup (about 10 minutes):
    ```
    This key is safe to publish on GitHub Pages; the table rules from step 2 protect the data. Never put the `service_role` / secret key here.
 4. Open **Authentication → URL Configuration**. Set **Site URL** to your GitHub Pages address, and add the same address (plus `http://localhost:8765/` for testing) under **Redirect URLs**. The email link and Google only send you back to addresses on this list.
-5. Upload the changed `sync-config.js`, open the site, click **Sign in**, enter your email, and click **Sign in** in the email **in the same browser**. The email uses Supabase's default template; nothing needs editing.
+5. Upload the changed `sync-config.js`, open the site, go to **My progress → Account and sync**, enter your email, and click **Sign in** in the email **in the same browser**. The email uses Supabase's default template; nothing needs editing.
 
 The email link (like Google) needs the site's web address, so it does not work when `index.html` is opened as a file. If you later set up your own email sender (custom SMTP) in Supabase, you can add `{{ .Token }}` to the Magic Link and Confirm signup templates; the site then also accepts the 6-digit code ("Got a 6-digit code instead?").
 
@@ -63,7 +63,7 @@ Google sign-in sends you to Google and back to the site's web address, so it wor
    - Click Create and copy the **Client ID** and **Client secret**.
 4. Back in Supabase (**Authentication → Sign In / Providers → Google**): switch it on, paste the Client ID and Client secret, and save.
 5. In **Authentication → URL Configuration**, add your site under **Redirect URLs**: `https://<your-username>.github.io/<repository-name>/` (and `http://localhost:8765/` for testing).
-6. In `sync-config.js`, set `google: true` and upload it. The **Sign in** page now shows **Continue with Google** above the email form.
+6. In `sync-config.js`, set `google: true` and upload it. The **Account and sync** section now shows **Continue with Google** above the email form.
 
 Google's screen says "continue to xxxx.supabase.co"; showing your own name there needs a paid custom domain, and it does not affect anything else. If you sign in with Google and with the email code using the same address, Supabase treats them as the same account.
 

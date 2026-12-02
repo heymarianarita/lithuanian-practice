@@ -266,7 +266,7 @@ async function run(browser, r) {
   ok(spell.join() === 'false,true,true,true,false', `spelling rules (ending strict, mid-word lenient, letter items strict): ${spell.join(', ')}`);
 
   // 6. History
-  await page.goto(URL + '#/history');
+  await page.goto(URL + '#/progress');
   const attempts = await page.locator('table.tbl.wide tbody tr').count();
   ok(attempts >= 4, `history: ${attempts} attempts in the table`);
   ok(await page.locator('.chart svg polyline.ln-o').count() === 1 && await page.locator('.chart svg polyline.ln-z').count() === 1 && await page.locator('.chart svg polyline.ln-g').count() === 1, 'history: overall, Žodynas and Gramatika lines');
@@ -292,6 +292,7 @@ async function run(browser, r) {
 
   // Sign-in is off until sync-config.js is filled in
   await page.goto(URL + '#/account');
+  ok((await page.locator('h1').innerText()) === 'My progress' && await page.locator('.nav a[aria-current="page"]').innerText() === 'My progress', 'old #/account and #/history links open My progress');
   ok(/not switched on yet/.test(await page.locator('#app').innerText()), 'account: explains that sign-in is not set up');
   const merge = await page.evaluate(() => {
     const m = window.LT_APP.mergeData;
@@ -462,7 +463,6 @@ async function syncFlow(browser, shots) {
   const page = await newPage(browser, 1000, fakeCloud);
   const cloud = () => page.evaluate(() => window.__cloud);
   await page.goto(URL + '#/account');
-  ok((await page.locator('.nav a[data-nav="account"]').innerText()) === 'Sign in', 'sync: nav shows "Sign in"');
   const gBtn = page.getByRole('button', { name: 'Continue with Google' });
   ok(await gBtn.isDisabled(), 'sync: Google button is off when the site is opened as a file');
   await page.evaluate(() => { window.LT_SYNC.googleHere = true; location.hash = '#/history'; });
@@ -490,8 +490,7 @@ async function syncFlow(browser, shots) {
   await page.locator('#acc-code').fill('123456');
   await page.getByRole('button', { name: 'Sign in with the code' }).click();
   await page.waitForFunction(() => /Synced at/.test((document.getElementById('sync-status') || {}).textContent || ''));
-  ok((await page.locator('h1').innerText()) === 'Account', 'sync: signed in');
-  ok((await page.locator('.nav a[data-nav="account"]').innerText()) === 'Account', 'sync: nav shows "Account"');
+  ok(/Signed in as mariana@example.com/.test(await page.locator('#acct-box').innerText()), 'sync: signed in');
   const localLen = await page.evaluate(() => JSON.parse(localStorage.getItem('ltA1.history.v2')).length);
   ok(localLen === 1, `sync: attempt from the other device arrived (${localLen})`);
   if (shots) await page.screenshot({ path: path.join(OUT, 'account-signed-in.png') });
@@ -510,7 +509,7 @@ async function syncFlow(browser, shots) {
   await page.goto(URL + '#/account');
   await page.getByRole('button', { name: 'Sign out' }).click();
   await page.waitForSelector('#acc-email');
-  ok((await page.locator('.nav a[data-nav="account"]').innerText()) === 'Sign in', 'sync: signed out');
+  ok(await page.locator('#acct-box #acc-email').count() === 1, 'sync: signed out');
   ok(page.errors.length === 0, 'sync: no console errors' + (page.errors.length ? ': ' + page.errors.slice(0, 3).join(' | ') : ''));
   await page.context().close();
 }

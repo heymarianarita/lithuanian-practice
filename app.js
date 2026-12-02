@@ -1,5 +1,5 @@
 /* Lithuanian A1.1 practice (v2). Plain JavaScript, no build step, no backend.
-   Scores live in this browser's localStorage. Use Export on the History page to back them up. */
+   Scores live in this browser's localStorage. Use Export on the My progress page to back them up. */
 (function () {
   'use strict';
 
@@ -149,11 +149,11 @@
   }
   function rerenderIfIdle() {
     const name = location.hash.replace(/^#\/?/, '').split('/')[0];
-    if (!session || session.done) { if (['', 'history', 'account'].includes(name)) route(); }
+    if (session && !session.done) return;
+    if (name === '') route();
+    else if (['progress', 'history', 'account'].includes(name)) { const y = window.scrollY; viewProgress(); window.scrollTo(0, y); }
   }
   function refreshAccountBits() {
-    const link = document.querySelector('.nav a[data-nav="account"]');
-    if (link) link.textContent = acct.user ? 'Account' : 'Sign in';
     const st = document.getElementById('sync-status');
     if (st) st.replaceWith(syncStatus());
   }
@@ -658,9 +658,8 @@
     if (name === 'test' && session && !session.done) return viewTest();
     if (name === 'results' && session && session.done) return viewResults();
     if (name === 'revise') { mark('revise'); return arg ? viewCard(decodeURIComponent(arg)) : viewReviseIndex(); }
-    if (name === 'history') { mark('history'); return viewHistory(); }
+    if (['progress', 'history', 'account'].includes(name)) { mark('progress'); return viewProgress(name === 'account'); }
     if (name === 'words') { mark('words'); return viewWords(); }
-    if (name === 'account') { mark('account'); return viewAccount(); }
     mark('home');
     return viewHome();
   }
@@ -1325,7 +1324,7 @@
       revisePara(q, false));
   }
 
-  /* ---------- History ---------- */
+  /* ---------- My progress (history, account, settings) ---------- */
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   function marker(kind, cx, cy, title) {
     const t = title ? `<title>${esc(title)}</title>` : '';
@@ -1375,7 +1374,7 @@
     return out;
   }
 
-  function viewHistory() {
+  function viewProgress(toAccount) {
     const rows = history.slice().reverse();
     const all = combined(history);
     const longReading = groupReading(all.byGroup, all.byArea);
@@ -1394,7 +1393,7 @@
           if (d.version !== 2) { alert('That backup is from the first version of this site. Its scores have no Žodynas / Gramatika data, so v2 starts fresh instead.'); return; }
           if (!confirm(`Replace your current data with this file (${d.history.length} attempts)?`)) return;
           history = d.history; stats = d.stats; if (d.settings) settings = Object.assign(settings, d.settings);
-          saveAll(); queueSync(); viewHistory(); announce('Imported.');
+          saveAll(); queueSync(); viewProgress(); announce('Imported.');
         } catch (e) { alert('That file does not look like an export from this site.'); }
       };
       rd.readAsText(f);
@@ -1402,7 +1401,7 @@
     } });
 
     mount(
-      h('h1', { tabindex: '-1' }, 'History'),
+      h('h1', { tabindex: '-1' }, 'My progress'),
       history.length === 0
         ? h('p', { class: 'lede' }, 'No attempts yet. Take a mock test and your scores will appear here.')
         : [
@@ -1442,6 +1441,9 @@
                 h('div', { class: 'topic-actions' }, h('button', { class: 'btn small ghost', type: 'button', onclick: () => startSession('area', pickArea(a.id), 'Area: ' + a.title) }, 'Practise'))))));
           })
         ],
+      h('section', { class: 'acct', 'aria-labelledby': 'acct-h' },
+        h('h2', { id: 'acct-h' }, 'Account and sync'),
+        h('div', { id: 'acct-box' })),
       h('h2', null, 'Settings and backup'),
       h('div', { class: 'card' },
         answerMode(),
@@ -1450,7 +1452,7 @@
           h('span', null, 'Strict spelling: typed answers must include letters like ą, č, ė exactly. When off, a missing mark inside a word still counts (you are shown the right spelling), but a missing mark on the last letter does not, because it usually changes the case (Palanga vs Palangą).')),
         h('p', { class: 'fine' }, storageOK
           ? (acct.user ? 'You are signed in, so your scores sync to your account. A backup file is still a good extra copy.'
-            : 'Your scores are saved in this browser only. Sign in (top right) to sync them between phone and laptop, or export a backup file now and then.')
+            : 'Your scores are saved in this browser only. Sign in above to sync them between phone and laptop, or export a backup file now and then.')
           : 'Saving is blocked in this browser, so nothing is stored between visits.'),
         h('div', { class: 'cta-row' },
           h('button', { class: 'btn', type: 'button', onclick: () => download(`lithuanian-a1-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ version: 2, history, stats, settings }, null, 2)) }, 'Export backup'),
@@ -1458,25 +1460,30 @@
           file,
           h('button', { class: 'btn danger', type: 'button', onclick: () => {
             const msg = acct.user ? 'Delete all your scores and progress, on this device and in your account? This cannot be undone.' : 'Delete all your scores and progress on this device? This cannot be undone.';
-            if (confirm(msg)) { history = []; stats = {}; syncMeta.resetAt = Date.now(); saveAll(); syncNow(); viewHistory(); }
+            if (confirm(msg)) { history = []; stats = {}; syncMeta.resetAt = Date.now(); saveAll(); syncNow(); viewProgress(); }
           } }, 'Delete all data')))
     );
+    viewAccount();
+    if (toAccount) document.getElementById('acct-h').scrollIntoView();
   }
 
   /* ---------- Account (sign in to sync) ---------- */
   let signin = { step: 'email', email: '', busy: false, error: '', info: '' };
 
   function viewAccount() {
-    const intro = h('p', { class: 'lede' }, 'Signing in only saves your progress to your account, so you can carry on from your phone or another computer. Without signing in, everything still works and stays in this browser.');
+    const box = document.getElementById('acct-box');
+    if (!box) return;
+    const fill = (...nodes) => box.replaceChildren(...nodes.flat(Infinity).filter(Boolean));
+    const intro = h('p', null, 'Signing in only saves your progress to your account, so you can carry on from your phone or another computer. Without signing in, everything still works and stays in this browser.');
     if (!SYNC.configured) {
-      return mount(h('h1', { tabindex: '-1' }, 'Sign in'), intro,
+      return fill(intro,
         h('div', { class: 'card' },
           h('p', null, h('strong', null, 'Sign-in is not switched on yet.')),
           h('p', { class: 'fine' }, 'It needs a free Supabase project. The steps are in README.md under “Sign in and sync”; once sync-config.js has the project address and key, this page shows a sign-in form.')));
     }
     if (acct.user) {
       signin = { step: 'email', email: '', busy: false, error: '', info: '' };
-      return mount(h('h1', { tabindex: '-1' }, 'Account'),
+      return fill(
         h('div', { class: 'card account' },
           h('p', null, 'Signed in as ', h('strong', null, acct.user.email || 'you'), '.'),
           syncStatus(),
@@ -1509,7 +1516,7 @@
       h('button', { class: 'btn google', type: 'button', disabled: !SYNC.googleHere || signin.busy || null,
         onclick: () => run(() => SYNC.signInWithGoogle()) },
         h('span', { class: 'g-mark', 'aria-hidden': 'true' }, 'G'), 'Continue with Google'));
-    const page = (...cards) => mount(h('h1', { tabindex: '-1' }, 'Sign in'), intro, urlAlert, fileNote, cards);
+    const page = (...cards) => fill(intro, urlAlert, fileNote, cards);
 
     if (signin.step === 'email') {
       const email = h('input', { class: 'field', id: 'acc-email', type: 'email', autocomplete: 'email', inputmode: 'email', required: true, value: signin.email || null, placeholder: 'you@example.com' });
@@ -1526,7 +1533,7 @@
         err,
         h('button', { class: 'btn primary', type: 'submit', disabled: !SYNC.linkHere || signin.busy || null }, signin.busy ? 'Sending…' : 'Email me a sign-in link'));
       page(google, google && h('p', { class: 'or' }, 'or use your email'), form);
-      if (!signin.busy && !google && SYNC.linkHere) email.focus();
+      if (signin.error && SYNC.linkHere) email.focus();
       return;
     }
 
