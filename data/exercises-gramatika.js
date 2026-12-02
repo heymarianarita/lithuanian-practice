@@ -75,7 +75,7 @@
   });
 
   ex({
-    id: 'g-cas-2', group: G, area: 'cases', topic: 'motion', type: 'choose',
+    id: 'g-cas-2', group: G, area: 'cases', topic: 'motion', type: 'choose', noType: true,
     instr: 'Pasirinkite tinkamą žodį.', gloss: 'Choose į (places), pas (people) or namo (home).',
     items: [
       { q: 'Aš einu ___ teatrą.', a: 'į', opts: ['pas'], why: `A place → <b>į</b> + accusative.` },
@@ -128,7 +128,7 @@
   });
 
   ex({
-    id: 'g-cas-6', group: G, area: 'cases', topic: 'imperative', type: 'choose',
+    id: 'g-cas-6', group: G, area: 'cases', topic: 'imperative', type: 'choose', noType: true,
     instr: 'Pasirinkite tinkamą formą.', gloss: 'Some (genitive) or one whole thing (accusative)?',
     items: [
       { q: 'Andriau, paduok ___! (some bread)', a: 'duonos', opts: ['duoną'], why: `An indefinite amount of something you can divide → genitive: <b>duonos</b>.` },
@@ -281,16 +281,16 @@
   });
 
   ex({
-    id: 'g-pro-3', group: G, area: 'pronouns', topic: 'questions', type: 'choose',
+    id: 'g-pro-3', group: G, area: 'pronouns', topic: 'questions', type: 'choose', noType: true,
     instr: 'Pasirinkite tinkamą žodį.', gloss: 'Choose koks / kokia / kokie or šis / tas in the right form.',
     items: [
       { q: '___ tavo telefono numeris?', a: 'Koks', opts: ['Kokia', 'Kokie'], why: `Numeris is masculine singular → <b>koks</b>.` },
       { q: '___ šiandien diena?', a: 'Kokia', opts: ['Koks', 'Kokios'], why: `Diena is feminine singular → <b>kokia</b>.` },
       { q: '___ tavo tėvai?', a: 'Kokie', opts: ['Kokios', 'Koks'], why: `Tėvai is masculine plural → <b>kokie</b>.` },
-      { q: '___ kavinė yra prie banko.', a: 'Ši', opts: ['Šis', 'Šios'], typeAlts: ['Ta'], why: `Kavinė is feminine singular → <b>ši</b> (this).`, topic: 'possessives' },
-      { q: '___ berniukai yra broliai.', a: 'Tie', opts: ['Tos', 'Tas'], typeAlts: ['Šie'], why: `Berniukai is masculine plural → <b>tie</b> (those).`, topic: 'possessives' },
-      { q: '___ moteris yra mano teta.', a: 'Ta', opts: ['Tas', 'Tos'], typeAlts: ['Ši'], why: `Moteris is feminine singular → <b>ta</b> (that).`, topic: 'possessives' },
-      { q: '___ mergaitės yra lietuvės.', a: 'Šios', opts: ['Šie', 'Ši'], typeAlts: ['Tos'], why: `Mergaitės is feminine plural → <b>šios</b> (these).`, topic: 'possessives' }
+      { q: '___ kavinė yra prie banko.', a: 'Ši', opts: ['Šis', 'Šios'], why: `Kavinė is feminine singular → <b>ši</b> (this).`, topic: 'possessives' },
+      { q: '___ berniukai yra broliai.', a: 'Tie', opts: ['Tos', 'Tas'], why: `Berniukai is masculine plural → <b>tie</b> (those).`, topic: 'possessives' },
+      { q: '___ moteris yra mano teta.', a: 'Ta', opts: ['Tas', 'Tos'], why: `Moteris is feminine singular → <b>ta</b> (that).`, topic: 'possessives' },
+      { q: '___ mergaitės yra lietuvės.', a: 'Šios', opts: ['Šie', 'Ši'], why: `Mergaitės is feminine plural → <b>šios</b> (these).`, topic: 'possessives' }
     ]
   });
 

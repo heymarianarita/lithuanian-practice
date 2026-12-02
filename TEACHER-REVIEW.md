@@ -1431,19 +1431,15 @@ Word bank: iš, į, pas, prie, be, po, prieš, namo
    - Wrong options: Kokios, Koks
    - Why: Tėvai is masculine plural → **kokie**.
 4. **Ši** kavinė yra prie banko.
-   - Also accepted when typed: Ta
    - Wrong options: Šis, Šios
    - Why: Kavinė is feminine singular → **ši** (this).
 5. **Tie** berniukai yra broliai.
-   - Also accepted when typed: Šie
    - Wrong options: Tos, Tas
    - Why: Berniukai is masculine plural → **tie** (those).
 6. **Ta** moteris yra mano teta.
-   - Also accepted when typed: Ši
    - Wrong options: Tas, Tos
    - Why: Moteris is feminine singular → **ta** (that).
 7. **Šios** mergaitės yra lietuvės.
-   - Also accepted when typed: Tos
    - Wrong options: Šie, Ši
    - Why: Mergaitės is feminine plural → **šios** (these).
 
@@ -2770,10 +2766,9 @@ They follow rules the cards teach, but the words themselves do not appear there:
 When "Type the answer instead of choosing" is on, these items also accept a second answer, because without the options both are correct Lithuanian:
 
 - būti (`g-vrb-2`): *esu / nesu*, *esame / nesame*, *yra / nėra* (twice), *nesi / esi*, *esate / nesate*;
-- *Kur \_\_\_ brolis?*: *tavo* or *jūsų*;
-- this/that (`g-pro-3`): *Ši / Ta kavinė*, *Tie / Šie berniukai*, *Ta / Ši moteris*, *Šios / Tos mergaitės*.
+- *Kur \_\_\_ brolis?*: *tavo* or *jūsų*.
 
-These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement exercise `g-agr-1`, *Imk vieną \_\_\_*, *Rytą aš geriu kavą \_\_\_ arbatą* (where *ir* would also be correct) and the two "married" items.
+These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement exercise `g-agr-1`, the short closed sets (*koks / kokia / kokie* and *šis / tas* in `g-pro-3`, *į / pas / namo* in `g-cas-2`, some or one in `g-cas-6`, and the loose *Which preposition fits?* and *Kokie / Kokios* questions), *Imk vieną \_\_\_*, *Rytą aš geriu kavą \_\_\_ arbatą* (where *ir* would also be correct) and the two "married" items.
 
 #### Cases in the singular and plural (`caseforms`, exercises `g-cas-8` to `g-cas-10`)
 

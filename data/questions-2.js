@@ -182,9 +182,9 @@
   f('adjectives', 'vidurinė → ___ (feminine plural)', 'vidurinės',     `Fem. plural: -ė → <b>-ės</b>.`);
   tag('gramatika', 'pronouns');
   m('adjectives', 'Which fits "___ vaikai?" (What are the children like?)', 'Kokie', ['Koks', 'Kokia', 'Kokios'],
-    `Plural masculine → <b>kokie</b>. (Koks/kokia are singular; kokios is feminine plural.)`);
+    `Plural masculine → <b>kokie</b>. (Koks/kokia are singular; kokios is feminine plural.)`, { noType: true });
   m('adjectives', 'Which fits "___ moterys?" (What are the women like?)', 'Kokios', ['Kokie', 'Kokia', 'Koks'],
-    `Plural feminine → <b>kokios</b>.`);
+    `Plural feminine → <b>kokios</b>.`, { noType: true });
   tag('gramatika', 'agreement');
   m('adjectives', 'What does "jaunesnis" mean?', 'younger', ['youngest', 'older', 'oldest'],
     `jaun-as + <b>-esnis</b> = younger. The superlative is <i>jauniausias</i>.`);

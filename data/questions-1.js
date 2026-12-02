@@ -169,9 +169,9 @@
   f('motion', 'Mes ___ prie baro. (susitikti)', 'susitinkame', `Susitikti: susitinku, susitinki, susitinka, <b>susitinkame</b>, susitinkate, susitinka.`);
   tag('gramatika', 'cases');
   m('motion', 'Which preposition fits? Aš einu ___ banką.', 'į', ['pas', 'prie', 'iš'],
-    `Places and things → <b>į</b> + accusative.`);
+    `Places and things → <b>į</b> + accusative.`, { noType: true });
   m('motion', 'Which preposition fits? Tu važiuoji ___ gydytoją.', 'pas', ['į', 'prie', 'iš'],
-    `People (and their places) → <b>pas</b> + accusative.`);
+    `People (and their places) → <b>pas</b> + accusative.`, { noType: true });
   f('motion', 'Važiuoju ___ draugą. (to a friend — preposition)', 'pas', `A friend is a person → <b>pas</b>.`);
   m('motion', 'How do you say "I am going home" (on foot)?', 'Einu namo', ['Einu į namą', 'Einu namą', 'Einu pas namą'],
     `<b>Namo</b> is an adverb of direction; it already means "homeward", so no <i>į</i>. "Į namą" would mean into the building.`);

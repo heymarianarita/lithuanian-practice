@@ -48,10 +48,9 @@ They follow rules the cards teach, but the words themselves do not appear there:
 When "Type the answer instead of choosing" is on, these items also accept a second answer, because without the options both are correct Lithuanian:
 
 - būti (`g-vrb-2`): *esu / nesu*, *esame / nesame*, *yra / nėra* (twice), *nesi / esi*, *esate / nesate*;
-- *Kur ___ brolis?*: *tavo* or *jūsų*;
-- this/that (`g-pro-3`): *Ši / Ta kavinė*, *Tie / Šie berniukai*, *Ta / Ši moteris*, *Šios / Tos mergaitės*.
+- *Kur ___ brolis?*: *tavo* or *jūsų*.
 
-These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement exercise `g-agr-1`, *Imk vieną ___*, *Rytą aš geriu kavą ___ arbatą* (where *ir* would also be correct) and the two "married" items.
+These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement exercise `g-agr-1`, the short closed sets (*koks / kokia / kokie* and *šis / tas* in `g-pro-3`, *į / pas / namo* in `g-cas-2`, some or one in `g-cas-6`, and the loose *Which preposition fits?* and *Kokie / Kokios* questions), *Imk vieną ___*, *Rytą aš geriu kavą ___ arbatą* (where *ir* would also be correct) and the two "married" items.
 
 ## Cases in the singular and plural (`caseforms`, exercises `g-cas-8` to `g-cas-10`)
 
