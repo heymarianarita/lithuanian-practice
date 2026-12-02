@@ -349,16 +349,16 @@ window.LT_TOPICS = [
     id: 'caseforms', chapter: 'c5', title: 'Cases in the singular and plural', lessons: 'Lessons 6, 9 and 14',
     html: `
 <p>First ask the question, then check the number: <b>one</b> thing or <b>more</b>?</p>
-<table class="tbl"><thead><tr><th>Question</th><th>When</th><th>Singular</th><th>Plural</th></tr></thead><tbody>
-<tr><td><b>Kas?</b> (nominative)</td><td>the subject; after 2–9</td><td>draugas · kavinė</td><td>draugai · kavinės</td></tr>
-<tr><td><b>Ką?</b> (accusative)</td><td>after į, pas; the object of turėti, mėgti…</td><td>draugą · kavinę</td><td>draugus · kavines</td></tr>
-<tr><td><b>Kur?</b> (locative)</td><td>where something is; no preposition</td><td>Kaune · kavinėje</td><td>Trakuose · kavinėse</td></tr>
-<tr><td><b>Ko?</b> (genitive)</td><td>after iš, prie, be, po; after a negative</td><td>draugo · kavinės</td><td>not covered yet</td></tr>
+<table class="tbl"><thead><tr><th>Question</th><th>One</th><th>More</th></tr></thead><tbody>
+<tr><td><b>Kas?</b><br><small>subject; after 2–9</small></td><td>draugas<br>kavinė</td><td>draugai<br>kavinės</td></tr>
+<tr><td><b>Ką?</b><br><small>after į, pas; object of turėti, mėgti</small></td><td>draugą<br>kavinę</td><td>draugus<br>kavines</td></tr>
+<tr><td><b>Kur?</b><br><small>where it is; no preposition</small></td><td>Kaune<br>kavinėje</td><td>Trakuose<br>kavinėse</td></tr>
+<tr><td><b>Ko?</b><br><small>after iš, prie, be, po; after a negative</small></td><td>draugo<br>kavinės</td><td><small>not covered yet</small></td></tr>
 </tbody></table>
 <table class="tbl"><thead><tr><th>Plural (kas?)</th><th>Ką?</th><th>Kur?</th></tr></thead><tbody>
 <tr><td>-ai: Trakai, draugai</td><td>-us: Trakus, draugus</td><td>-uose: Trakuose</td></tr>
 <tr><td>-iai: Šiauliai</td><td></td><td>-iuose: Šiauliuose</td></tr>
-<tr><td>-ės: Fabijoniškės, kavinės</td><td>-es: Fabijoniškes, kavines</td><td>-ėse: Fabijoniškėse, kavinėse</td></tr>
+<tr><td>-ės: kavinės</td><td>-es: kavines</td><td>-ėse: kavinėse</td></tr>
 </tbody></table>
 <p>Some place names are always plural: <i>Trakai</i>, <i>Šiauliai</i>, <i>Fabijoniškės</i>. So: <i>Gyvenu Trakuose. Važiuoju į Trakus.</i></p>`
   },
