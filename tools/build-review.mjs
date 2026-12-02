@@ -118,13 +118,21 @@ export function render() {
   return out.join('\n');
 }
 
+// The footer date only moves when the content above it changes, so the file does not go stale overnight.
+const FOOTER = /\n---\n\n\*Created by Mariana Rita; Last updated on [^*]+\*\n$/;
+const footer = date => `\n---\n\n*Created by Mariana Rita; Last updated on ${date}*\n`;
+const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const readOld = () => (fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '');
+export const isCurrent = () => { const old = readOld(); return FOOTER.test(old) && old.replace(FOOTER, '') === render(); };
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const text = render();
-  const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+  const body = render();
+  const old = readOld();
   if (process.argv.includes('--check')) {
-    if (old !== text) { console.error('TEACHER-REVIEW.md is out of date. Run: node tools/build-review.mjs'); process.exit(1); }
+    if (!isCurrent()) { console.error('TEACHER-REVIEW.md is out of date. Run: node tools/build-review.mjs'); process.exit(1); }
     console.log('TEACHER-REVIEW.md is up to date.');
   } else {
+    const text = isCurrent() ? old : body + footer(today());
     fs.writeFileSync(OUT, text);
     console.log(old === text ? 'TEACHER-REVIEW.md unchanged.' : 'TEACHER-REVIEW.md updated.');
   }

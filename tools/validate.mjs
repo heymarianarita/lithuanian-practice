@@ -95,8 +95,8 @@ for (const c of VOCAB) {
   }
 }
 
-const { render, OUT } = await import('./build-review.mjs');
-if (!fs.existsSync(OUT) || fs.readFileSync(OUT, 'utf8') !== render()) errors.push('TEACHER-REVIEW.md is out of date: run node tools/build-review.mjs');
+const { isCurrent } = await import('./build-review.mjs');
+if (!isCurrent()) errors.push('TEACHER-REVIEW.md is out of date: run node tools/build-review.mjs');
 
 const loose = Q.filter(q => !q.ex).length;
 console.log(`Word drill: ${wordCount} words in ${VOCAB.length} groups.`);
