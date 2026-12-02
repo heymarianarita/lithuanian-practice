@@ -83,7 +83,8 @@ export function render() {
       if (!exs.length) continue;
       p(`### ${g.title} (${g.en}): ${a.title}`, '');
       for (const e of exs) {
-        p(`#### Exercise ${num(e.id)}. ${md(e.instr)}`, '', `*${md(e.gloss)}*`, '');
+        const theme = (TOPICS.find(t => t.id === e.topic) || { title: '' }).title;
+        p(`#### ${theme ? md(theme) + ': ' : ''}Exercise ${num(e.id)}. ${md(e.instr)}`, '', `*${md(e.gloss)}*`, '');
         if (e.bank) p(`Word bank: ${list(e.bank)}`, '');
         if (e.text) p(`> ${md(e.text)}`, '');
         e.items.forEach((q, i) => p(item(q, i + 1)));
