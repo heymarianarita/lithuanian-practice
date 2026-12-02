@@ -72,6 +72,14 @@ Written in the formats of the class handouts. The content is new: none of it is 
 - `z-cls-4` and `z-cls-5`: *virti kiaušiniai* and *kepti kiaušiniai* as the plurals of *virtas* and *keptas*.
 - `z-cls-6`: both the 12-hour and 24-hour forms are accepted (*ketvirtą* or *šešioliktą valandą*, *pusę penktos* or *pusę septynioliktos*).
 
+## Lesson 21 words (fruit, vegetables, herbs, flavours, colours)
+
+- *Bazilikai* (basil) is written in the plural, as in the lesson notes. The word drill also accepts *bazilikas*.
+- The notes give *virti, verda* and *pirkti, perka*. The site also uses *aš verdu, mes verdame* and *tu perki, jūs perkate* (exercise `g-cls-15`).
+- `g-cls-14` uses *gabaliuką pyrago* (a piece of → genitive) and *dar vieną citriną* (one more → accusative).
+- `g-cls-13` uses plural adjective forms that follow the adjectives card: *geltoni bananai, žali žirniai, šviežios braškės*. Plurals of *saldus* and *rūgštus* (*saldžios, rūgščios*) are avoided.
+- The site does not ask for past forms (*pusryčiavo, norėjo, mėgo, gėrė, valgė, darė, kepė, virė, davė, pirko*).
+
 ## How the site marks answers
 
 - **Word order.** The usual alternatives are accepted, e.g. *Ar tu kalbi lietuviškai?* and *Ar tu lietuviškai kalbi?*. If the exam accepts only one order, the extra alternatives in `data/exercises-gramatika.js` (`g-sen-*`) and in the `o(...)` items should be removed.

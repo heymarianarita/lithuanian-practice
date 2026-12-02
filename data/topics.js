@@ -463,7 +463,13 @@ window.LT_TOPICS = [
 <ul>
 <li>virtas boiled · kepta roast/baked · sotus full (only people) · alkanas hungry.</li>
 <li>Verbs: valgyti eat · gerti drink · ragauti taste · imti take · paduoti pass · įdėti put in · įpilti pour in.</li>
-<li>Market: turgus · pardavėjas / pardavėja seller · gabaliukas piece · kilogramas · maišelis bag · kaina price · euras · centas · daržovės vegetables · agurkas cucumber · baklažanas aubergine.</li>
+<li>Market: turgus · pardavėjas / pardavėja seller · gabaliukas, gabalėlis piece · kilogramas · maišelis bag · kaina price · euras · centas · sriuba soup · salotos salad.</li>
+<li><b>Daržovės</b> (vegetables): agurkas cucumber · baklažanas aubergine · burokėlis beetroot · bulvė potato · cukinija courgette · česnakas garlic · kopūstas cabbage · moliūgas pumpkin · morka carrot · pomidoras tomato · pupelės beans · svogūnas onion · žirniai peas.</li>
+<li><b>Vaisiai</b> (fruit): apelsinas orange · bananas · citrina lemon · kriaušė pear · obuolys apple. <b>Uogos</b> (berries): avietės raspberries · braškės strawberries · serbentai currants · vynuogės grapes · vyšnios cherries. Riešutai nuts.</li>
+<li><b>Prieskoniai</b> (spices and herbs, usually plural): bazilikai basil · kmynai caraway · krapai dill · lauro lapai bay leaves · mėtos mint · petražolės parsley · pipirai pepper · raudonėliai oregano.</li>
+<li>Flavours: saldus / saldi sweet · rūgštus / rūgšti sour · šviežias fresh · senas stale · riebus / riebi fatty · rūkytas smoked · žalias raw.</li>
+<li>Colours: baltas white · geltonas yellow · mėlynas blue · raudonas red · žalias green (žalias is also "raw").</li>
+<li>Verbs: daryti, daro <i>ką?</i> do, make · kepti, kepa <i>ką?</i> fry, bake · virti, <b>verda</b> <i>ką?</i> boil, cook · duoti, duoda <i>ką? ko?</i> give · pirkti, <b>perka</b> <i>ką? ko?</i> buy. With <i>ko?</i> it means "some": <i>Perku sūrio.</i> A piece of: <i>gabaliukas pyrago</i>.</li>
 </ul>`
   }
 ];

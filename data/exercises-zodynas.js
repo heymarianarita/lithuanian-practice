@@ -308,4 +308,93 @@
       { a: 'gyventi', opts: ['įdėti', 'įpilti', 'imti'], why: `Įdėti, įpilti and imti are kitchen and table actions (put in, pour in, take). <b>Gyventi</b> = to live.`, topic: 'foodvocab' }
     ]
   });
+
+  /* Lesson 21: fruit, vegetables, herbs, flavours and colours */
+  ex({
+    id: 'z-food-5', group: Z, area: 'food', topic: 'foodvocab', type: 'pair',
+    instr: 'Sujunkite žodžius.', gloss: 'Match each English vegetable with the Lithuanian word. One word is left over.',
+    extra: ['cukinija'],
+    items: [
+      { l: 'potato', r: 'bulvė', why: `<b>Bulvė</b> = potato. Lithuanians eat a lot of them!` },
+      { l: 'onion', r: 'svogūnas', why: `<b>Svogūnas</b> = onion.` },
+      { l: 'garlic', r: 'česnakas', why: `<b>Česnakas</b> = garlic.` },
+      { l: 'cabbage', r: 'kopūstas', why: `<b>Kopūstas</b> = cabbage.` },
+      { l: 'carrot', r: 'morka', why: `<b>Morka</b> = carrot.` },
+      { l: 'tomato', r: 'pomidoras', why: `<b>Pomidoras</b> = tomato.` },
+      { l: 'pumpkin', r: 'moliūgas', why: `<b>Moliūgas</b> = pumpkin. (Cukinija is courgette.)` },
+      { l: 'beetroot', r: 'burokėlis', why: `<b>Burokėlis</b> = beetroot.` }
+    ]
+  });
+
+  ex({
+    id: 'z-food-6', group: Z, area: 'food', topic: 'foodvocab', type: 'pair',
+    instr: 'Sujunkite žodžius.', gloss: 'Match each English fruit with the Lithuanian word. One word is left over.',
+    extra: ['serbentai'],
+    items: [
+      { l: 'apple', r: 'obuolys', why: `<b>Obuolys</b> = apple.` },
+      { l: 'pear', r: 'kriaušė', why: `<b>Kriaušė</b> = pear.` },
+      { l: 'lemon', r: 'citrina', why: `<b>Citrina</b> = lemon.` },
+      { l: 'orange', r: 'apelsinas', why: `<b>Apelsinas</b> = orange (the fruit).` },
+      { l: 'grapes', r: 'vynuogės', why: `<b>Vynuogės</b> = grapes (plural).` },
+      { l: 'cherries', r: 'vyšnios', why: `<b>Vyšnios</b> = cherries.` },
+      { l: 'strawberries', r: 'braškės', why: `<b>Braškės</b> = strawberries.` },
+      { l: 'raspberries', r: 'avietės', why: `<b>Avietės</b> = raspberries. (Serbentai are currants.)` }
+    ]
+  });
+
+  ex({
+    id: 'z-food-7', group: Z, area: 'food', topic: 'foodvocab', type: 'odd',
+    instr: 'Raskite žodį, kuris netinka.', gloss: 'Find the word that does not belong.',
+    items: [
+      { a: 'obuolys', opts: ['morka', 'bulvė', 'svogūnas'], why: `Three vegetables (daržovės) and one fruit: <b>obuolys</b> (apple).` },
+      { a: 'agurkas', opts: ['kriaušė', 'bananas', 'citrina'], why: `Three fruits (vaisiai) and one vegetable: <b>agurkas</b> (cucumber).` },
+      { a: 'krapai', opts: ['braškės', 'avietės', 'vyšnios'], why: `Three kinds of fruit and berries; <b>krapai</b> (dill) is a herb.` },
+      { a: 'pomidoras', opts: ['petražolės', 'mėtos', 'raudonėliai'], why: `Three herbs (parsley, mint, oregano); <b>pomidoras</b> is a vegetable.` },
+      { a: 'saldus', opts: ['baltas', 'geltonas', 'mėlynas'], why: `Three colours; <b>saldus</b> (sweet) is a flavour.` },
+      { a: 'mėlynas', opts: ['rūgštus', 'saldus', 'riebus'], why: `Three flavours; <b>mėlynas</b> (blue) is a colour.` },
+      { a: 'morka', opts: ['euras', 'centas', 'kaina'], why: `Three money words; <b>morka</b> (carrot) is food.` }
+    ]
+  });
+
+  ex({
+    id: 'z-food-8', group: Z, area: 'food', topic: 'foodvocab', type: 'choose',
+    instr: 'Pasirinkite tinkamą žodį.', gloss: 'Choose the word that fits the meaning. All the options have the right ending.',
+    items: [
+      { q: 'Citrina yra labai ___.', a: 'rūgšti', opts: ['saldi', 'riebi'], why: `A lemon is <b>rūgšti</b> (sour): rūgštus → feminine rūgšti.` },
+      { q: 'Medus yra ___.', a: 'saldus', opts: ['rūgštus', 'rūkytas'], why: `Honey is <b>saldus</b> (sweet).` },
+      { q: 'Pomidoras yra ___.', a: 'raudonas', opts: ['mėlynas', 'baltas'], why: `A tomato is <b>raudonas</b> (red).` },
+      { q: 'Pienas yra ___.', a: 'baltas', opts: ['geltonas', 'raudonas'], why: `Milk is <b>baltas</b> (white).` },
+      { q: 'Bananas yra ___.', a: 'geltonas', opts: ['mėlynas', 'baltas'], why: `A banana is <b>geltonas</b> (yellow).` },
+      { q: 'Ši duona nėra sena, ji yra ___.', a: 'šviežia', opts: ['saldi', 'rūkyta'], why: `Not stale (sena) → <b>šviežia</b> (fresh).` },
+      { q: 'Šis kumpis yra ___. (smoked)', a: 'rūkytas', opts: ['saldus', 'žalias'], why: `<b>Rūkytas</b> = smoked: <i>rūkytas kumpis</i>.` },
+      { q: 'Agurkas yra ___.', a: 'žalias', opts: ['raudonas', 'geltonas'], why: `A cucumber is <b>žalias</b> (green). Žalias also means raw.` }
+    ]
+  });
+
+  ex({
+    id: 'z-food-9', group: Z, area: 'food', topic: 'foodvocab', type: 'clue',
+    instr: 'Atspėkite žodį.', gloss: 'Guess the word from the clue.',
+    items: [
+      { q: 'You buy fruit and vegetables here from a seller.', a: 'turgus', why: `<b>Turgus</b> = market.` },
+      { q: 'One euro has a hundred of these.', a: 'centas', why: `<b>Centas</b> = cent; a hundred make one euras.` },
+      { q: 'How much something costs.', a: 'kaina', why: `<b>Kaina</b> = price.` },
+      { q: 'Hot food you eat with a spoon, often made with vegetables.', a: 'sriuba', why: `<b>Sriuba</b> = soup.` },
+      { q: 'A long orange vegetable.', a: 'morka', why: `<b>Morka</b> = carrot.` },
+      { q: 'A big orange vegetable you see in autumn.', a: 'moliūgas', why: `<b>Moliūgas</b> = pumpkin.` },
+      { q: 'A small yellow, sour fruit.', a: 'citrina', why: `<b>Citrina</b> = lemon (rūgšti, sour).` }
+    ]
+  });
+
+  ex({
+    id: 'z-food-10', group: Z, area: 'food', topic: 'foodvocab', type: 'tf',
+    instr: 'Perskaitykite tekstą. Teisingas ar neteisingas?', gloss: 'At the market. Read the text. True or false?',
+    text: 'Šeštadienį Rūta ir jos brolis Tomas eina į turgų. Rūta perka didelį moliūgą ir kopūstą. Tomas labai mėgsta vaisius: jis perka obuolį, kriaušę ir citriną. Pardavėja yra labai draugiška ir duoda jam maišelį. Vakare Rūta verda sriubą, o Tomas kepa pyragą.',
+    items: [
+      { q: 'Rūta perka vaisius.', a: false, why: `Rūta buys a pumpkin and a cabbage: <b>daržoves</b> (vegetables). Tomas buys the fruit.` },
+      { q: 'Tomas perka citriną.', a: true, why: `<i>Jis perka obuolį, kriaušę ir <b>citriną</b>.</i>` },
+      { q: 'Pardavėja nėra draugiška.', a: false, why: `<i>Pardavėja yra <b>labai draugiška</b>.</i>` },
+      { q: 'Vakare Tomas verda sriubą.', a: false, why: `Rūta <b>verda</b> (cooks) the soup; Tomas <b>kepa</b> (bakes) a pie.` },
+      { q: 'Moliūgas yra didelis.', a: true, why: `<i>Rūta perka <b>didelį</b> moliūgą.</i>` }
+    ]
+  });
 })();

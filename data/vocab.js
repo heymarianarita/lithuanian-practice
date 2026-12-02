@@ -83,16 +83,61 @@ window.LT_VOCAB = [
       ['chocolate', 'šokoladas'],
       ['sweets', 'saldainiai', 'Plural.'],
       ['pizza', 'pica', '"Some pizza": <i>imk picos</i>.', 'imperative'],
+      ['soup', 'sriuba'],
+      ['salad', 'salotos', 'Plural.']
+    ]
+  },
+  {
+    id: 'fruitveg', title: 'Fruit and vegetables', topic: 'foodvocab',
+    words: [
       ['vegetables', 'daržovės', 'Plural.'],
       ['cucumber', 'agurkas'],
-      ['aubergine', 'baklažanas']
+      ['aubergine', 'baklažanas'],
+      ['beetroot', 'burokėlis'],
+      ['potato', 'bulvė'],
+      ['courgette', 'cukinija'],
+      ['garlic', 'česnakas'],
+      ['cabbage', 'kopūstas'],
+      ['pumpkin', 'moliūgas'],
+      ['carrot', 'morka'],
+      ['tomato', 'pomidoras'],
+      ['beans', 'pupelės', 'Plural.'],
+      ['onion', 'svogūnas'],
+      ['peas', 'žirniai', 'Plural.'],
+      ['fruit', 'vaisiai', 'Plural; one fruit is <i>vaisius</i>.'],
+      ['orange (the fruit)', 'apelsinas'],
+      ['banana', 'bananas'],
+      ['lemon', 'citrina'],
+      ['pear', 'kriaušė'],
+      ['apple', 'obuolys'],
+      ['berries', 'uogos', 'Plural.'],
+      ['raspberries', 'avietės', 'Plural.'],
+      ['strawberries', 'braškės', 'Plural.'],
+      ['currants', 'serbentai', 'Plural.'],
+      ['grapes', 'vynuogės', 'Plural.'],
+      ['cherries', 'vyšnios', 'Plural.'],
+      ['nuts', 'riešutai', 'Plural.']
+    ]
+  },
+  {
+    id: 'herbs', title: 'Herbs and spices', topic: 'foodvocab',
+    words: [
+      ['spices', 'prieskoniai', 'Plural.'],
+      ['basil', ['bazilikai', 'bazilikas'], 'Herbs are usually plural in Lithuanian.'],
+      ['caraway seeds', 'kmynai'],
+      ['dill', 'krapai'],
+      ['bay leaves', 'lauro lapai'],
+      ['mint', 'mėtos'],
+      ['parsley', 'petražolės'],
+      ['pepper', 'pipirai'],
+      ['oregano', 'raudonėliai']
     ]
   },
   {
     id: 'market', title: 'Market and cooking', topic: 'foodvocab',
     words: [
       ['market', 'turgus'],
-      ['piece', 'gabaliukas'],
+      ['piece', ['gabaliukas', 'gabalėlis'], 'A piece <i>of</i> something takes the genitive: <i>gabaliukas pyrago</i>.'],
       ['kilogram', 'kilogramas'],
       ['bag', 'maišelis'],
       ['price', 'kaina'],
@@ -100,6 +145,23 @@ window.LT_VOCAB = [
       ['cent', 'centas'],
       ['boiled', ['virtas', 'virta']],
       ['roast, baked', ['keptas', 'kepta']]
+    ]
+  },
+  {
+    id: 'flavours', title: 'Flavours and colours', topic: 'foodvocab',
+    words: [
+      ['sweet', ['saldus', 'saldi'], 'An -us adjective: feminine <i>saldi</i>.'],
+      ['sour', ['rūgštus', 'rūgšti'], 'An -us adjective: feminine <i>rūgšti</i>.'],
+      ['fresh', ['šviežias', 'šviežia']],
+      ['stale (not fresh)', ['senas', 'sena'], '<i>Senas</i> also means "old".'],
+      ['fatty, rich', ['riebus', 'riebi'], 'An -us adjective: feminine <i>riebi</i>.'],
+      ['smoked', ['rūkytas', 'rūkyta']],
+      ['raw', ['žalias', 'žalia'], '<i>Žalias</i> also means "green".'],
+      ['white', ['baltas', 'balta']],
+      ['yellow', ['geltonas', 'geltona']],
+      ['blue', ['mėlynas', 'mėlyna']],
+      ['red', ['raudonas', 'raudona']],
+      ['green', ['žalias', 'žalia'], '<i>Žalias</i> also means "raw".']
     ]
   },
   {
@@ -254,6 +316,10 @@ window.LT_VOCAB = [
       ['to eat', 'valgyti', 'aš valgau, tu valgai, jis valgo.'],
       ['to know', 'žinoti', 'aš žinau, tu žinai, jis žino.'],
       ['to do, to make', 'daryti', 'aš darau, tu darai, jis daro.'],
+      ['to fry, bake, roast', 'kepti', 'aš kepu, tu kepi, jis kepa.', 'foodvocab'],
+      ['to boil, to cook', 'virti', 'The stem changes: aš verdu, tu verdi, jis verda.', 'foodvocab'],
+      ['to give', 'duoti', 'aš duodu, tu duodi, jis duoda. Imperative: <i>duok</i>.', 'foodvocab'],
+      ['to buy', 'pirkti', 'The stem changes: aš perku, tu perki, jis perka.', 'foodvocab'],
       ['to take', 'imti', 'aš imu, tu imi, jis ima.'],
       ['to go (on foot)', 'eiti', 'aš einu, tu eini, jis eina.', 'motion'],
       ['to go (by car, bus…)', 'važiuoti', 'aš važiuoju, tu važiuoji, jis važiuoja.', 'motion'],

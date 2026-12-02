@@ -2,9 +2,9 @@
 
 Everything the practice site asks, shown with the answer it accepts as correct. Please mark anything that is wrong, unnatural, or outside the A1.1 course (chapters 1 to 7).
 
-- **Part 1: Exercises** (68 exercises, 418 items), in the style of the workbook. These make up the mock test.
+- **Part 1: Exercises** (77 exercises, 485 items), in the style of the workbook. These make up the mock test.
 - **Part 2: Question bank** (282 questions), used in practice by topic.
-- **Part 3: Word list** (281 words), English → Lithuanian, for the vocabulary drill.
+- **Part 3: Word list** (332 words), English → Lithuanian, for the vocabulary drill.
 - **Part 4: Open questions**: forms and rules I was not sure about.
 
 Each item shows the correct answer in **bold**. "Wrong options" are the other choices offered: they should all be wrong. "Why" is the short explanation shown after a mistake.
@@ -510,6 +510,132 @@ Word bank: tėtis, vardas, sesuo, studentė, močiutė, mažas
 4. Jonas mėgsta mėsą. → **Neteisingas**
    - Why: *Nemėgstu mėsos* = I do not like meat. He likes fish (žuvį).
 
+#### z-food-5: Sujunkite žodžius.
+
+*Match each English vegetable with the Lithuanian word. One word is left over.*
+
+1. potato ↔ **bulvė**
+   - Why: **Bulvė** = potato. Lithuanians eat a lot of them!
+2. onion ↔ **svogūnas**
+   - Why: **Svogūnas** = onion.
+3. garlic ↔ **česnakas**
+   - Why: **Česnakas** = garlic.
+4. cabbage ↔ **kopūstas**
+   - Why: **Kopūstas** = cabbage.
+5. carrot ↔ **morka**
+   - Why: **Morka** = carrot.
+6. tomato ↔ **pomidoras**
+   - Why: **Pomidoras** = tomato.
+7. pumpkin ↔ **moliūgas**
+   - Why: **Moliūgas** = pumpkin. (Cukinija is courgette.)
+8. beetroot ↔ **burokėlis**
+   - Why: **Burokėlis** = beetroot.
+
+#### z-food-6: Sujunkite žodžius.
+
+*Match each English fruit with the Lithuanian word. One word is left over.*
+
+1. apple ↔ **obuolys**
+   - Why: **Obuolys** = apple.
+2. pear ↔ **kriaušė**
+   - Why: **Kriaušė** = pear.
+3. lemon ↔ **citrina**
+   - Why: **Citrina** = lemon.
+4. orange ↔ **apelsinas**
+   - Why: **Apelsinas** = orange (the fruit).
+5. grapes ↔ **vynuogės**
+   - Why: **Vynuogės** = grapes (plural).
+6. cherries ↔ **vyšnios**
+   - Why: **Vyšnios** = cherries.
+7. strawberries ↔ **braškės**
+   - Why: **Braškės** = strawberries.
+8. raspberries ↔ **avietės**
+   - Why: **Avietės** = raspberries. (Serbentai are currants.)
+
+#### z-food-7: Raskite žodį, kuris netinka.
+
+*Find the word that does not belong.*
+
+1. Odd one out: **obuolys** (the others: morka, bulvė, svogūnas)
+   - Why: Three vegetables (daržovės) and one fruit: **obuolys** (apple).
+2. Odd one out: **agurkas** (the others: kriaušė, bananas, citrina)
+   - Why: Three fruits (vaisiai) and one vegetable: **agurkas** (cucumber).
+3. Odd one out: **krapai** (the others: braškės, avietės, vyšnios)
+   - Why: Three kinds of fruit and berries; **krapai** (dill) is a herb.
+4. Odd one out: **pomidoras** (the others: petražolės, mėtos, raudonėliai)
+   - Why: Three herbs (parsley, mint, oregano); **pomidoras** is a vegetable.
+5. Odd one out: **saldus** (the others: baltas, geltonas, mėlynas)
+   - Why: Three colours; **saldus** (sweet) is a flavour.
+6. Odd one out: **mėlynas** (the others: rūgštus, saldus, riebus)
+   - Why: Three flavours; **mėlynas** (blue) is a colour.
+7. Odd one out: **morka** (the others: euras, centas, kaina)
+   - Why: Three money words; **morka** (carrot) is food.
+
+#### z-food-8: Pasirinkite tinkamą žodį.
+
+*Choose the word that fits the meaning. All the options have the right ending.*
+
+1. Citrina yra labai **rūgšti**.
+   - Wrong options: saldi, riebi
+   - Why: A lemon is **rūgšti** (sour): rūgštus → feminine rūgšti.
+2. Medus yra **saldus**.
+   - Wrong options: rūgštus, rūkytas
+   - Why: Honey is **saldus** (sweet).
+3. Pomidoras yra **raudonas**.
+   - Wrong options: mėlynas, baltas
+   - Why: A tomato is **raudonas** (red).
+4. Pienas yra **baltas**.
+   - Wrong options: geltonas, raudonas
+   - Why: Milk is **baltas** (white).
+5. Bananas yra **geltonas**.
+   - Wrong options: mėlynas, baltas
+   - Why: A banana is **geltonas** (yellow).
+6. Ši duona nėra sena, ji yra **šviežia**.
+   - Wrong options: saldi, rūkyta
+   - Why: Not stale (sena) → **šviežia** (fresh).
+7. Šis kumpis yra **rūkytas**. (smoked)
+   - Wrong options: saldus, žalias
+   - Why: **Rūkytas** = smoked: *rūkytas kumpis*.
+8. Agurkas yra **žalias**.
+   - Wrong options: raudonas, geltonas
+   - Why: A cucumber is **žalias** (green). Žalias also means raw.
+
+#### z-food-9: Atspėkite žodį.
+
+*Guess the word from the clue.*
+
+1. You buy fruit and vegetables here from a seller. → **turgus**
+   - Why: **Turgus** = market.
+2. One euro has a hundred of these. → **centas**
+   - Why: **Centas** = cent; a hundred make one euras.
+3. How much something costs. → **kaina**
+   - Why: **Kaina** = price.
+4. Hot food you eat with a spoon, often made with vegetables. → **sriuba**
+   - Why: **Sriuba** = soup.
+5. A long orange vegetable. → **morka**
+   - Why: **Morka** = carrot.
+6. A big orange vegetable you see in autumn. → **moliūgas**
+   - Why: **Moliūgas** = pumpkin.
+7. A small yellow, sour fruit. → **citrina**
+   - Why: **Citrina** = lemon (rūgšti, sour).
+
+#### z-food-10: Perskaitykite tekstą. Teisingas ar neteisingas?
+
+*At the market. Read the text. True or false?*
+
+> Šeštadienį Rūta ir jos brolis Tomas eina į turgų. Rūta perka didelį moliūgą ir kopūstą. Tomas labai mėgsta vaisius: jis perka obuolį, kriaušę ir citriną. Pardavėja yra labai draugiška ir duoda jam maišelį. Vakare Rūta verda sriubą, o Tomas kepa pyragą.
+
+1. Rūta perka vaisius. → **Neteisingas**
+   - Why: Rūta buys a pumpkin and a cabbage: **daržoves** (vegetables). Tomas buys the fruit.
+2. Tomas perka citriną. → **Teisingas**
+   - Why: *Jis perka obuolį, kriaušę ir **citriną**.*
+3. Pardavėja nėra draugiška. → **Neteisingas**
+   - Why: *Pardavėja yra **labai draugiška**.*
+4. Vakare Tomas verda sriubą. → **Neteisingas**
+   - Why: Rūta **verda** (cooks) the soup; Tomas **kepa** (bakes) a pie.
+5. Moliūgas yra didelis. → **Teisingas**
+   - Why: *Rūta perka **didelį** moliūgą.*
+
 ### Žodynas (vocabulary): Verb meanings
 
 #### z-vrb-1: Sujunkite veiksmažodį ir reikšmę.
@@ -697,6 +823,27 @@ Word bank: tėtis, vardas, sesuo, studentė, močiutė, mažas
    - Why: **nemėgsta**, with the genitive *grietinės*.
 8. Mes **norime** vandens. (norėti)
    - Why: mes → **norime**; norėti takes the genitive *vandens*.
+
+#### g-cls-15: Parašykite tinkamą formą.
+
+*Write the verb in the present tense.*
+
+1. Mama **kepa** pyragą. (kepti)
+   - Why: Kepti: kepu, kepi, **kepa** (jis, ji).
+2. Aš **verdu** sriubą. (virti)
+   - Why: Virti changes its stem: **verdu**, verdi, verda.
+3. Ką tu **perki** turguje? (pirkti)
+   - Why: Pirkti changes its stem: perku, **perki**, perka.
+4. Pardavėja **duoda** man maišelį. (duoti)
+   - Why: Duoti: duodu, duodi, **duoda**.
+5. Vakare mes **verdame** bulves. (virti)
+   - Why: Virti: mes **verdame**.
+6. Ar jūs **perkate** obuolius? (pirkti)
+   - Why: Pirkti: jūs **perkate**.
+7. Ką jūs **darote** šeštadienį? (daryti)
+   - Why: Daryti: darau, darai, daro, darome, **darote**.
+8. Aš **kepu** vištieną. (kepti)
+   - Why: Kepti: aš **kepu**.
 
 ### Gramatika (grammar): Cases
 
@@ -1033,6 +1180,35 @@ Word bank: iš, į, pas, prie, be, po, prieš, namo
 8. Mes visi esame iš **Klaipėdos**. (Klaipėda)
    - Why: **Iš** + genitive: -a → **-os**.
 
+#### g-cls-14: Išbraukite netinkamą formą.
+
+*Some (genitive) or the whole thing / one (accusative)? Cross out the wrong form.*
+
+1. Mama, duok man **duonos**! (some bread)
+   - Wrong options: duoną
+   - Why: "Some" of something you can divide → genitive: **duonos**.
+2. Turguje aš perku vieną **moliūgą**.
+   - Wrong options: moliūgo
+   - Why: One whole thing → accusative: **vieną moliūgą**.
+3. Prašom, duokite man **medaus**. (some honey)
+   - Wrong options: medų
+   - Why: "Some" honey → genitive: medus → **medaus**.
+4. Jonas perka vieną **kopūstą**.
+   - Wrong options: kopūsto
+   - Why: A precise number → accusative: **vieną kopūstą**.
+5. Pardavėja, duokite dar vieną **citriną**.
+   - Wrong options: citrinos
+   - Why: *Dar vieną* (one more) → accusative: **citriną**.
+6. Ar tu perki **sūrio**? (some cheese)
+   - Wrong options: sūrį
+   - Why: "Some" cheese → genitive: **sūrio**.
+7. Mes neperkame **mėsos**.
+   - Wrong options: mėsą
+   - Why: After a negative verb → always genitive: **neperkame mėsos**.
+8. Prašom, imk gabaliuką **pyrago**.
+   - Wrong options: pyragą
+   - Why: A piece *of* something → genitive: **gabaliuką pyrago**.
+
 ### Gramatika (grammar): Agreement and plurals
 
 #### g-agr-1: Pasirinkite tinkamą būdvardžio formą.
@@ -1176,6 +1352,27 @@ Word bank: iš, į, pas, prie, be, po, prieš, namo
 7. Kur dirba tavo **protingos** seserys?
    - Wrong options: protinga
    - Why: Seserys is feminine plural → **protingos**.
+
+#### g-cls-13: Parašykite tinkamą formą.
+
+*Make the describing word agree with the noun: masculine or feminine, one or more.*
+
+1. **šviežia** duona (šviežias)
+   - Why: Duona is feminine: -as → **-a**.
+2. **saldi** kriaušė (saldus)
+   - Why: Kriaušė is feminine: -us → **-i**.
+3. **rūkyta** žuvis (rūkytas)
+   - Why: Žuvis is feminine (ji), even with -is: **rūkyta**.
+4. **raudonas** obuolys (raudonas)
+   - Why: Obuolys is masculine: no change, **raudonas**.
+5. **geltoni** bananai (geltonas)
+   - Why: Bananai is masculine plural: -as → **-i**.
+6. **šviežios** braškės (šviežias)
+   - Why: Braškės is feminine plural: -as → **-os**.
+7. **žali** žirniai (žalias)
+   - Why: Žirniai is masculine plural: -as → **-i**.
+8. **rūgšti** citrina (rūgštus)
+   - Why: Citrina is feminine: -us → **-i**.
 
 ### Gramatika (grammar): Pronouns and questions
 
@@ -2197,16 +2394,61 @@ The drill shows the English and the learner types or picks the Lithuanian. Where
 | chocolate | šokoladas |  |
 | sweets | saldainiai | Plural. |
 | pizza | pica | "Some pizza": *imk picos*. |
+| soup | sriuba |  |
+| salad | salotos | Plural. |
+
+### Fruit and vegetables
+
+| English | Lietuviškai | Note |
+| --- | --- | --- |
 | vegetables | daržovės | Plural. |
 | cucumber | agurkas |  |
 | aubergine | baklažanas |  |
+| beetroot | burokėlis |  |
+| potato | bulvė |  |
+| courgette | cukinija |  |
+| garlic | česnakas |  |
+| cabbage | kopūstas |  |
+| pumpkin | moliūgas |  |
+| carrot | morka |  |
+| tomato | pomidoras |  |
+| beans | pupelės | Plural. |
+| onion | svogūnas |  |
+| peas | žirniai | Plural. |
+| fruit | vaisiai | Plural; one fruit is *vaisius*. |
+| orange (the fruit) | apelsinas |  |
+| banana | bananas |  |
+| lemon | citrina |  |
+| pear | kriaušė |  |
+| apple | obuolys |  |
+| berries | uogos | Plural. |
+| raspberries | avietės | Plural. |
+| strawberries | braškės | Plural. |
+| currants | serbentai | Plural. |
+| grapes | vynuogės | Plural. |
+| cherries | vyšnios | Plural. |
+| nuts | riešutai | Plural. |
+
+### Herbs and spices
+
+| English | Lietuviškai | Note |
+| --- | --- | --- |
+| spices | prieskoniai | Plural. |
+| basil | bazilikai / bazilikas | Herbs are usually plural in Lithuanian. |
+| caraway seeds | kmynai |  |
+| dill | krapai |  |
+| bay leaves | lauro lapai |  |
+| mint | mėtos |  |
+| parsley | petražolės |  |
+| pepper | pipirai |  |
+| oregano | raudonėliai |  |
 
 ### Market and cooking
 
 | English | Lietuviškai | Note |
 | --- | --- | --- |
 | market | turgus |  |
-| piece | gabaliukas |  |
+| piece | gabaliukas / gabalėlis | A piece *of* something takes the genitive: *gabaliukas pyrago*. |
 | kilogram | kilogramas |  |
 | bag | maišelis |  |
 | price | kaina |  |
@@ -2214,6 +2456,23 @@ The drill shows the English and the learner types or picks the Lithuanian. Where
 | cent | centas |  |
 | boiled | virtas / virta |  |
 | roast, baked | keptas / kepta |  |
+
+### Flavours and colours
+
+| English | Lietuviškai | Note |
+| --- | --- | --- |
+| sweet | saldus / saldi | An -us adjective: feminine *saldi*. |
+| sour | rūgštus / rūgšti | An -us adjective: feminine *rūgšti*. |
+| fresh | šviežias / šviežia |  |
+| stale (not fresh) | senas / sena | *Senas* also means "old". |
+| fatty, rich | riebus / riebi | An -us adjective: feminine *riebi*. |
+| smoked | rūkytas / rūkyta |  |
+| raw | žalias / žalia | *Žalias* also means "green". |
+| white | baltas / balta |  |
+| yellow | geltonas / geltona |  |
+| blue | mėlynas / mėlyna |  |
+| red | raudonas / raudona |  |
+| green | žalias / žalia | *Žalias* also means "raw". |
 
 ### Places
 
@@ -2368,6 +2627,10 @@ The drill shows the English and the learner types or picks the Lithuanian. Where
 | to eat | valgyti | aš valgau, tu valgai, jis valgo. |
 | to know | žinoti | aš žinau, tu žinai, jis žino. |
 | to do, to make | daryti | aš darau, tu darai, jis daro. |
+| to fry, bake, roast | kepti | aš kepu, tu kepi, jis kepa. |
+| to boil, to cook | virti | The stem changes: aš verdu, tu verdi, jis verda. |
+| to give | duoti | aš duodu, tu duodi, jis duoda. Imperative: *duok*. |
+| to buy | pirkti | The stem changes: aš perku, tu perki, jis perka. |
 | to take | imti | aš imu, tu imi, jis ima. |
 | to go (on foot) | eiti | aš einu, tu eini, jis eina. |
 | to go (by car, bus…) | važiuoti | aš važiuoju, tu važiuoji, jis važiuoja. |
@@ -2530,6 +2793,14 @@ Written in the formats of the class handouts. The content is new: none of it is 
 - `z-cls-3`: uses the vocative *Gintarai* (-as → -ai).
 - `z-cls-4` and `z-cls-5`: *virti kiaušiniai* and *kepti kiaušiniai* as the plurals of *virtas* and *keptas*.
 - `z-cls-6`: both the 12-hour and 24-hour forms are accepted (*ketvirtą* or *šešioliktą valandą*, *pusę penktos* or *pusę septynioliktos*).
+
+#### Lesson 21 words (fruit, vegetables, herbs, flavours, colours)
+
+- *Bazilikai* (basil) is written in the plural, as in the lesson notes. The word drill also accepts *bazilikas*.
+- The notes give *virti, verda* and *pirkti, perka*. The site also uses *aš verdu, mes verdame* and *tu perki, jūs perkate* (exercise `g-cls-15`).
+- `g-cls-14` uses *gabaliuką pyrago* (a piece of → genitive) and *dar vieną citriną* (one more → accusative).
+- `g-cls-13` uses plural adjective forms that follow the adjectives card: *geltoni bananai, žali žirniai, šviežios braškės*. Plurals of *saldus* and *rūgštus* (*saldžios, rūgščios*) are avoided.
+- The site does not ask for past forms (*pusryčiavo, norėjo, mėgo, gėrė, valgė, darė, kepė, virė, davė, pirko*).
 
 #### How the site marks answers
 

@@ -191,6 +191,52 @@
     ]
   });
 
+  /* ---------- Gramatika: lesson 21 (market) ---------- */
+  ex({
+    id: 'g-cls-13', group: G, area: 'agreement', topic: 'adjectives', type: 'fill',
+    instr: 'Parašykite tinkamą formą.', gloss: 'Make the describing word agree with the noun: masculine or feminine, one or more.',
+    items: [
+      { q: '___ duona (šviežias)', a: 'šviežia', why: `Duona is feminine: -as → <b>-a</b>.` },
+      { q: '___ kriaušė (saldus)', a: 'saldi', why: `Kriaušė is feminine: -us → <b>-i</b>.` },
+      { q: '___ žuvis (rūkytas)', a: 'rūkyta', why: `Žuvis is feminine (ji), even with -is: <b>rūkyta</b>.` },
+      { q: '___ obuolys (raudonas)', a: 'raudonas', why: `Obuolys is masculine: no change, <b>raudonas</b>.` },
+      { q: '___ bananai (geltonas)', a: 'geltoni', why: `Bananai is masculine plural: -as → <b>-i</b>.` },
+      { q: '___ braškės (šviežias)', a: 'šviežios', why: `Braškės is feminine plural: -as → <b>-os</b>.` },
+      { q: '___ žirniai (žalias)', a: 'žali', why: `Žirniai is masculine plural: -as → <b>-i</b>.` },
+      { q: '___ citrina (rūgštus)', a: 'rūgšti', why: `Citrina is feminine: -us → <b>-i</b>.` }
+    ]
+  });
+
+  ex({
+    id: 'g-cls-14', group: G, area: 'cases', topic: 'imperative', type: 'choose', noType: true,
+    instr: 'Išbraukite netinkamą formą.', gloss: 'Some (genitive) or the whole thing / one (accusative)? Cross out the wrong form.',
+    items: [
+      { q: 'Mama, duok man ___! (some bread)', a: 'duonos', opts: ['duoną'], why: `"Some" of something you can divide → genitive: <b>duonos</b>.` },
+      { q: 'Turguje aš perku vieną ___.', a: 'moliūgą', opts: ['moliūgo'], why: `One whole thing → accusative: <b>vieną moliūgą</b>.` },
+      { q: 'Prašom, duokite man ___. (some honey)', a: 'medaus', opts: ['medų'], why: `"Some" honey → genitive: medus → <b>medaus</b>.` },
+      { q: 'Jonas perka vieną ___.', a: 'kopūstą', opts: ['kopūsto'], why: `A precise number → accusative: <b>vieną kopūstą</b>.` },
+      { q: 'Pardavėja, duokite dar vieną ___.', a: 'citriną', opts: ['citrinos'], why: `<i>Dar vieną</i> (one more) → accusative: <b>citriną</b>.` },
+      { q: 'Ar tu perki ___? (some cheese)', a: 'sūrio', opts: ['sūrį'], why: `"Some" cheese → genitive: <b>sūrio</b>.` },
+      { q: 'Mes neperkame ___.', a: 'mėsos', opts: ['mėsą'], why: `After a negative verb → always genitive: <b>neperkame mėsos</b>.` },
+      { q: 'Prašom, imk gabaliuką ___.', a: 'pyrago', opts: ['pyragą'], why: `A piece <i>of</i> something → genitive: <b>gabaliuką pyrago</b>.` }
+    ]
+  });
+
+  ex({
+    id: 'g-cls-15', group: G, area: 'verbs', topic: 'verbs', type: 'fill',
+    instr: 'Parašykite tinkamą formą.', gloss: 'Write the verb in the present tense.',
+    items: [
+      { q: 'Mama ___ pyragą. (kepti)', a: 'kepa', why: `Kepti: kepu, kepi, <b>kepa</b> (jis, ji).` },
+      { q: 'Aš ___ sriubą. (virti)', a: 'verdu', why: `Virti changes its stem: <b>verdu</b>, verdi, verda.` },
+      { q: 'Ką tu ___ turguje? (pirkti)', a: 'perki', why: `Pirkti changes its stem: perku, <b>perki</b>, perka.` },
+      { q: 'Pardavėja ___ man maišelį. (duoti)', a: 'duoda', why: `Duoti: duodu, duodi, <b>duoda</b>.` },
+      { q: 'Vakare mes ___ bulves. (virti)', a: 'verdame', why: `Virti: mes <b>verdame</b>.` },
+      { q: 'Ar jūs ___ obuolius? (pirkti)', a: 'perkate', why: `Pirkti: jūs <b>perkate</b>.` },
+      { q: 'Ką jūs ___ šeštadienį? (daryti)', a: 'darote', why: `Daryti: darau, darai, daro, darome, <b>darote</b>.` },
+      { q: 'Aš ___ vištieną. (kepti)', a: 'kepu', why: `Kepti: aš <b>kepu</b>.` }
+    ]
+  });
+
   /* ---------- Žodynas: people (reading text, dialogue) ---------- */
   const AGNE = 'Agnė ir jos vyras Darius gyvena Kaune. Darius dirba banke. Jie turi sūnų, jo vardas Matas. Matas dar yra mažas berniukas. Agnė dirba universitete. Agnės močiutė gyvena arti. Sekmadienį visa šeima pietauja pas močiutę.';
   ex({
