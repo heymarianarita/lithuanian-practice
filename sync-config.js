@@ -4,6 +4,6 @@
    make sure each person can only read and write their own progress. */
 window.LT_SYNC_CONFIG = {
   url: 'https://fistbobemljlmtnxzsub.supabase.co',
-  key: '',      // the publishable / anon key
+  key: 'sb_publishable_g8gn3msivpiRb764tdOFgA_It3bFDgr',
   google: false // true once the Google provider is switched on in Supabase (README, "Sign in with Google")
 };

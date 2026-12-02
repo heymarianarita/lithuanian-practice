@@ -14,7 +14,10 @@ fs.mkdirSync(OUT, { recursive: true });
 let failures = 0;
 const ok = (cond, msg) => { if (cond) console.log('  ✓ ' + msg); else { failures++; console.log('  ✗ ' + msg); } };
 
-async function newPage(browser, width = 1000, init) {
+// Keep the tests offline: sync is switched off unless a test brings its own stand-in.
+function noSync() { Object.defineProperty(window, 'LT_SYNC_CONFIG', { get: () => ({}), set: () => {} }); }
+
+async function newPage(browser, width = 1000, init = noSync) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true });
   const page = await ctx.newPage();
   if (init) await page.addInitScript(init);
