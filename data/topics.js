@@ -357,9 +357,14 @@ window.LT_TOPICS = [
 </tbody></table>
 <table class="tbl"><thead><tr><th>Plural (kas?)</th><th>Ką?</th><th>Kur?</th></tr></thead><tbody>
 <tr><td>-ai: Trakai, draugai</td><td>-us: Trakus, draugus</td><td>-uose: Trakuose</td></tr>
-<tr><td>-iai: Šiauliai</td><td></td><td>-iuose: Šiauliuose</td></tr>
+<tr><td>-iai: Šiauliai, broliai</td><td>-ius: Šiaulius, brolius</td><td>-iuose: Šiauliuose</td></tr>
+<tr><td>-os: tetos</td><td>-as: tetas</td><td></td></tr>
 <tr><td>-ės: kavinės</td><td>-es: kavines</td><td>-ėse: kavinėse</td></tr>
+<tr><td>-ys: stotys</td><td>-is: stotis</td><td></td></tr>
+<tr><td>-ūs: sūnūs</td><td>-us: sūnus</td><td></td></tr>
 </tbody></table>
+<p>Irregular <b>ką?</b> plurals: seseris, dukteris, šunis, žmones.</p>
+<p><b>Aš turiu / aš matau + ką?</b> The number takes the accusative too: <i>du / dvi</i> (no change), <i>tris</i>, <i>keturis / keturias</i>, <i>penkis / penkias</i>, <i>šešis / šešias</i>, <i>septynis / septynias</i>, <i>aštuonis / aštuonias</i>, <i>devynis / devynias</i>. So: <i>Turiu du brolius ir tris seseris. Matau penkias bandeles.</i></p>
 <p>Some place names are always plural: <i>Trakai</i>, <i>Šiauliai</i>, <i>Fabijoniškės</i>. So: <i>Gyvenu Trakuose. Važiuoju į Trakus.</i></p>`
   },
 

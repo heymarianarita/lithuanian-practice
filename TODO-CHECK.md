@@ -55,9 +55,22 @@ These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement
 
 ## Cases in the singular and plural (`caseforms`, exercises `g-cas-8` to `g-cas-10`)
 
-- Plural forms are limited to what lessons 6, 9 and 14 show: nominative plural, accusative plural **-ai → -us** and **-ės → -es** (*Trakus, draugus, tėvus, Fabijoniškes, kavines*), and locative plural **-ai → -uose**, **-ės → -ėse**. The plural genitive is left out.
+- Plural forms used: nominative plural, the full accusative plural (*draugus, brolius, tetas, kavines, stotis, sūnus*, and the irregular *seseris, dukteris, šunis, žmones*), which the "Aš turiu / aš matau + ką?" homework covers, and locative plural **-ai → -uose**, **-ės → -ėse**. The plural genitive is left out.
+- Numbers in the accusative (*du / dvi, tris, keturis / keturias, penkis / penkias … devynis / devynias*) are taken from the same homework (exercise `g-cls-6`).
 - *Šiauliuose* (-iai → -iuose) follows the notes' *Plauciskiai → Plauciskiuose*. Is that in scope?
 - The lesson 14 notes write the plural of *sūnus* as *Sūnus*; the site uses *sūnūs*.
+
+## Class-style exercises (`data/exercises-class.js`)
+
+Written in the formats of the class handouts. The content is new: none of it is copied from the workbook or from the homework.
+
+- `g-cls-1`: *Vakare aš važiuoju namo* and *Mano sesuo gyvena Klaipėdoje* are counted as "no preposition needed" (—).
+- `g-cls-3`: *Man patinka sultys*. *Sultys* only exists in the plural; the site keeps *patinka* (the same form for one or more). Is that right?
+- `g-cls-4` and `z-cls-4`: *sotus* is only used for people, as on the food card.
+- `g-cls-9`: *Pone Jonai, imkite …* uses the polite *-kite* form for one person.
+- `z-cls-3`: uses the vocative *Gintarai* (-as → -ai).
+- `z-cls-4` and `z-cls-5`: *virti kiaušiniai* and *kepti kiaušiniai* as the plurals of *virtas* and *keptas*.
+- `z-cls-6`: both the 12-hour and 24-hour forms are accepted (*ketvirtą* or *šešioliktą valandą*, *pusę penktos* or *pusę septynioliktos*).
 
 ## How the site marks answers
 

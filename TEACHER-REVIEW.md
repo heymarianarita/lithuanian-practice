@@ -2,7 +2,7 @@
 
 Everything the practice site asks, shown with the answer it accepts as correct. Please mark anything that is wrong, unnatural, or outside the A1.1 course (chapters 1 to 7).
 
-- **Part 1: Exercises** (49 exercises, 285 items), in the style of the workbook. These make up the mock test.
+- **Part 1: Exercises** (68 exercises, 418 items), in the style of the workbook. These make up the mock test.
 - **Part 2: Question bank** (282 questions), used in practice by topic.
 - **Part 3: Word list** (281 words), English → Lithuanian, for the vocabulary drill.
 - **Part 4: Open questions**: forms and rules I was not sure about.
@@ -141,6 +141,49 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 5. 2:00 — Dabar yra **antra** valanda.
    - Why: 2 → **antra** (like antradienis, the second day).
 
+#### z-cls-6: Parašykite, kelintą valandą susitinkame.
+
+*Write the time in words. Either the 12-hour or the 24-hour form is fine.*
+
+1. Susitinkame **septintą** valandą. (7.00)
+   - Why: "At" an hour → accusative: **septintą** valandą.
+2. Susitinkame **ketvirtą** valandą. (16.00)
+   - Also accepted: šešioliktą
+   - Why: 16.00 = **ketvirtą** (po pietų) or **šešioliktą**.
+3. Susitinkame **dešimtą** valandą. (22.00)
+   - Also accepted: dvidešimt antrą
+   - Why: 22.00 = **dešimtą** or **dvidešimt antrą**.
+4. Susitinkame **pusę vienuoliktos**. (10.30)
+   - Why: Half past = **pusę** + the *next* hour in the genitive: *pusę vienuoliktos*.
+5. Susitinkame **pusę septintos**. (6.30)
+   - Why: 6.30 → half of the seventh hour: **pusę septintos**.
+6. Susitinkame **pusę penktos**. (16.30)
+   - Also accepted: pusę septynioliktos
+   - Why: 16.30 → **pusę penktos** or **pusę septynioliktos**.
+
+#### z-cls-7: Sugrupuokite laiką.
+
+*Before noon (prieš pietus) or after noon (po pietų)?*
+
+1. 6.30 → **prieš pietus**
+   - Wrong options: po pietų
+   - Why: Before 12.00 → **prieš pietus** (a.m.).
+2. 13.00 → **po pietų**
+   - Wrong options: prieš pietus
+   - Why: After 12.00 → **po pietų** (p.m.).
+3. 10.00 → **prieš pietus**
+   - Wrong options: po pietų
+   - Why: Before noon → **prieš pietus**.
+4. 16.30 → **po pietų**
+   - Wrong options: prieš pietus
+   - Why: After noon → **po pietų**.
+5. 11.30 → **prieš pietus**
+   - Wrong options: po pietų
+   - Why: Still before noon → **prieš pietus**.
+6. 19.00 → **po pietų**
+   - Wrong options: prieš pietus
+   - Why: After noon → **po pietų**.
+
 ### Žodynas (vocabulary): Time words
 
 #### z-time-1: Sujunkite žodį ir reikšmę.
@@ -255,6 +298,63 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 4. Odd one out: **laimingas** (the others: vedęs, ištekėjusi, išsiskyręs)
    - Why: Vedęs, ištekėjusi and išsiskyręs describe marital status. **Laimingas** = happy.
 
+#### z-cls-1: Perskaitykite tekstą ir įrašykite praleistus žodžius.
+
+*Agnė’s family. Write the missing words from the box (one is not needed).*
+
+Word bank: vyras, dirba, sūnų, mažas, universitete, močiutė, pietauja, gyvena
+
+1. Agnė ir jos **vyras** Darius gyvena Kaune.
+   - Why: **Vyras** = husband: *jos vyras Darius*.
+2. Darius **dirba** banke.
+   - Why: **Dirba** banke = works at a bank.
+3. Jie turi **sūnų**, jo vardas Matas.
+   - Why: *Turėti* + accusative: sūnus → **sūnų**.
+4. Matas dar yra **mažas** berniukas.
+   - Why: **Mažas** berniukas = a little boy.
+5. Agnė dirba **universitete**.
+   - Why: Where → locative: **universitete** (at the university).
+6. Agnės **močiutė** gyvena arti.
+   - Why: **Močiutė** = grandmother (also *senelė*).
+7. Sekmadienį visa šeima **pietauja** pas močiutę.
+   - Why: **Pietauja** = has lunch / dinner.
+
+#### z-cls-2: Perskaitykite tekstą. Teisingas ar neteisingas?
+
+*Read the text. True or false?*
+
+> Agnė ir jos vyras Darius gyvena Kaune. Darius dirba banke. Jie turi sūnų, jo vardas Matas. Matas dar yra mažas berniukas. Agnė dirba universitete. Agnės močiutė gyvena arti. Sekmadienį visa šeima pietauja pas močiutę.
+
+1. Darius dirba universitete. → **Neteisingas**
+   - Why: *Darius dirba **banke***; Agnė works at the university.
+2. Agnė ir Darius turi dukterį. → **Neteisingas**
+   - Why: They have a **son**: *Jie turi sūnų*.
+3. Matas yra Agnės sūnus. → **Teisingas**
+   - Why: *Jie turi sūnų, jo vardas Matas.*
+4. Močiutė gyvena toli. → **Neteisingas**
+   - Why: *Močiutė gyvena **arti*** (near), not toli (far).
+5. Sekmadienį šeima pietauja pas močiutę. → **Teisingas**
+   - Why: *Sekmadienį visa šeima pietauja pas močiutę.*
+
+#### z-cls-3: Perskaitykite pokalbį ir įrašykite praleistus žodžius.
+
+*Rūta and Gintaras look at a family photo. Write the missing words from the box.*
+
+Word bank: tėtis, vardas, sesuo, studentė, močiutė, mažas
+
+1. Rūta: Gintarai, kas yra šis vyras? — Gintaras: Čia mano **tėtis**.
+   - Why: A man in a family photo, from the box → **tėtis** (dad).
+2. Rūta: Koks yra tavo tėčio **vardas**? — Gintaras: Algis.
+   - Why: *Koks yra … **vardas**?* = What is … name?
+3. Rūta: O kas yra ši jauna mergina? — Gintaras: Čia mano **sesuo** Ieva.
+   - Why: A young woman in his family → **sesuo** (sister).
+4. Rūta: Ar Ieva dirba? — Gintaras: Ne, ji yra **studentė**.
+   - Why: She does not work: she is a **studentė** (a woman student).
+5. Rūta: O kas yra ši sena moteris? — Gintaras: Čia mano **močiutė**.
+   - Why: An old woman → **močiutė** (grandmother).
+6. Rūta: O šis berniukas? — Gintaras: Čia aš. Čia aš dar labai **mažas**.
+   - Why: **Mažas** = little: *čia aš dar labai mažas*.
+
 ### Žodynas (vocabulary): Describing words
 
 #### z-adj-1: Sujunkite priešingos reikšmės žodžius.
@@ -311,6 +411,40 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
    - Why: **Puikus** = excellent (the adverb is puikiai).
 5. The opposite of senas. → **jaunas**
    - Why: senas = old ↔ **jaunas** = young.
+
+#### z-cls-4: Sujunkite žodžius.
+
+*Match each describing word with the noun it fits: the meaning and the ending must both fit.*
+
+1. virti ↔ **kiaušiniai**
+   - Why: **Virti kiaušiniai** = boiled eggs (masculine plural, -i).
+2. kepta ↔ **vištiena**
+   - Why: **Kepta vištiena** = roast chicken (feminine, -a).
+3. sotus ↔ **vaikas**
+   - Why: **Sotus** (full) is only said of people: *sotus vaikas*.
+4. alkana ↔ **mergaitė**
+   - Why: **Alkana mergaitė** = a hungry girl (feminine, -a).
+5. didelės ↔ **bandelės**
+   - Why: **Didelės bandelės** = big buns (feminine plural, -ės).
+
+#### z-cls-5: Įrašykite tinkamą žodį.
+
+*Not this, but the opposite: write the opposite word in the same form.*
+
+1. Mūsų kavinė ne tamsi, o **šviesi**.
+   - Why: tamsi (dark) ↔ **šviesi** (light): šviesus → feminine šviesi, like *kavinė*.
+2. Vaikas ne alkanas, o **sotus**.
+   - Why: alkanas (hungry) ↔ **sotus** (full).
+3. Mūsų butas ne didelis, o **mažas**.
+   - Why: didelis ↔ **mažas**.
+4. Senelė ne liūdna, o **linksma**.
+   - Why: liūdna ↔ **linksma**, feminine like *senelė*.
+5. Šie kiaušiniai ne kepti, o **virti**.
+   - Why: kepti (fried) ↔ **virti** (boiled): virtas → masculine plural virti, like *kiaušiniai*.
+6. Mano brolis ne senas, o **jaunas**.
+   - Why: senas ↔ **jaunas**.
+7. Kavinė ne triukšminga, o **tyli**.
+   - Why: triukšminga (noisy) ↔ **tyli** (quiet): tylus → feminine tyli.
 
 ### Žodynas (vocabulary): Food and market
 
@@ -517,6 +651,53 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 7. Studentai, **kalbėkite** lietuviškai! (kalbėti — jūs)
    - Why: The same pattern: kalbė-ti → **kalbėkite**.
 
+#### g-cls-9: Pasirinkite tinkamą veiksmažodžio formą.
+
+*Choose the verb form: asking someone to do something.*
+
+1. Mantai, **gerk** arbatos!
+   - Wrong options: gerti, geria
+   - Why: One friend (tu) → **gerk**: gerti minus -ti, plus -k.
+2. Ona ir Rūta, prašom, **ragaukite** pyrago!
+   - Wrong options: ragauja, ragauti
+   - Why: Two people (jūs) → **ragaukite**.
+3. Pone Jonai, **imkite** dar vieną bandelę!
+   - Wrong options: imk, ima
+   - Why: Polite (jūs) to a man you call *pone* → **imkite**.
+4. Lina, **paduok** man sūrio!
+   - Wrong options: paduoda, paduoti
+   - Why: tu → **paduok**.
+5. Tomai, **įpilk** pieno į kavą!
+   - Wrong options: įpila, įpilti
+   - Why: tu → **įpilk** (pour in).
+6. Draugai, **eikime** į kavinę!
+   - Wrong options: eina, eiti
+   - Why: "Let's" (mes) → **-kime**: eikime.
+7. Sauliau, **valgyk** košę!
+   - Wrong options: valgo, valgyti
+   - Why: tu → **valgyk**.
+
+#### g-cls-10: Parašykite tinkamą formą.
+
+*Write the verb in the present tense. "not" means add ne-.*
+
+1. Ar tu **nori** arbatos? (norėti)
+   - Why: Norėti: noriu, **nori**, nori, norime, norite, nori.
+2. Mes **pietaujame** kavinėje prie stoties. (pietauti)
+   - Why: Pietauti: pietauju, pietauji, pietauja, **pietaujame**, pietaujate.
+3. Mano vaikai labai **mėgsta** šokoladą. (mėgti)
+   - Why: Mėgti: mėgstu, mėgsti, **mėgsta** (jie), mėgstame, mėgstate.
+4. Aš **nevalgau** mėsos. (valgyti, not)
+   - Why: Valgyti: valgau → **nevalgau**, and then the genitive *mėsos*.
+5. Ką jūs **geriate** rytą? (gerti)
+   - Why: Gerti: geriu, geri, geria, geriame, **geriate**.
+6. Ar jie **pusryčiauja** namie? (pusryčiauti)
+   - Why: Pusryčiauti: jis, ji, jie → **pusryčiauja**.
+7. Jis **nemėgsta** grietinės. (mėgti, not)
+   - Why: **nemėgsta**, with the genitive *grietinės*.
+8. Mes **norime** vandens. (norėti)
+   - Why: mes → **norime**; norėti takes the genitive *vandens*.
+
 ### Gramatika (grammar): Cases
 
 #### g-cas-1: Parašykite tinkamą formą.
@@ -716,6 +897,142 @@ Word bank: iš, į, pas, prie, be, po, prieš, namo
 8. mergaitė → Kas? (plural) → **mergaitės**
    - Why: Nominative plural: -ė → **-ės**.
 
+#### g-cls-1: Įrašykite tinkamą prielinksnį į, pas, prie, iš, jeigu reikia.
+
+*Add į, pas, prie or iš where one is needed. Choose — when no preposition is needed.*
+
+1. Šiandien vakare aš einu **į** teatrą.
+   - Wrong options: pas, prie, iš, —
+   - Why: Going to a place → **į** + accusative: *į teatrą*.
+2. Ar tu važiuoji **pas** senelius?
+   - Wrong options: į, prie, iš, —
+   - Why: Going to people → **pas** + accusative: *pas senelius*.
+3. Mano sesuo gyvena **—** Klaipėdoje.
+   - Wrong options: į, pas, prie, iš
+   - Why: Where someone lives → locative with **no preposition**: *gyvena Klaipėdoje*.
+4. Kavinė yra **prie** parko.
+   - Wrong options: į, pas, iš, —
+   - Why: Next to → **prie** + genitive: *prie parko*.
+5. Mūsų dėstytoja yra **iš** Latvijos.
+   - Wrong options: į, pas, prie, —
+   - Why: From → **iš** + genitive: *iš Latvijos*.
+6. Rytoj mes susitinkame **prie** stoties.
+   - Wrong options: į, pas, iš, —
+   - Why: Meeting next to a place → **prie** + genitive: *prie stoties*.
+7. Vakare aš važiuoju **—** namo.
+   - Wrong options: į, pas, prie, iš
+   - Why: **Namo** (home) never takes a preposition.
+8. Jonas skuba **pas** gydytoją.
+   - Wrong options: į, prie, iš, —
+   - Why: The doctor is a person → **pas gydytoją**.
+
+#### g-cls-2: Baikite sakinius. Važiuoju …
+
+*Finish the sentence: į + the place and pas + the person, both in the accusative.*
+
+1. biblioteka // sesuo → **į biblioteką pas seserį**
+   - Also accepted: Važiuoju į biblioteką pas seserį
+   - Why: į **biblioteką** (-a → -ą), pas **seserį** (irregular: sesuo → seserį).
+2. Kaunas // senelis → **į Kauną pas senelį**
+   - Also accepted: Važiuoju į Kauną pas senelį
+   - Why: į **Kauną** (-as → -ą), pas **senelį** (-is → -į).
+3. universitetas // dėstytoja → **į universitetą pas dėstytoją**
+   - Also accepted: Važiuoju į universitetą pas dėstytoją
+   - Why: į **universitetą** (-as → -ą), pas **dėstytoją** (-a → -ą).
+4. stotis // brolis → **į stotį pas brolį**
+   - Also accepted: Važiuoju į stotį pas brolį
+   - Why: į **stotį** (feminine -is → -į), pas **brolį**.
+5. Palanga // teta → **į Palangą pas tetą**
+   - Also accepted: Važiuoju į Palangą pas tetą
+   - Why: į **Palangą**, pas **tetą** (-a → -ą).
+6. Šiauliai // ponia Rūta → **į Šiaulius pas ponią Rūtą**
+   - Also accepted: Važiuoju į Šiaulius pas ponią Rūtą
+   - Why: Šiauliai is plural: -iai → **-ius**. pas **ponią Rūtą**: both words take the accusative.
+7. teatras // draugė → **į teatrą pas draugę**
+   - Also accepted: Važiuoju į teatrą pas draugę
+   - Why: į **teatrą**, pas **draugę** (-ė → -ę).
+
+#### g-cls-3: Sugrupuokite žodžius.
+
+*Which beginning fits each form? Man patinka + kas?, Aš mėgstu + ką?, Aš noriu + ko?*
+
+1. sultys → **Man patinka …**
+   - Wrong options: Aš mėgstu …, Aš noriu …
+   - Why: *Sultys* is the nominative (kas?) → **Man patinka sultys**.
+2. grietinę → **Aš mėgstu …**
+   - Wrong options: Man patinka …, Aš noriu …
+   - Why: *Grietinę* is the accusative (ką?) → **Aš mėgstu grietinę**.
+3. žuvies → **Aš noriu …**
+   - Wrong options: Man patinka …, Aš mėgstu …
+   - Why: *Žuvies* is the genitive (ko?) → **Aš noriu žuvies**.
+4. spurgą → **Aš mėgstu …**
+   - Wrong options: Man patinka …, Aš noriu …
+   - Why: Accusative -ą → **mėgstu spurgą**.
+5. košė → **Man patinka …**
+   - Wrong options: Aš mėgstu …, Aš noriu …
+   - Why: Nominative → **Man patinka košė**.
+6. sumuštinio → **Aš noriu …**
+   - Wrong options: Man patinka …, Aš mėgstu …
+   - Why: Genitive -io → **Aš noriu sumuštinio**.
+7. vištieną → **Aš mėgstu …**
+   - Wrong options: Man patinka …, Aš noriu …
+   - Why: Accusative -ą → **mėgstu vištieną**.
+8. picos → **Aš noriu …**
+   - Wrong options: Man patinka …, Aš mėgstu …
+   - Why: Genitive -os → **noriu picos**.
+
+#### g-cls-4: Išbraukite netinkamas formas.
+
+*Cross out the wrong forms: pick the one that fits.*
+
+1. Aš noriu **sūrio**.
+   - Wrong options: sūris, sūrį
+   - Why: **Norėti** + genitive: *sūrio*.
+2. Ar jūs mėgstate **žuvį**?
+   - Wrong options: žuvis, žuvies
+   - Why: **Mėgti** + accusative: *žuvį*.
+3. Man labai patinka **pica**.
+   - Wrong options: picą, picos
+   - Why: **Patinka** + nominative (kas?): *pica*.
+4. Mano brolis nemėgsta **grietinės**.
+   - Wrong options: grietinė, grietinę
+   - Why: A negative verb takes the genitive: *nemėgsta grietinės*.
+5. Vakare aš negeriu **kavos**.
+   - Wrong options: kava, kavą
+   - Why: **Negerti** → genitive: *negeriu kavos*.
+6. Ar tau patinka šis **tortas**?
+   - Wrong options: tortą, torto
+   - Why: **Patinka** + nominative: *šis tortas*.
+7. Rytą mes valgome **košę**.
+   - Wrong options: košė, košės
+   - Why: **Valgyti** (positive) + accusative: *košę*.
+8. Lina nori **bandelės** ir arbatos.
+   - Wrong options: bandelė, bandelę
+   - Why: **Norėti** + genitive: *bandelės*, like *arbatos*.
+
+#### g-cls-5: Parašykite tinkamą formą.
+
+*Rasa writes about her family. Put the word in brackets in the genitive (kieno? whose).*
+
+> Labas! Mano vardas yra Rasa. Čia mano šeima.
+
+1. Mano **senelio** vardas yra Petras. (senelis)
+   - Why: Whose name → genitive: -is → **-io**: *senelio*.
+2. O **senelės** vardas yra Aldona. (senelė)
+   - Why: Genitive: -ė → **-ės**.
+3. Mano **pusseserės** vardas yra Giedrė. (pusseserė)
+   - Why: Genitive: -ė → **-ės**.
+4. Mano **tetos** šuo yra labai mažas. (teta)
+   - Why: Whose dog → genitive: -a → **-os**.
+5. Mano **brolio** žmona dirba banke. (brolis)
+   - Why: Genitive: -is → **-io**.
+6. Jų **sūnaus** vardas yra Tadas. (sūnus)
+   - Why: Genitive: -us → **-aus**.
+7. Aš neturiu **sesers**. (sesuo)
+   - Why: After a negative → genitive. Irregular: sesuo → **sesers**.
+8. Mes visi esame iš **Klaipėdos**. (Klaipėda)
+   - Why: **Iš** + genitive: -a → **-os**.
+
 ### Gramatika (grammar): Agreement and plurals
 
 #### g-agr-1: Pasirinkite tinkamą būdvardžio formą.
@@ -793,6 +1110,72 @@ Word bank: iš, į, pas, prie, be, po, prieš, namo
    - Why: Superlative, feminine: jaun- + **-iausia** → jauniausia.
 6. Petras yra **vyriausias** brolis. (the oldest)
    - Why: For age: vyresnis (older), **vyriausias** (oldest).
+
+#### g-cls-6: Aš turiu / aš matau + ką? Parašykite tinkamą formą.
+
+*Write the number and the noun in the accusative plural.*
+
+1. Aš turiu **du senelius**. (2, senelis)
+   - Why: **du** stays the same; -is → **-ius**: *du senelius*.
+2. Mes turime **tris anūkes**. (3, anūkė)
+   - Why: 3 → **tris** (both genders); -ė → **-es**: *tris anūkes*.
+3. Aš matau **keturis pardavėjus**. (4, pardavėjas)
+   - Why: Masculine 4 → **keturis**; -as → **-us**.
+4. Aš matau **penkias bandeles**. (5, bandelė)
+   - Why: Feminine 5 → **penkias**; -ė → **-es**.
+5. Ji turi **dvi pusseseres**. (2, pusseserė)
+   - Why: Feminine 2 → **dvi**; -ė → **-es**.
+6. Aš matau **šešis agurkus**. (6, agurkas)
+   - Why: Masculine 6 → **šešis**; -as → **-us**.
+7. Mes turime **septynias spurgas**. (7, spurga)
+   - Why: Feminine 7 → **septynias**; -a → **-as**.
+8. Aš matau **tris ežerus**. (3, ežeras)
+   - Why: 3 → **tris**; -as → **-us**.
+
+#### g-cls-7: Parašykite žodžius pagal pavyzdį.
+
+*Write the adjective in the feminine to go with the second noun.*
+
+1. linksmas brolis → **linksma** sesuo
+   - Why: -as → **-a**: *linksma sesuo* (sesuo is feminine).
+2. tylus berniukas → **tyli** mergaitė
+   - Why: -us → **-i**: *tyli mergaitė*.
+3. draugiškas pardavėjas → **draugiška** pardavėja
+   - Why: -as → **-a**.
+4. šviesus sūnus → **šviesi** duktė
+   - Why: -us → **-i**: *šviesi duktė*.
+5. rimtas studentas → **rimta** studentė
+   - Why: -as → **-a**.
+6. laimingas senelis → **laiminga** senelė
+   - Why: -as → **-a**.
+7. didelis šuo → **didelė** katė
+   - Why: -is → **-ė**: *didelė katė*.
+
+#### g-cls-8: Išbraukite netinkamą formą.
+
+*Cross out the wrong form: one or more? masculine or feminine?*
+
+1. Parke sėdi **linksmos** senelės.
+   - Wrong options: linksma
+   - Why: Senelės is feminine plural → **linksmos**.
+2. Mano **mažas** brolis gyvena Kaune.
+   - Wrong options: maži
+   - Why: One brother → masculine singular **mažas**.
+3. Ar šie **tylūs** vaikai yra tavo anūkai?
+   - Wrong options: tylus
+   - Why: Vaikai is masculine plural: -us → **-ūs**.
+4. Ta **aukšta** mergina yra mano pusseserė.
+   - Wrong options: aukštos
+   - Why: One girl → feminine singular **aukšta**.
+5. Mūsų **draugiški** dėstytojai dirba universitete.
+   - Wrong options: draugiškas
+   - Why: Dėstytojai is masculine plural: -as → **-i**.
+6. Mano **gera** teta gyvena Palangoje.
+   - Wrong options: geros
+   - Why: One aunt → feminine singular **gera**.
+7. Kur dirba tavo **protingos** seserys?
+   - Wrong options: protinga
+   - Why: Seserys is feminine plural → **protingos**.
 
 ### Gramatika (grammar): Pronouns and questions
 
@@ -882,6 +1265,29 @@ Word bank: iš, į, pas, prie, be, po, prieš, namo
 5. Rūta ir tu esate studentės. → **Jūs** esate studentės.
    - Why: "You" plural → **jūs** (verb: esate).
 
+#### g-cls-11: Įrašykite tinkamą klausiamąjį žodį.
+
+*Write the question word from the box. The answer tells you which one.*
+
+Word bank: Ar, Iš kur, Kada, Kas, Kelintą, Kokia, Koks, Kur
+
+1. **Kur** tu dirbi? — Aš dirbu banke.
+   - Why: The answer is a place (banke) → **Kur?**
+2. **Iš kur** yra tavo sesuo? — Ji yra iš Kauno.
+   - Why: The answer has *iš* + genitive → **Iš kur?**
+3. **Kelintą** valandą pietaujame? — Pietaujame pirmą valandą.
+   - Why: At what hour → **Kelintą valandą?**
+4. **Kada** jūs atostogaujate? — Atostogaujame vasarą.
+   - Why: The answer is a time (vasarą) → **Kada?**
+5. **Koks** tavo vardas? — Mano vardas Rūta.
+   - Why: *Vardas* is masculine → **Koks?**
+6. **Kokia** yra tavo mama? — Ji yra labai draugiška.
+   - Why: Asking what someone is like; mama is feminine → **Kokia?**
+7. **Kas** dirba kavinėje? — Lina dirba kavinėje.
+   - Why: The answer is a person → **Kas?**
+8. **Ar** tu mėgsti žuvį? — Ne, nemėgstu.
+   - Why: A yes / no question starts with **Ar**.
+
 ### Gramatika (grammar): Sentence building
 
 #### g-sen-1: Sudėkite žodžius į sakinį.
@@ -936,6 +1342,25 @@ Word bank: iš, į, pas, prie, be, po, prieš, namo
    - Why: **Kelintą valandą** (at what time) starts the question and stays together.
 4. “What is your name?” → **Koks tavo vardas?**
    - Why: **Koks** (vardas is masculine) + *tavo vardas*.
+
+#### g-cls-12: Sujunkite sakinio dalis.
+
+*Match the two halves of each sentence. Two endings are left over.*
+
+1. Kelintą valandą ↔ **pietaujame?**
+   - Why: **Kelintą valandą pietaujame?** = At what time do we have lunch?
+2. Aš labai mėgstu ↔ **šokoladą.**
+   - Why: **Mėgti** + accusative: *šokoladą*.
+3. Vakare einame į ↔ **teatrą.**
+   - Why: **Į** + accusative: *į teatrą*.
+4. Ar tu nori ↔ **arbatos?**
+   - Why: **Norėti** + genitive: *arbatos*, not *arbatą*.
+5. Mano senelė gyvena ↔ **Palangoje.**
+   - Why: Where someone lives → locative: *Palangoje*, not *Palanga*.
+6. Sekmadienį važiuoju pas ↔ **tėvus.**
+   - Why: **Pas** + accusative plural: *tėvus*.
+7. Man labai patinka ↔ **ši kavinė.**
+   - Why: **Patinka** + nominative: *ši kavinė*.
 
 ## Part 2: Question bank
 
@@ -2089,9 +2514,22 @@ These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement
 
 #### Cases in the singular and plural (`caseforms`, exercises `g-cas-8` to `g-cas-10`)
 
-- Plural forms are limited to what lessons 6, 9 and 14 show: nominative plural, accusative plural **-ai → -us** and **-ės → -es** (*Trakus, draugus, tėvus, Fabijoniškes, kavines*), and locative plural **-ai → -uose**, **-ės → -ėse**. The plural genitive is left out.
+- Plural forms used: nominative plural, the full accusative plural (*draugus, brolius, tetas, kavines, stotis, sūnus*, and the irregular *seseris, dukteris, šunis, žmones*), which the "Aš turiu / aš matau + ką?" homework covers, and locative plural **-ai → -uose**, **-ės → -ėse**. The plural genitive is left out.
+- Numbers in the accusative (*du / dvi, tris, keturis / keturias, penkis / penkias … devynis / devynias*) are taken from the same homework (exercise `g-cls-6`).
 - *Šiauliuose* (-iai → -iuose) follows the notes' *Plauciskiai → Plauciskiuose*. Is that in scope?
 - The lesson 14 notes write the plural of *sūnus* as *Sūnus*; the site uses *sūnūs*.
+
+#### Class-style exercises (`data/exercises-class.js`)
+
+Written in the formats of the class handouts. The content is new: none of it is copied from the workbook or from the homework.
+
+- `g-cls-1`: *Vakare aš važiuoju namo* and *Mano sesuo gyvena Klaipėdoje* are counted as "no preposition needed" (—).
+- `g-cls-3`: *Man patinka sultys*. *Sultys* only exists in the plural; the site keeps *patinka* (the same form for one or more). Is that right?
+- `g-cls-4` and `z-cls-4`: *sotus* is only used for people, as on the food card.
+- `g-cls-9`: *Pone Jonai, imkite …* uses the polite *-kite* form for one person.
+- `z-cls-3`: uses the vocative *Gintarai* (-as → -ai).
+- `z-cls-4` and `z-cls-5`: *virti kiaušiniai* and *kepti kiaušiniai* as the plurals of *virtas* and *keptas*.
+- `z-cls-6`: both the 12-hour and 24-hour forms are accepted (*ketvirtą* or *šešioliktą valandą*, *pusę penktos* or *pusę septynioliktos*).
 
 #### How the site marks answers
 

@@ -48,6 +48,11 @@
        tf     { q: 'statement about the text', a: true or false }
        pair   { l: 'left side', r: 'right side' }   (options are all right sides of the exercise)
        order  { q: 'English meaning', a: ['Sentence', 'accepted alternative', …] }
+     Exercise options:
+       choices: ['į', 'pas', '—']  every mcq / choose item gets these options, in this order (sorting into columns,
+                                   "jeigu reikia" lists); the item's a must be one of them and opts is not needed
+       ordered: true               items stay in order and the exercise is never split (stories, dialogues)
+       extra: ['…']                wrong right-hand sides added to a pair exercise
      With "type the answer" on, mcq and choose items with a ___ gap are typed instead. For those:
        noType: true (item or whole exercise) keeps it as a choice, e.g. when the options are the only clue;
        typeAlts: ['…'] are other answers that are right once there are no options;
@@ -63,7 +68,9 @@
         id: def.id + '-' + (i + 1), ex: def.id, type,
         topic: it.topic || def.topic, group: def.group, area: it.area || def.area, why: it.why
       };
-      if (type === 'mcq' || type === 'choose' || type === 'odd') {
+      if ((type === 'mcq' || type === 'choose') && def.choices) {
+        o.q = it.q || ''; o.answer = it.a; o.options = def.choices.slice(); o.fixedOpts = true;
+      } else if (type === 'mcq' || type === 'choose' || type === 'odd') {
         o.q = it.q || ''; o.answer = it.a; o.options = [it.a].concat(it.opts || []);
       } else if (type === 'tf') {
         o.q = it.q; o.answer = it.a ? TRUE : FALSE; o.options = [TRUE, FALSE]; o.fixedOrder = true;
@@ -77,13 +84,15 @@
       } else {
         o.q = it.q; o.badType = type;
       }
-      if (def.noType || it.noType) o.noType = true;
+      if (def.noType || it.noType || def.choices) o.noType = true;
+      if (def.ordered) o.fixedOrder = true;
       if (it.typeAlts) o.typeAlts = it.typeAlts;
       if (it.typeHint) o.typeHint = it.typeHint;
       e.items.push(o);
     });
     const rights = e.items.filter(o => o.type === 'pair').map(o => o.answer);
-    e.items.forEach(o => { if (o.type === 'pair') o.pool = rights; });
+    const extra = def.extra || [];
+    e.items.forEach(o => { if (o.type === 'pair') { o.pool = rights.concat(extra); if (extra.length) o.extra = extra; } });
     exercises.push(e);
     e.items.forEach(o => list.push(o));
   }
