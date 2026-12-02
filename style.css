@@ -639,3 +639,11 @@ h3 { color: var(--ink); }
 .cat .meter.thin { margin-top: .35rem; display: block; }
 .linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .words-row { margin-bottom: 0; }
+
+/* ---------- Revise: one card per textbook chapter ---------- */
+.chapters { display: grid; gap: 1.6rem; margin-top: 1.4rem; }
+.chapter .ch-head { margin: 0 0 .7rem; }
+.chapter .ch-head h2 { margin: .45rem 0 .15rem; font-size: 1.35rem; }
+.chapter .ch-head .fine { margin: 0; }
+.chapter .ex-tag { display: inline-block; }
+a.prow { text-decoration: none; }

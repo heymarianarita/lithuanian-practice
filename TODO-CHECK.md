@@ -28,6 +28,12 @@ They follow rules the cards teach, but the words themselves do not appear there:
 - ***žemas*** given as the opposite of *aukštas* for people ("short"). The card lists it this way; some speakers prefer *žemo ūgio*.
 - ***Labukas***: the site treats it as an informal greeting only following the phrases card, and never as a goodbye (`z-phr-2`).
 
+## Textbook chapters (Revise page, `data/topics.js`)
+
+- Titles for chapters **3, 6 and 7** are not in the lesson notes; the site shows an English description instead. Add the real titles to `LT_CHAPTERS` (`lt: '…'`).
+- Chapter boundaries come from the page numbers in the notes: chapter 3 starts at page 41 (lesson 5), 4 at page 71 (lesson 8), 5 at page 87 (lesson 12), 6 around page 111 (lesson 16), 7 at page 124 (lesson 19). Each revision card sits in the chapter where its topic is first taught (e.g. present-tense verbs in chapter 2, numbers in chapter 3).
+- Titles written with corrected spelling: *Koks jūsų vardas?* (notes: *jūsu*) and *Čia mano šeima* (notes: *šeimas*).
+
 ## Word drill (`data/vocab.js`)
 
 - ***keptas / kepta*** (roast, baked) and ***virtas / virta*** (boiled): the card gives *kepta* and *virtas*; the drill accepts both genders.

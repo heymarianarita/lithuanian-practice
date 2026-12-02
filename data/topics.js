@@ -1,19 +1,19 @@
 /* Revision cards. One per topic; ids match the "topic" field of each question.
-   "chapter" only orders the Revise page; the Žodynas / Gramatika tags live on each question (see areas.js).
+   "chapter" is the textbook chapter where the topic is first taught (it orders the Revise page); the Žodynas / Gramatika tags live on each question (see areas.js).
    Content comes from your lessons and the two cheatsheets. */
 window.LT_CHAPTERS = [
-  { id: 'basics', title: 'Chapters 1–2: Basics' },
-  { id: 'cases', title: 'Chapters 3–4: Cases and places' },
-  { id: 'people', title: 'Chapters 3–4: People and verbs' },
-  { id: 'timenum', title: 'Chapter 4: Numbers and time' },
-  { id: 'family', title: 'Chapter 5: Family and objects' },
-  { id: 'describe', title: 'Chapter 6: Describing things' },
-  { id: 'food', title: 'Chapter 7: Food' }
+  { id: 'c1', no: 1, lt: 'Koks jūsų vardas?', en: "What's your name?", lessons: 'Lessons 1–2' },
+  { id: 'c2', no: 2, lt: 'Čia mano draugas', en: 'This is my friend', lessons: 'Lessons 3–4' },
+  { id: 'c3', no: 3, lt: null, en: 'Where we live, numbers and email', lessons: 'Lessons 5–7' },
+  { id: 'c4', no: 4, lt: 'Kada ir kur susitinkame?', en: 'When and where do we meet?', lessons: 'Lessons 8–10' },
+  { id: 'c5', no: 5, lt: 'Čia mano šeima', en: 'This is my family', lessons: 'Lessons 12–14' },
+  { id: 'c6', no: 6, lt: null, en: 'Describing people and things', lessons: 'Lessons 16–18' },
+  { id: 'c7', no: 7, lt: null, en: 'Food', lessons: 'Lessons 19–21' }
 ];
 
 window.LT_TOPICS = [
   {
-    id: 'greetings', chapter: 'basics', title: 'Greetings and polite phrases', lessons: 'Lessons 1–3',
+    id: 'greetings', chapter: 'c1', title: 'Greetings and polite phrases', lessons: 'Lessons 1–3',
     html: `
 <table class="tbl"><thead><tr><th></th><th>Formal</th><th>Informal</th></tr></thead><tbody>
 <tr><th>Hello</th><td>Labas rytas, Laba diena, Labas vakaras</td><td>the same, plus Laba, Labukas</td></tr>
@@ -31,7 +31,7 @@ window.LT_TOPICS = [
 </ul>`
   },
   {
-    id: 'pronunciation', chapter: 'basics', title: 'Alphabet and pronunciation', lessons: 'Lessons 1–2',
+    id: 'pronunciation', chapter: 'c1', title: 'Alphabet and pronunciation', lessons: 'Lessons 1–2',
     html: `
 <table class="tbl"><tbody>
 <tr><th>a</th><td>father</td><th>ą</th><td>nasal long "aa"</td></tr>
@@ -48,7 +48,7 @@ window.LT_TOPICS = [
 </ul>`
   },
   {
-    id: 'pronouns', chapter: 'basics', title: 'Pronouns and gender', lessons: 'Lessons 1–2',
+    id: 'pronouns', chapter: 'c1', title: 'Pronouns and gender', lessons: 'Lessons 1–2',
     html: `
 <table class="tbl"><tbody>
 <tr><th>aš</th><td>I</td><th>mes</th><td>we</td></tr>
@@ -64,7 +64,7 @@ window.LT_TOPICS = [
 </tbody></table>`
   },
   {
-    id: 'buti', chapter: 'basics', title: 'Būti and nebūti (to be)', lessons: 'Lessons 2 and 4',
+    id: 'buti', chapter: 'c1', title: 'Būti and nebūti (to be)', lessons: 'Lessons 2 and 4',
     html: `
 <table class="tbl"><thead><tr><th></th><th>būti (to be)</th><th>nebūti (not to be)</th></tr></thead><tbody>
 <tr><th>aš</th><td>esu</td><td>nesu</td></tr>
@@ -81,7 +81,7 @@ window.LT_TOPICS = [
 </ul>`
   },
   {
-    id: 'questions', chapter: 'basics', title: 'Question words', lessons: 'Lessons 2, 3 and 17',
+    id: 'questions', chapter: 'c1', title: 'Question words', lessons: 'Lessons 2, 3 and 17',
     html: `
 <table class="tbl"><tbody>
 <tr><th>Kas?</th><td>who / what</td><th>Kur?</th><td>where (static)</td></tr>
@@ -99,7 +99,7 @@ window.LT_TOPICS = [
   },
 
   {
-    id: 'vocative', chapter: 'cases', title: 'Vocative (šauksmininkas)', lessons: 'Lesson 3',
+    id: 'vocative', chapter: 'c2', title: 'Vocative (šauksmininkas)', lessons: 'Lesson 3',
     html: `
 <p>Used to call or address someone. Set it off with commas: <i>Labas, Mantai!</i></p>
 <table class="tbl"><thead><tr><th>Nominative</th><th>Vocative</th><th>Example</th></tr></thead><tbody>
@@ -113,7 +113,7 @@ window.LT_TOPICS = [
 </tbody></table>`
   },
   {
-    id: 'genitive', chapter: 'cases', title: 'Genitive (kilmininkas): ko?', lessons: 'Lessons 3, 7 and 13',
+    id: 'genitive', chapter: 'c2', title: 'Genitive (kilmininkas): ko?', lessons: 'Lessons 3, 7 and 13',
     html: `
 <p>Use it for origin and possession, after certain prepositions, for negated objects, and for "some".</p>
 <table class="tbl"><thead><tr><th>Nominative</th><th>Genitive</th><th>Example</th></tr></thead><tbody>
@@ -129,7 +129,7 @@ window.LT_TOPICS = [
 <p><b>Prepositions with the genitive:</b> iš (from), prie (at/near), nuo, be, iki, po (after, in time). <i>Aš esu iš Vilniaus. Bankas yra prie universiteto.</i></p>`
   },
   {
-    id: 'locative', chapter: 'cases', title: 'Locative (vietininkas): kur?', lessons: 'Lesson 6',
+    id: 'locative', chapter: 'c3', title: 'Locative (vietininkas): kur?', lessons: 'Lesson 6',
     html: `
 <p>Static location. <b>No preposition</b>: <i>Gyvenu Vilniuje.</i></p>
 <table class="tbl"><thead><tr><th>Nominative</th><th>Locative</th><th>Example</th></tr></thead><tbody>
@@ -144,7 +144,7 @@ window.LT_TOPICS = [
 </tbody></table>`
   },
   {
-    id: 'accusative', chapter: 'cases', title: 'Accusative (galininkas): ką?', lessons: 'Lessons 8, 9 and 13',
+    id: 'accusative', chapter: 'c4', title: 'Accusative (galininkas): ką?', lessons: 'Lessons 8, 9 and 13',
     html: `
 <p>Direct objects, destinations after <b>į</b> and <b>pas</b>, and "on" a day.</p>
 <table class="tbl"><thead><tr><th>Nominative</th><th>Accusative</th><th>Example</th></tr></thead><tbody>
@@ -159,7 +159,7 @@ window.LT_TOPICS = [
 <p><b>Prepositions with the accusative:</b> į, pas, aplink, per, prieš (before/ago), po (around, one by one).</p>`
   },
   {
-    id: 'motion', chapter: 'cases', title: 'Motion verbs: į and pas', lessons: 'Lessons 8 and 9',
+    id: 'motion', chapter: 'c4', title: 'Motion verbs: į and pas', lessons: 'Lessons 8 and 9',
     html: `
 <table class="tbl"><thead><tr><th></th><th>aš</th><th>tu</th><th>jis/ji</th><th>mes</th><th>jūs</th></tr></thead><tbody>
 <tr><th>eiti (on foot)</th><td>einu</td><td>eini</td><td>eina</td><td>einame</td><td>einate</td></tr>
@@ -178,7 +178,7 @@ window.LT_TOPICS = [
   },
 
   {
-    id: 'nationalities', chapter: 'people', title: 'Nationalities and languages', lessons: 'Lessons 4 and 5',
+    id: 'nationalities', chapter: 'c2', title: 'Nationalities and languages', lessons: 'Lessons 4 and 5',
     html: `
 <table class="tbl"><thead><tr><th>Jis yra…</th><th>Jis kalba…</th><th>Jis yra…</th><th>Jis kalba…</th></tr></thead><tbody>
 <tr><td>anglas</td><td>angliškai</td><td>lietuvis</td><td>lietuviškai</td></tr>
@@ -198,7 +198,7 @@ window.LT_TOPICS = [
 </ul>`
   },
   {
-    id: 'verbs', chapter: 'people', title: 'Present-tense verbs', lessons: 'Lessons 4, 6, 10, 12, 19',
+    id: 'verbs', chapter: 'c2', title: 'Present-tense verbs', lessons: 'Lessons 4, 6, 10, 12, 19',
     html: `
 <table class="tbl"><thead><tr><th></th><th>aš</th><th>tu</th><th>jis/ji, jie/jos</th><th>mes</th><th>jūs</th></tr></thead><tbody>
 <tr><th>kalbėti</th><td>kalbu</td><td>kalbi</td><td>kalba</td><td>kalbame</td><td>kalbate</td></tr>
@@ -226,7 +226,7 @@ window.LT_TOPICS = [
   },
 
   {
-    id: 'numbers', chapter: 'timenum', title: 'Numbers', lessons: 'Lessons 7 and 14',
+    id: 'numbers', chapter: 'c3', title: 'Numbers', lessons: 'Lessons 7 and 14',
     html: `
 <table class="tbl"><tbody>
 <tr><td>0 nulis</td><td>1 vienas / viena</td><td>2 du / dvi</td><td>3 trys</td></tr>
@@ -245,7 +245,7 @@ window.LT_TOPICS = [
 </ul>`
   },
   {
-    id: 'days', chapter: 'timenum', title: 'Days, seasons and frequency', lessons: 'Lessons 8, 9, 10 and 12',
+    id: 'days', chapter: 'c4', title: 'Days, seasons and frequency', lessons: 'Lessons 8, 9, 10 and 12',
     html: `
 <table class="tbl"><thead><tr><th>Day</th><th>"On" (accusative)</th></tr></thead><tbody>
 <tr><td>pirmadienis (Mon)</td><td>pirmadienį</td></tr>
@@ -266,7 +266,7 @@ window.LT_TOPICS = [
 </ul>`
   },
   {
-    id: 'clock', chapter: 'timenum', title: 'Telling the time', lessons: 'Lesson 10',
+    id: 'clock', chapter: 'c4', title: 'Telling the time', lessons: 'Lesson 10',
     html: `
 <p><b>Kelinta dabar valanda?</b> → <i>Dabar yra penkta valanda.</i> Hours are feminine ordinals.</p>
 <table class="tbl"><tbody>
@@ -285,7 +285,7 @@ window.LT_TOPICS = [
   },
 
   {
-    id: 'family', chapter: 'family', title: 'Family vocabulary', lessons: 'Lesson 12',
+    id: 'family', chapter: 'c5', title: 'Family vocabulary', lessons: 'Lesson 12',
     html: `
 <table class="tbl"><tbody>
 <tr><td>šeima — family</td><td>tėvai — parents</td></tr>
@@ -309,7 +309,7 @@ window.LT_TOPICS = [
 </ul>`
   },
   {
-    id: 'svo', chapter: 'family', title: 'Verbs with objects: accusative or genitive', lessons: 'Lessons 12, 13 and 19',
+    id: 'svo', chapter: 'c5', title: 'Verbs with objects: accusative or genitive', lessons: 'Lessons 12, 13 and 19',
     html: `
 <p>Mylėti, turėti, žiūrėti, mėgti, gerti, valgyti, žinoti and daryti need an object (<i>ką?</i>).</p>
 <ul>
@@ -331,7 +331,7 @@ window.LT_TOPICS = [
 </tbody></table>`
   },
   {
-    id: 'plural', chapter: 'family', title: 'Plural nouns and numbers', lessons: 'Lesson 14',
+    id: 'plural', chapter: 'c5', title: 'Plural nouns and numbers', lessons: 'Lesson 14',
     html: `
 <table class="tbl"><thead><tr><th>Singular</th><th>Plural</th><th>Example</th></tr></thead><tbody>
 <tr><td>-as</td><td>-ai</td><td>tėvas → tėvai</td></tr>
@@ -346,7 +346,7 @@ window.LT_TOPICS = [
   },
 
   {
-    id: 'adjectives', chapter: 'describe', title: 'Adjectives and comparison', lessons: 'Lessons 16, 17 and 18',
+    id: 'adjectives', chapter: 'c6', title: 'Adjectives and comparison', lessons: 'Lessons 16, 17 and 18',
     html: `
 <table class="tbl"><thead><tr><th></th><th>Masculine</th><th>Feminine</th></tr></thead><tbody>
 <tr><td>-as / -a</td><td>geras, aukštas, jaunas</td><td>gera, aukšta, jauna</td></tr>
@@ -365,7 +365,7 @@ window.LT_TOPICS = [
 </ul>`
   },
   {
-    id: 'possessives', chapter: 'describe', title: 'Possessives and "this / that"', lessons: 'Lessons 12 and 16',
+    id: 'possessives', chapter: 'c5', title: 'Possessives and "this / that"', lessons: 'Lessons 12 and 16',
     html: `
 <table class="tbl"><tbody>
 <tr><th>aš</th><td>mano</td><th>mes</th><td>mūsų</td></tr>
@@ -383,7 +383,7 @@ window.LT_TOPICS = [
   },
 
   {
-    id: 'likes', chapter: 'food', title: 'Patikti, mėgti, norėti', lessons: 'Lessons 19, 20 and 21',
+    id: 'likes', chapter: 'c7', title: 'Patikti, mėgti, norėti', lessons: 'Lessons 19, 20 and 21',
     html: `
 <p><b>Patikti</b> (to like): <i>Kam? patinka kas?</i></p>
 <table class="tbl"><tbody>
@@ -400,7 +400,7 @@ window.LT_TOPICS = [
 </ul>`
   },
   {
-    id: 'imperative', chapter: 'food', title: 'Imperative and "some / one"', lessons: 'Lessons 20 and 21',
+    id: 'imperative', chapter: 'c7', title: 'Imperative and "some / one"', lessons: 'Lessons 20 and 21',
     html: `
 <table class="tbl"><thead><tr><th>Verb</th><th>tu</th><th>mes (let's)</th><th>jūs</th></tr></thead><tbody>
 <tr><td>paduoti</td><td>paduok</td><td>paduokime</td><td>paduokite</td></tr>
@@ -425,7 +425,7 @@ window.LT_TOPICS = [
 <p>The prefix <b>į-</b> adds "in": deda (puts) → įdeda (puts in); pila (pours) → įpila (pours in).</p>`
   },
   {
-    id: 'foodvocab', chapter: 'food', title: 'Food, meals and market words', lessons: 'Lessons 20 and 21',
+    id: 'foodvocab', chapter: 'c7', title: 'Food, meals and market words', lessons: 'Lessons 20 and 21',
     html: `
 <table class="tbl"><tbody>
 <tr><td>duona — bread</td><td>kumpis — ham</td><td>mėsa — meat</td></tr>

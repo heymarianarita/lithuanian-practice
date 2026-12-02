@@ -28,7 +28,10 @@
   const CHAPTERS = window.LT_CHAPTERS || [];
   const GROUPS = window.LT_GROUP_DEFS || [];
   const AREAS = window.LT_AREAS || [];
+  const chapterNo = t => { const c = CHAPTERS.find(x => x.id === t.chapter); return c ? c.no : 99; };
+  TOPICS.sort((a, b) => chapterNo(a) - chapterNo(b));   // Revise order and Previous / Next follow the book
   const topicById = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+  const chapterTitle = c => `${c.no} skyrius${c.lt ? ': ' + c.lt : ''}`;
   const qById = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
   const exById = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
   const areaById = Object.fromEntries(AREAS.map(a => [a.id, a]));
@@ -884,10 +887,15 @@
     mount(
       h('h1', { tabindex: '-1' }, 'Revise'),
       h('p', { class: 'lede' }, 'One card per topic, built from your lessons and the two cheatsheets.'),
-      CHAPTERS.map(c => h('section', { class: 'group' },
-        h('h3', null, c.title),
-        h('ul', { class: 'plain' }, TOPICS.filter(t => t.chapter === c.id).map(t =>
-          h('li', null, h('a', { href: '#/revise/' + t.id }, t.title), h('span', { class: 'topic-sub' }, ' ' + t.lessons))))))
+      h('div', { class: 'chapters' }, CHAPTERS.map(c => h('section', { class: 'chapter', 'aria-labelledby': 'ch-' + c.id },
+        h('div', { class: 'ch-head' },
+          h('span', { class: 'ex-tag', lang: 'lt' }, `${c.no} skyrius`),
+          h('h2', { id: 'ch-' + c.id, lang: c.lt ? 'lt' : null }, c.lt || c.en),
+          h('p', { class: 'fine' }, (c.lt ? c.en + ' · ' : '') + c.lessons)),
+        h('ul', { class: 'plan-list' }, TOPICS.filter(t => t.chapter === c.id).map(t =>
+          h('li', null, h('a', { class: 'prow', href: '#/revise/' + t.id },
+            h('span', { class: 'pmain' }, h('strong', null, t.title), h('span', { class: 'topic-sub' }, t.lessons)),
+            h('span', { class: 'chev', 'aria-hidden': 'true' }, '›'))))))))
     );
   }
 
@@ -900,7 +908,7 @@
     mount(
       h('p', { class: 'crumb' }, h('a', { href: '#/revise' }, 'All topics')),
       h('h1', { tabindex: '-1' }, t.title),
-      h('p', { class: 'topic-sub' }, `${t.lessons}${m.seen ? ` · you are at ${m.pct}% on this topic` : ''}`),
+      h('p', { class: 'topic-sub' }, `${CHAPTERS.find(c => c.id === t.chapter) ? chapterTitle(CHAPTERS.find(c => c.id === t.chapter)) + ' · ' : ''}${t.lessons}${m.seen ? ` · you are at ${m.pct}% on this topic` : ''}`),
       h('p', { class: 'feeds' }, 'Tested in: ', feeds.map((a, k) => [k ? ' · ' : '', h('span', { class: 'chip ' + a.group }, `${groupById[a.group].title}: ${a.title}`)])),
       h('div', { class: 'card prose', html: t.html }),
       h('div', { class: 'cta-row' },
