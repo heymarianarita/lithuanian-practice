@@ -1,6 +1,6 @@
 // Checks the question data. Run: node tools/validate.mjs
 // Fails (exit code 1) on missing tags, unknown topics/areas, duplicate ids, answers not in the options,
-// missing explanations, or an area with fewer than MIN_EXERCISES exercises.
+// missing explanations, an area with fewer than MIN_EXERCISES exercises, or a stale TEACHER-REVIEW.md.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -94,6 +94,9 @@ for (const c of VOCAB) {
     if (w.length > 4 || (note != null && typeof note !== 'string')) errors.push(`${where}: expected [en, lt, note?, topic?]`);
   }
 }
+
+const { render, OUT } = await import('./build-review.mjs');
+if (!fs.existsSync(OUT) || fs.readFileSync(OUT, 'utf8') !== render()) errors.push('TEACHER-REVIEW.md is out of date: run node tools/build-review.mjs');
 
 const loose = Q.filter(q => !q.ex).length;
 console.log(`Word drill: ${wordCount} words in ${VOCAB.length} groups.`);

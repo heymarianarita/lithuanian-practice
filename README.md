@@ -160,3 +160,20 @@ cd tests && npm install && npm test                  # Playwright browser check 
 The browser check opens `index.html` directly from disk, as you would by double-clicking it. It runs three mock tests (one per possible "weaker" outcome), plus the retry loop, practice with the ą/ė keys, history, every revision card and a 390 px phone layout. It fails on any console error. Screenshots go to `tests/output/`.
 
 Forms and rules to confirm with the teacher are listed in `TODO-CHECK.md`.
+
+## The file for the teacher
+
+`TEACHER-REVIEW.md` lists every exercise and question with its correct answer, the wrong options and the explanation, then the whole word list, and finally the open questions from `TODO-CHECK.md`. It is generated from `data/`, so never edit it by hand:
+
+```sh
+node tools/build-review.mjs           # rebuild it
+node tools/build-review.mjs --check   # only report whether it is out of date
+```
+
+It stays current by itself: a git pre-commit hook in `.githooks/` rebuilds it and adds it to every commit, and `tools/validate.mjs` fails if it is out of date. Git does not turn hooks on when you clone, so on a new computer run this once in the repo:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+When the teacher sends corrections, change the item in `data/` (search for the Lithuanian word), commit, and the file follows.

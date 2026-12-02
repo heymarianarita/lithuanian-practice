@@ -1,0 +1,131 @@
+// Builds TEACHER-REVIEW.md: every exercise and question with its correct answer, plus the word list,
+// for the teacher to correct. Run: node tools/build-review.mjs   (--check: exit 1 if the file is out of date)
+// The pre-commit hook in .githooks runs this, so the file follows every content change.
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const OUT = path.join(root, 'TEACHER-REVIEW.md');
+
+function load() {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  for (const [, f] of html.matchAll(/<script src="(data\/[^"]+)"/g)) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
+  return ctx.window;
+}
+
+const esc = s => String(s).replace(/[\\*_`|]/g, '\\$&').replace(/</g, '&lt;');
+const md = s => String(s)
+  .replace(/[\\*_`|]/g, '\\$&')
+  .replace(/<\/?b>|<\/?strong>/g, '**')
+  .replace(/<\/?i>|<\/?em>/g, '*')
+  .replace(/<br\s*\/?>/g, ' ')
+  .replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+  .replace(/\s+/g, ' ').trim();
+const list = xs => xs.map(esc).join(', ');
+
+function item(q, n) {
+  const ans = q.answer != null ? q.answer : q.answers ? q.answers[0] : '';
+  const gap = q.q && q.q.split('___').length === 2;
+  let line;
+  switch (q.type) {
+    case 'pair': line = `${md(q.q)} ↔ **${esc(ans)}**`; break;
+    case 'odd': line = `Odd one out: **${esc(ans)}** (the others: ${list(q.options.filter(o => o !== ans))})`; break;
+    case 'tf': line = `${md(q.q)} → **${esc(ans)}**`; break;
+    case 'clue': line = `${md(q.q)} → **${esc(ans)}**`; break;
+    case 'order': line = `“${md(q.q)}” → **${esc(ans)}**`; break;
+    case 'match': line = `${md(q.q)} ` + q.pairs.map(([l, r]) => `${esc(l)} = **${esc(r)}**`).join('; '); break;
+    default: line = gap ? md(q.q.replace('___', '\u0000')).replace('\u0000', `**${esc(ans)}**`) : `${md(q.q)} → **${esc(ans)}**`;
+  }
+  const sub = [];
+  if (q.answers && q.answers.length > 1) sub.push(`Also accepted: ${list(q.answers.slice(1))}`);
+  if (q.typeAlts) sub.push(`Also accepted when typed: ${list(q.typeAlts)}`);
+  if (['mcq', 'choose'].includes(q.type)) sub.push(`Wrong options: ${list(q.options.filter(o => o !== ans))}`);
+  if (q.why) sub.push(`Why: ${md(q.why)}`);
+  return [`${n}. ${line}`, ...sub.map(s => `   - ${s}`)].join('\n');
+}
+
+export function render() {
+  const W = load();
+  const Q = W.LT_QUESTIONS, EX = W.LT_EXERCISES, AREAS = W.LT_AREAS, GROUPS = W.LT_GROUP_DEFS, VOCAB = W.LT_VOCAB || [];
+  const CH = W.LT_CHAPTERS, TOPICS = W.LT_TOPICS;
+  const chNo = t => (CH.find(c => c.id === t.chapter) || { no: 99 }).no;
+  const loose = Q.filter(q => !q.ex);
+  const words = VOCAB.reduce((s, c) => s + c.words.length, 0);
+  const out = [];
+  const p = (...xs) => out.push(...xs);
+
+  p('# Lithuanian A1.1 practice site: content for review',
+    '',
+    'Everything the practice site asks, shown with the answer it accepts as correct. Please mark anything that is wrong, unnatural, or outside the A1.1 course (chapters 1 to 7).',
+    '',
+    `- **Part 1: Exercises** (${EX.length} exercises, ${Q.length - loose.length} items), in the style of the workbook. These make up the mock test.`,
+    `- **Part 2: Question bank** (${loose.length} questions), used in practice by topic.`,
+    `- **Part 3: Word list** (${words} words), English → Lithuanian, for the vocabulary drill.`,
+    '- **Part 4: Open questions**: forms and rules I was not sure about.',
+    '',
+    'Each item shows the correct answer in **bold**. "Wrong options" are the other choices offered: they should all be wrong. "Why" is the short explanation shown after a mistake.',
+    '',
+    '*This file is generated from the site’s data (`node tools/build-review.mjs`). Do not edit it by hand.*',
+    '');
+
+  p('## Part 1: Exercises', '');
+  for (const g of GROUPS) {
+    for (const a of AREAS.filter(x => x.group === g.id)) {
+      const exs = EX.filter(e => e.area === a.id);
+      if (!exs.length) continue;
+      p(`### ${g.title} (${g.en}): ${a.title}`, '');
+      for (const e of exs) {
+        p(`#### ${e.id}: ${md(e.instr)}`, '', `*${md(e.gloss)}*`, '');
+        if (e.bank) p(`Word bank: ${list(e.bank)}`, '');
+        if (e.text) p(`> ${md(e.text)}`, '');
+        e.items.forEach((q, i) => p(item(q, i + 1)));
+        p('');
+      }
+    }
+  }
+
+  p('## Part 2: Question bank', '');
+  const topics = TOPICS.slice().sort((x, y) => chNo(x) - chNo(y));
+  for (const c of CH) {
+    const ts = topics.filter(t => t.chapter === c.id && loose.some(q => q.topic === t.id));
+    if (!ts.length) continue;
+    p(`### ${c.no} skyrius${c.lt ? ': ' + c.lt : ''} (${c.en})`, '');
+    for (const t of ts) {
+      p(`#### ${md(t.title)}`, '');
+      loose.filter(q => q.topic === t.id).forEach((q, i) => p(item(q, i + 1)));
+      p('');
+    }
+  }
+
+  p('## Part 3: Word list', '',
+    'The drill shows the English and the learner types or picks the Lithuanian. Where several answers are listed, the first is shown as the answer and the others are also accepted.', '');
+  for (const c of VOCAB) {
+    p(`### ${md(c.title)}`, '', '| English | Lietuviškai | Note |', '| --- | --- | --- |');
+    for (const [en, lt, note] of c.words) p(`| ${esc(en)} | ${[].concat(lt).map(esc).join(' / ')} | ${note ? md(note) : ''} |`);
+    p('');
+  }
+
+  const todo = fs.readFileSync(path.join(root, 'TODO-CHECK.md'), 'utf8')
+    .replace(/^# .*\n+/, '')
+    .replace(/^(#+) /gm, '##$1 ')
+    .replace(/___/g, '\\_\\_\\_');
+  p('## Part 4: Open questions', '', todo.trim(), '');
+  return out.join('\n');
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const text = render();
+  const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+  if (process.argv.includes('--check')) {
+    if (old !== text) { console.error('TEACHER-REVIEW.md is out of date. Run: node tools/build-review.mjs'); process.exit(1); }
+    console.log('TEACHER-REVIEW.md is up to date.');
+  } else {
+    fs.writeFileSync(OUT, text);
+    console.log(old === text ? 'TEACHER-REVIEW.md unchanged.' : 'TEACHER-REVIEW.md updated.');
+  }
+}

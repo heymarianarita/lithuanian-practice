@@ -1,0 +1,6 @@
+#!/bin/sh
+# Rebuilds TEACHER-REVIEW.md from data/ and adds it to the commit, so it always matches the site's content.
+# Turned on per clone with: git config core.hooksPath .githooks
+command -v node >/dev/null 2>&1 || { echo "pre-commit: node not found, TEACHER-REVIEW.md not rebuilt" >&2; exit 0; }
+node tools/build-review.mjs >/dev/null || exit 1
+git add TEACHER-REVIEW.md
