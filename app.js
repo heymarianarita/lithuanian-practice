@@ -1198,7 +1198,6 @@
       h('h1', { class: 'ex-h', id: 'ex-h', tabindex: '-1', lang: 'lt' }, page.instr),
       h('p', { class: 'gloss' }, page.gloss),
       st.n > 1 && h('p', { class: 'ex-same' },
-        `The same instruction for all ${st.n} items: `,
         h('span', { class: 'ex-dots', 'aria-hidden': 'true' }, Array.from({ length: st.n }, (_, k) =>
           h('span', { class: 'ex-dot' + (k === st.k ? ' current' : '') + (k < st.k || (mock && s.answers[page.items[k].id]) ? ' done' : '') }, `${exNo}${itemLetter(k)}`))),
         h('span', { class: 'sr-only' }, `this is item ${itemNo}`)));

@@ -444,7 +444,7 @@ h3 { color: var(--ink); }
 .exhead .ex-no { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; color: var(--muted); text-transform: none; letter-spacing: 0; font-size: .85rem; font-weight: 500; margin: 0 0 .45rem; }
 .ex-tag { background: var(--primary); color: var(--primary-ink); font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; padding: .15rem .55rem; border-radius: 6px; }
 .exhead .gloss { margin-bottom: 0; }
-.ex-same { margin: .6rem 0 0; padding-top: .55rem; border-top: 1px solid var(--accent-line); font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.ex-same { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
 .ex-dots { display: inline-flex; flex-wrap: wrap; gap: .25rem; }
 .ex-dot { min-width: 1.9rem; text-align: center; padding: .05rem .3rem; border-radius: 6px; border: 1.5px solid var(--accent-line); background: var(--card); font-size: .78rem; font-weight: 700; color: var(--muted); }
 .ex-dot.done { border-color: var(--accent); color: var(--accent); }
@@ -588,7 +588,6 @@ h3 { color: var(--ink); }
 /* test screens */
 .ttop .progress { background: var(--card); border: 2px solid var(--edge); }
 .exhead { background: var(--accent-bg); border: 2.5px solid var(--edge); box-shadow: var(--pop); }
-.ex-same { border-top: 1.5px dashed rgba(17, 17, 17, .35); }
 .ex-dot { border: 1.5px solid var(--edge); }
 .ex-dot.done { background: var(--accent-bg); color: var(--ink); border-color: var(--edge); }
 .ex-dot.current { background: var(--ink); border-color: var(--edge); color: #fff; }
