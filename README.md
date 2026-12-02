@@ -5,11 +5,17 @@ A static practice site for the A1.1 written exam (9 December 2026). Plain HTML, 
 ## Put it on GitHub Pages
 
 1. Create a new repository on GitHub (public is fine).
-2. Upload everything in this folder, keeping `data/` next to `index.html`. You can leave out `tests/` and `tools/`; the site does not need them.
+2. Upload everything in this folder, keeping `data/` and `icons/` next to `index.html`. You can leave out `tests/` and `tools/`; the site does not need them.
 3. In the repository, go to **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, pick `main` and `/ (root)`, then click Save.
 4. After a minute the site is live at `https://<your-username>.github.io/<repository-name>/`.
 
 You can also double-click `index.html` to use it offline.
+
+### Icon and link preview
+
+`icons/favicon.svg` is the tab icon: a yellow sticker with a bold **ą**, drawn as shapes so it does not depend on a font. `icons/preview.png` (1200 × 630) is the picture shown when the link is shared in a chat or on social media. To change them, edit `favicon.svg` or the preview layout in `tests/brand.mjs`, then run `cd tests && node brand.mjs` to redraw the PNGs.
+
+Link previews need the full web address, so the `og:url` and `og:image` tags in `index.html` point to `https://heymarianarita.github.io/lithuanian-practice/`. If the site moves, update those two tags.
 
 ## What it does
 
