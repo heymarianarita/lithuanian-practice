@@ -2,7 +2,7 @@
 
 Everything the practice site asks, shown with the answer it accepts as correct. Please mark anything that is wrong, unnatural, or outside the A1.1 course (chapters 1 to 7).
 
-- **Part 1: Exercises** (49 exercises, 277 items), in the style of the workbook. These make up the mock test.
+- **Part 1: Exercises** (48 exercises, 271 items), in the style of the workbook. These make up the mock test.
 - **Part 2: Question bank** (289 questions), used in practice by topic.
 - **Part 3: Word list** (281 words), English → Lithuanian, for the vocabulary drill.
 - **Part 4: Open questions**: forms and rules I was not sure about.
@@ -925,23 +925,6 @@ Each item shows the correct answer in **bold**. "Wrong options" are the other ch
 5. Which word has the diphthong ui? → **puiku**
    - Wrong options: duona, Kaunas, meilė
    - Why: p**ui**ku. Duona has uo, Kaunas au, meilė ei.
-
-#### g-snd-3: Įrašykite trūkstamą raidę.
-
-*Write the missing letter (use the letter keys for ą č ę ė į š ų ū ž).*
-
-1. a**č**iū (thank you)
-   - Why: a**č**iū: č is "ch" as in "church".
-2. **š**uo (dog)
-   - Why: **š**uo: š is "sh".
-3. kavin**ė** (café)
-   - Why: kavin**ė**: the -ė ending is a long "ay".
-4. s**ū**nus (son)
-   - Why: s**ū**nus: a long ū, as in "moon".
-5. **ž**iema (winter)
-   - Why: **ž**iema: ž is the "s" in "pleasure".
-6. m**ū**sų (our)
-   - Why: m**ū**sų: long ū.
 
 ## Part 2: Question bank
 
@@ -2120,7 +2103,7 @@ These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement
 #### How the site marks answers
 
 - **Word order.** The usual alternatives are accepted, e.g. *Ar tu kalbi lietuviškai?* and *Ar tu lietuviškai kalbi?*. If the exam accepts only one order, the extra alternatives in `data/exercises-gramatika.js` (`g-sen-*`) and in the `o(...)` items should be removed.
-- **Spelling.** A missing mark in the middle of a word (e.g. *zuvis* for *žuvis*) counts as right, with a note, unless strict spelling is turned on in Settings. A wrong or missing mark on the last letter (e.g. *knyga* for *knygą*) always counts as wrong, because it changes the case. Items in the "sounds and spelling" exercises always need exact letters. Does the real exam take marks off for a missing mark?
+- **Spelling.** A missing mark in the middle of a word (e.g. *zuvis* for *žuvis*) counts as right, with a note, unless strict spelling is turned on in Settings. A wrong or missing mark on the last letter (e.g. *knyga* for *knygą*) always counts as wrong, because it changes the case. Does the real exam take marks off for a missing mark?
 
 ---
 

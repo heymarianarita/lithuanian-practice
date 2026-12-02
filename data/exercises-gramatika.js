@@ -320,17 +320,4 @@
       { q: 'Which word has the diphthong ui?', a: 'puiku', opts: ['duona', 'Kaunas', 'meilė'], why: `p<b>ui</b>ku. Duona has uo, Kaunas au, meilė ei.` }
     ]
   });
-
-  ex({
-    id: 'g-snd-3', group: G, area: 'sounds', topic: 'pronunciation', type: 'fill',
-    instr: 'Įrašykite trūkstamą raidę.', gloss: 'Write the missing letter (use the letter keys for ą č ę ė į š ų ū ž).',
-    items: [
-      { q: 'a___iū (thank you)', a: 'č', strict: true, why: `a<b>č</b>iū: č is "ch" as in "church".` },
-      { q: '___uo (dog)', a: 'š', strict: true, why: `<b>š</b>uo: š is "sh".` },
-      { q: 'kavin___ (café)', a: 'ė', strict: true, why: `kavin<b>ė</b>: the -ė ending is a long "ay".` },
-      { q: 's___nus (son)', a: 'ū', strict: true, why: `s<b>ū</b>nus: a long ū, as in "moon".` },
-      { q: '___iema (winter)', a: 'ž', strict: true, why: `<b>ž</b>iema: ž is the "s" in "pleasure".` },
-      { q: 'm___sų (our)', a: 'ū', strict: true, why: `m<b>ū</b>sų: long ū.`, topic: 'possessives' }
-    ]
-  });
 })();

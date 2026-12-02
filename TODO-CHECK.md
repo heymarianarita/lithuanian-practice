@@ -56,4 +56,4 @@ These stay as choices: the greetings exercise `z-phr-2`, the adjective agreement
 ## How the site marks answers
 
 - **Word order.** The usual alternatives are accepted, e.g. *Ar tu kalbi lietuviškai?* and *Ar tu lietuviškai kalbi?*. If the exam accepts only one order, the extra alternatives in `data/exercises-gramatika.js` (`g-sen-*`) and in the `o(...)` items should be removed.
-- **Spelling.** A missing mark in the middle of a word (e.g. *zuvis* for *žuvis*) counts as right, with a note, unless strict spelling is turned on in Settings. A wrong or missing mark on the last letter (e.g. *knyga* for *knygą*) always counts as wrong, because it changes the case. Items in the "sounds and spelling" exercises always need exact letters. Does the real exam take marks off for a missing mark?
+- **Spelling.** A missing mark in the middle of a word (e.g. *zuvis* for *žuvis*) counts as right, with a note, unless strict spelling is turned on in Settings. A wrong or missing mark on the last letter (e.g. *knyga* for *knygą*) always counts as wrong, because it changes the case. Does the real exam take marks off for a missing mark?

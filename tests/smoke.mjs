@@ -260,10 +260,10 @@ async function run(browser, r) {
   const spell = await page.evaluate(() => {
     const { check } = window.LT_APP;
     const find = a => window.LT_QUESTIONS.find(x => x.type === 'fill' && x.answers[0] === a);
-    const pal = find('Palangą'), nera = find('nėra'), letter = window.LT_QUESTIONS.find(x => x.strict);
-    return [check(pal, 'Palanga').ok, check(pal, 'Palangą').ok, check(nera, 'nera').ok, !!check(nera, 'nera').note, check(letter, 'c').ok];
+    const pal = find('Palangą'), nera = find('nėra');
+    return [check(pal, 'Palanga').ok, check(pal, 'Palangą').ok, check(nera, 'nera').ok, !!check(nera, 'nera').note];
   });
-  ok(spell.join() === 'false,true,true,true,false', `spelling rules (ending strict, mid-word lenient, letter items strict): ${spell.join(', ')}`);
+  ok(spell.join() === 'false,true,true,true', `spelling rules (ending strict, mid-word lenient): ${spell.join(', ')}`);
 
   // 6. History
   await page.goto(URL + '#/progress');
