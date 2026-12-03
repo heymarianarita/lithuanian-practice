@@ -1,5 +1,5 @@
 /* Lithuanian A1.1 practice (v2). Plain JavaScript, no build step, no backend.
-   Scores live in this browser's localStorage. Use Export on the My progress page to back them up. */
+   Scores live in this browser's localStorage. Use Export on the Progress page to back them up. */
 (function () {
   'use strict';
 
@@ -782,8 +782,9 @@
     if (name === 'results' && session && session.done) return viewResults();
     if (name === 'revise') { mark('revise'); return arg ? viewCard(decodeURIComponent(arg)) : viewReviseIndex(); }
     if (['progress', 'history', 'account'].includes(name)) { mark('progress'); return viewProgress(name === 'account'); }
-    if (name === 'words') { mark('words'); return viewWords(); }
-    if (name === 'endings') { mark('endings'); return viewEndings(); }
+    if (name === 'practise' || name === 'practice') { mark('practise'); return viewPractise(arg === 'topics' ? 'topics' : 'lessons'); }
+    if (name === 'words') { mark('practise'); return viewWords(); }
+    if (name === 'endings') { mark('practise'); return viewEndings(); }
     mark('home');
     return viewHome();
   }
@@ -819,23 +820,53 @@
       later.length > 0 && h('section', { class: 'plan home-sec', 'aria-labelledby': 'plan-h' },
         h('h2', { id: 'plan-h' }, 'Up next'),
         h('ul', { class: 'plan-list' }, later.map(planRow))),
-      h('section', { class: 'home-sec', 'aria-labelledby': 'words-h' },
-        h('h2', { id: 'words-h' }, 'Drills'),
-        h('ul', { class: 'plan-list words-row' }, planRow({
-          title: 'Word drill: English → Lietuvių',
-          sub: `Family, food, places, feelings and more · ${WORDS.length} words`,
-          start: () => go('#/words')
-        }), planRow({
-          title: 'Endings drill: nouns and adjectives',
-          sub: 'Masculine or feminine, one or more, Kas? Ko? Ką? Kur?',
-          start: () => go('#/endings')
-        }))),
-      h('section', { class: 'browse home-sec', 'aria-labelledby': 'browse-h' },
-        h('div', { class: 'sec-head' },
-          h('h2', { id: 'browse-h' }, 'Practise by topic'),
-          h('p', { class: 'fine' }, 'Instant feedback after every answer.')),
-        h('div', { class: 'grp-grid' }, GROUPS.map(groupTile)))
+      h('p', { class: 'fine home-more' }, 'To work on one lesson, topic, the words or the endings, go to ', h('a', { href: '#/practise' }, 'Practise'), '.')
     );
+  }
+
+  /* ---------- Practise: by lesson, topic, words or endings ---------- */
+  const PRACTISE_TABS = [
+    { id: 'lessons', title: 'Lesson', href: '#/practise' },
+    { id: 'topics', title: 'Topic', href: '#/practise/topics' },
+    { id: 'words', title: 'Words', href: '#/words' },
+    { id: 'endings', title: 'Endings', href: '#/endings' }
+  ];
+  function practiseTabs(current) {
+    return h('nav', { class: 'ptabs', 'aria-label': 'Practise by' },
+      h('span', { class: 'ptabs-l' }, 'Practise by'),
+      h('div', { class: 'ptabs-row' }, PRACTISE_TABS.map(t => h('a', { href: t.href, 'aria-current': t.id === current ? 'page' : null }, t.title))));
+  }
+  const chapterOf = q => (topicById[q.topic] ? topicById[q.topic].chapter : null);
+
+  function viewPractise(tab) {
+    const head = [
+      practiseTabs(tab),
+      h('h1', { tabindex: '-1', id: 'prac-h' }, tab === 'topics' ? 'Practise by topic' : 'Practise by lesson'),
+      h('p', { class: 'lede' }, tab === 'topics'
+        ? 'Pick a Žodynas or Gramatika area, or one topic inside it. Instant feedback after every answer.'
+        : 'Pick a chapter of the textbook. Instant feedback after every answer.'),
+      answerMode()
+    ];
+    if (tab === 'topics') return mount(...head, h('div', { class: 'grp-grid' }, GROUPS.map(groupTile)));
+    mount(...head, h('ul', { class: 'areas chapters-prac' }, CHAPTERS.map(c => {
+      const has = q => chapterOf(q) === c.id;
+      const n = QUESTIONS.filter(has).length;
+      if (!n) return null;
+      const m = mastery(has);
+      const topics = TOPICS.filter(t => t.chapter === c.id && QUESTIONS.filter(q => q.topic === t.id).length >= HOME_TOPIC_MIN).map(t => t.id);
+      const name = chapterTitle(c);
+      return h('li', { class: 'area' },
+        h('div', { class: 'area-head' },
+          h('div', { class: 'topic-main' },
+            h('h4', { lang: 'lt' }, name),
+            h('span', { class: 'topic-sub' }, `${c.en} · ${c.lessons}` + (m.seen > 0 ? ` · ${m.pct}% right so far` : ''))),
+          h('button', { class: 'btn small', type: 'button', onclick: () => startSession('lesson', pickUnits(units(has), PRACTICE_SIZE), `${name} (${c.lessons})`) }, 'Practise', h('span', { class: 'sr-only' }, ' ' + name))),
+        m.seen > 0 && h('div', { class: 'meter thin ' + band(m.pct), role: 'img', 'aria-label': `${name}: ${m.pct}% right so far` }, h('span', { style: `width:${m.pct}%` })),
+        topics.length > 1 && h('details', { class: 'topics' },
+          h('summary', null, `Or one of ${topics.length} topics`),
+          h('div', { class: 'chips' }, topics.map(t =>
+            h('button', { class: 'chip-btn', type: 'button', 'aria-label': `Practise ${topicTitle(t)}`, onclick: () => startSession('topic', pickTopic(t), `Topic: ${topicTitle(t)}`) }, topicTitle(t))))));
+    })));
   }
 
   function welcomeCard(startMock) {
@@ -991,6 +1022,7 @@
 
     refresh();
     mount(
+      practiseTabs('words'),
       h('section', { class: 'hero words-hero', 'aria-labelledby': 'hero-h' },
         h('p', { class: 'eyebrow' }, 'Žodynas · word drill'),
         h('h1', { id: 'hero-h', tabindex: '-1' }, 'Learn the words'),
@@ -1061,6 +1093,7 @@
 
     refresh();
     mount(
+      practiseTabs('endings'),
       h('section', { class: 'hero words-hero', 'aria-labelledby': 'hero-h' },
         h('p', { class: 'eyebrow' }, 'Gramatika · endings drill'),
         h('h1', { id: 'hero-h', tabindex: '-1' }, 'Practise the endings'),
@@ -1517,7 +1550,7 @@
           h('a', { class: 'btn ghost', href: '#/endings', onclick: () => { session = null; } }, 'Change what to practise'))
         : h('div', { class: 'cta-row' },
           missed.length > 0 && h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('retry', pickRetry(r), 'Retry: missed items') }, 'Practise the items I missed'),
-          h('button', { class: 'btn', type: 'button', onclick: () => { session = null; location.hash = '#/'; } }, r.mode === 'mock' ? 'See your practice plan' : 'Back to home')),
+          h('button', { class: 'btn', type: 'button', onclick: () => { session = null; location.hash = r.mode === 'mock' ? '#/' : '#/practise'; } }, r.mode === 'mock' ? 'See your practice plan' : 'Back to Practise')),
       weakTopics.length > 0 && h('section', null,
         h('h2', null, 'Topics to revise'),
         h('ul', { class: 'topics' }, weakTopics.map(([t, v]) => h('li', { class: 'topic' },

@@ -132,7 +132,7 @@ async function run(browser, r) {
   // Home: mock test first, plan empty until a mock exists
   ok((await page.locator('#hero-h').innerText()) === 'Find out where you stand', 'home: first visit invites a mock test');
   ok(await page.locator('.plan .plan-list').count() === 0, 'home: no plan before the first mock test');
-  ok(await page.locator('.browse h3', { hasText: 'Žodynas' }).count() === 1 && await page.locator('.browse h3', { hasText: 'Gramatika' }).count() === 1, 'home: browse lists Žodynas and Gramatika');
+  ok(await page.locator('.home-more a[href="#/practise"]').count() === 1 && await page.locator('.grp-grid').count() === 0, 'home: the topics live in Practise, with a link to it');
 
   // 1. Gramatika right, Žodynas wrong → Žodynas weaker
   let m = await runMock(page, q => (q.group === 'gramatika' ? 'right' : 'wrong'), 'mockA', shots);
@@ -198,7 +198,7 @@ async function run(browser, r) {
 
   // 4b. "Type the answer" switch: gap items are typed when on, chosen when off
   const gapItem = async on => {
-    await page.goto(URL + '#/');
+    await page.goto(URL + '#/practise/topics');
     await page.locator(`.mode input[value="${on ? 'type' : 'choose'}"]`).check();
     await page.getByRole('button', { name: 'Practise Pronouns and questions', exact: true }).click();
     await page.waitForSelector('.step');
@@ -225,7 +225,7 @@ async function run(browser, r) {
 
   // 5. Practice with typing: Cases area, on-screen letter keys, keyboard number keys
   const startCases = async () => {
-    await page.goto(URL + '#/');
+    await page.goto(URL + '#/practise/topics');
     await page.getByRole('button', { name: 'Practise Cases', exact: true }).click();
     await page.waitForSelector('.step');
   };
@@ -294,7 +294,7 @@ async function run(browser, r) {
 
   // Sign-in is off until sync-config.js is filled in
   await page.goto(URL + '#/account');
-  ok((await page.locator('h1').innerText()) === 'My progress' && await page.locator('.nav a[aria-current="page"]').innerText() === 'My progress', 'old #/account and #/history links open My progress');
+  ok((await page.locator('h1').innerText()) === 'My progress' && await page.locator('.nav a[aria-current="page"]').innerText() === 'Progress', 'old #/account and #/history links open My progress');
   ok(/not switched on yet/.test(await page.locator('#app').innerText()), 'account: explains that sign-in is not set up');
   const merge = await page.evaluate(() => {
     const m = window.LT_APP.mergeData;
@@ -349,9 +349,24 @@ async function run(browser, r) {
 async function wordFlow(browser, shots) {
   const page = await newPage(browser);
   await page.goto(URL + '#/');
-  await page.locator('.words-row .prow').first().click();
+  await page.locator('.nav a', { hasText: 'Practise' }).click();
+  await page.waitForSelector('.ptabs');
+  ok((await page.locator('#prac-h').innerText()) === 'Practise by lesson', 'practise: the menu opens Practise by lesson');
+  const chapters = await page.locator('.chapters-prac .area').count();
+  ok(chapters >= 7, `practise: every chapter is listed (${chapters})`);
+  await page.locator('.chapters-prac .area').first().locator('.area-head .btn').click();
+  await page.waitForSelector('.step');
+  const lessonQ = await qData(page, await page.locator('.step .item').getAttribute('data-qid'));
+  const ch1 = await page.evaluate(t => window.LT_TOPICS.find(x => x.id === t).chapter, lessonQ.topic);
+  ok(ch1 === 'c1', `practise: a chapter round asks items from that chapter (${lessonQ.topic})`);
+  await page.goto(URL + '#/practise');
+  await page.locator('.ptabs a', { hasText: 'Topic' }).click();
+  await page.waitForSelector('.grp-grid');
+  ok((await page.locator('#prac-h').innerText()) === 'Practise by topic', 'practise: Topic tab shows the Žodynas and Gramatika areas');
+  await page.locator('.ptabs a', { hasText: 'Words' }).click();
   await page.waitForSelector('#words-start');
-  ok((await page.locator('#hero-h').innerText()) === 'Learn the words', 'words: Home row opens the word drill page');
+  ok((await page.locator('#hero-h').innerText()) === 'Learn the words', 'words: the Words tab opens the word drill page');
+  ok((await page.locator('.nav a[aria-current="page"]').innerText()) === 'Practise', 'words: the menu still shows Practise');
   const cats = await page.evaluate(() => window.LT_VOCAB.length);
   ok(await page.locator('.cats .cat').count() === cats, `words: ${cats} groups to pick from`);
   await page.getByRole('button', { name: 'Clear' }).click();
@@ -439,10 +454,10 @@ async function wordFlow(browser, shots) {
 // Endings drill: noun or adjective + noun in a case; misses come back; choosing offers other endings of the same words.
 async function endingsFlow(browser, shots) {
   const page = await newPage(browser);
-  await page.goto(URL + '#/');
-  await page.locator('.words-row .prow', { hasText: 'Endings drill' }).click();
+  await page.goto(URL + '#/practise');
+  await page.locator('.ptabs a', { hasText: 'Endings' }).click();
   await page.waitForSelector('#endings-start');
-  ok((await page.locator('#hero-h').innerText()) === 'Practise the endings', 'endings: Home row opens the endings page');
+  ok((await page.locator('#hero-h').innerText()) === 'Practise the endings', 'endings: the Endings tab opens the endings page');
   const bad = await page.evaluate(() => window.LT_APP.ENDINGS.filter(e => !e.answer || !e.base || !e.why).length);
   ok(bad === 0, 'endings: every form has a prompt, an answer and a reason');
   await page.getByRole('button', { name: 'Clear' }).click();

@@ -548,6 +548,14 @@ h3 { color: var(--ink); }
 .top { border-bottom: 2.5px solid var(--edge); }
 .brand span { background: var(--sun); color: var(--ink); border: 2px solid var(--edge); border-radius: 6px; }
 .nav a[aria-current="page"] { background: var(--ink); color: #fff; }
+.ptabs { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin: 0 0 1.25rem; }
+.ptabs-l { font-weight: 700; font-size: .9rem; color: var(--muted); }
+.ptabs-row { display: inline-flex; border: 2.5px solid var(--edge); border-radius: 999px; background: var(--card); box-shadow: var(--pop); padding: .2rem; }
+.ptabs-row a { color: var(--ink); text-decoration: none; font-weight: 700; padding: .35rem .85rem; border-radius: 999px; }
+.ptabs-row a:hover { background: var(--soft); }
+.ptabs-row a[aria-current="page"] { background: var(--ink); color: #fff; }
+@media (max-width: 26rem) { .ptabs-row a { padding: .35rem .6rem; } }
+.home-more { margin-top: 1.5rem; }
 .out-flag { display: inline-block; width: .7rem; height: .7rem; margin-left: .3rem; vertical-align: .45em; border-radius: 50%; background: var(--sun); border: 2px solid var(--edge); }
 
 .btn { border: 2.5px solid var(--edge); box-shadow: var(--pop); }

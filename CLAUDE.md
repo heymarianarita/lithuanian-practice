@@ -74,10 +74,12 @@ The user's teacher said the exam is similar to the workbook exercises: short num
 - Store per attempt: date, mode, total, correct, time, and correct/total per group and per area (plus per topic as now).
 - Chart: overall and per-group lines for mock tests; practice rounds as separate hollow points. Keep it legible on a 390 px wide phone.
 - Add a long-term "where am I weaker" reading from **all attempts combined** on the History page (less noisy than one test).
-- History, sign-in ("Account and sync") and settings/backup share one nav tab, **My progress** (`#/progress`; the old `#/history` and `#/account` addresses still open it, and the sign-in link returns to `#/account`).
+- History, sign-in ("Account and sync") and settings/backup share one nav tab, **Progress** (`#/progress`; page heading "My progress"; the old `#/history` and `#/account` addresses still open it, and the sign-in link returns to `#/account`).
 - Keep export/import backup. Old v1 history has no group data: **start fresh** (bump the storage keys to `.v2`; do not try to migrate).
 
 ### 6. Home screen
+
+Menu (agreed with the user): **Test** (`#/`, this screen) · **Practise** (`#/practise`, a "Practise by" switcher: Lesson = textbook chapter, Topic = Žodynas / Gramatika areas, Words, Endings) · **Study** (the revision cards, `#/revise`) · **Progress**. Home no longer lists topics or drills; they live in Practise.
 
 Redesigned after a design review (the user disliked the dark gradient banner). Top card depends on progress: before any mock it invites one ("Find out where you stand"); after a mock it shows the score, change since the last mock, the Žodynas/Gramatika bars, and the first plan step as the main button ("New mock test" secondary). The typing setting is a small Typing/Choosing switch inside that card. Then "Up next" (remaining plan rows, whole row clickable) and "Practise by topic" (two group cards, areas with a Practise button, topics behind a small disclosure). No countdown to the exam date (the user asked to remove it).
 
