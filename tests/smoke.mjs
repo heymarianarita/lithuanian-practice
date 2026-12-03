@@ -317,6 +317,7 @@ async function run(browser, r) {
 
   await syncFlow(browser, shots);
   await wordFlow(browser, shots);
+  await endingsFlow(browser, shots);
 
   // 8. Phone width
   const phone = await newPage(browser, 390);
@@ -348,7 +349,7 @@ async function run(browser, r) {
 async function wordFlow(browser, shots) {
   const page = await newPage(browser);
   await page.goto(URL + '#/');
-  await page.locator('.words-row .prow').click();
+  await page.locator('.words-row .prow').first().click();
   await page.waitForSelector('#words-start');
   ok((await page.locator('#hero-h').innerText()) === 'Learn the words', 'words: Home row opens the word drill page');
   const cats = await page.evaluate(() => window.LT_VOCAB.length);
@@ -432,6 +433,86 @@ async function wordFlow(browser, shots) {
   w = await phone.evaluate(() => document.documentElement.scrollWidth);
   ok(w <= 390, `phone 390px: word item fits (${w}px)`);
   if (shots) await phone.screenshot({ path: path.join(OUT, 'phone-words.png') });
+  await phone.context().close();
+}
+
+// Endings drill: noun or adjective + noun in a case; misses come back; choosing offers other endings of the same words.
+async function endingsFlow(browser, shots) {
+  const page = await newPage(browser);
+  await page.goto(URL + '#/');
+  await page.locator('.words-row .prow', { hasText: 'Endings drill' }).click();
+  await page.waitForSelector('#endings-start');
+  ok((await page.locator('#hero-h').innerText()) === 'Practise the endings', 'endings: Home row opens the endings page');
+  const bad = await page.evaluate(() => window.LT_APP.ENDINGS.filter(e => !e.answer || !e.base || !e.why).length);
+  ok(bad === 0, 'endings: every form has a prompt, an answer and a reason');
+  await page.getByRole('button', { name: 'Clear' }).click();
+  ok(await page.locator('#endings-start').isDisabled(), 'endings: start is off with no question picked');
+  await page.locator('.cat', { hasText: 'Kur? one' }).locator('input').check();
+  await page.locator('.cat', { hasText: 'Nouns on their own' }).locator('input').uncheck();
+  ok(await page.locator('#endings-start').isDisabled(), 'endings: Kur? with adjectives only has nothing to practise');
+  await page.locator('.cat', { hasText: 'Nouns on their own' }).locator('input').check();
+  await page.locator('.cat', { hasText: 'Ką? one' }).locator('input').check();
+  await page.locator('.mode input[name="eround"][value="10"]').check({ force: true });
+  ok((await page.locator('#endings-start').innerText()) === 'Start: 10 forms', 'endings: start button shows the round size');
+  if (shots) await page.screenshot({ path: path.join(OUT, 'endings-page.png'), fullPage: true });
+
+  await page.locator('#endings-start').click();
+  await page.waitForSelector('.step');
+  ok(/Parašykite tinkamą formą/.test(await page.locator('.exhead').innerText()), 'endings: typed instruction');
+  let first = null, screens = 0, forms = new Set();
+  while (await page.locator('.step').count() && screens < 30) {
+    screens++;
+    const { q } = await answerCurrent(page, q => (first == null || q.id === first.id ? (first ? 'right' : 'wrong') : 'right'));
+    forms.add(q.form);
+    if (!first) first = q;
+    await page.locator('#check').click();
+    if (screens === 1) {
+      const fb = page.locator('.bar.fb');
+      ok(await fb.locator('.why').count() && await fb.locator('a[target="_blank"]').count() === 1, 'endings: a wrong form shows the reason and a revision link');
+      if (shots) await page.screenshot({ path: path.join(OUT, 'endings-feedback.png') });
+    }
+    await page.locator('#next').click();
+    await page.waitForFunction(() => !document.querySelector('.bar.fb'));
+  }
+  ok(screens === 11, `endings: 10 forms plus the missed one again (${screens} screens)`);
+  ok([...forms].every(f => f === 'loc' || f === 'acc'), 'endings: only the picked questions');
+  await page.waitForSelector('.result-head');
+  ok(/^9 out of 10/.test(await page.locator('.result-head h1').innerText()), 'endings: scored on the first try');
+  ok(/By question/.test(await page.locator('.groups').innerText()), 'endings: results by question');
+  ok(await page.getByRole('button', { name: 'Practise the 1 form I missed' }).count() === 1, 'endings: offers the missed form');
+  if (shots) await page.screenshot({ path: path.join(OUT, 'endings-results.png'), fullPage: true });
+
+  await page.goto(URL + '#/endings');
+  await page.locator('.mode input[name="mode"][value="choose"]').check({ force: true });
+  await page.locator('#endings-start').click();
+  await page.waitForSelector('.step');
+  let good = 0, n = 0;
+  while (await page.locator('.step').count() && n < 20) {
+    n++;
+    const li = page.locator('.step .item');
+    const q = await qData(page, await li.getAttribute('data-qid'));
+    const opts = await li.locator('.opt input').evaluateAll(xs => xs.map(x => x.value));
+    if (opts.length >= 3 && new Set(opts).size === opts.length && opts.includes(q.answer)) good++;
+    await answerItem(page, li, q, 'right');
+    await page.locator('#check').click();
+    await page.locator('#next').click();
+    await page.waitForFunction(() => !document.querySelector('.bar.fb'));
+  }
+  ok(good === n && n === 10, `endings: ${good} of ${n} choice screens had different options including the answer`);
+  ok(page.errors.length === 0, 'endings: no console errors' + (page.errors.length ? ': ' + page.errors.slice(0, 3).join(' | ') : ''));
+  await page.context().close();
+
+  const phone = await newPage(browser, 390);
+  await phone.goto(URL + '#/endings');
+  await phone.waitForSelector('#endings-start');
+  let w = await phone.evaluate(() => document.documentElement.scrollWidth);
+  ok(w <= 390, `phone 390px: endings page fits (${w}px)`);
+  if (shots) await phone.screenshot({ path: path.join(OUT, 'phone-endings.png'), fullPage: true });
+  await phone.locator('#endings-start').click();
+  await phone.waitForSelector('.step');
+  w = await phone.evaluate(() => document.documentElement.scrollWidth);
+  ok(w <= 390, `phone 390px: endings item fits (${w}px)`);
+  if (shots) await phone.screenshot({ path: path.join(OUT, 'phone-endings-item.png') });
   await phone.context().close();
 }
 

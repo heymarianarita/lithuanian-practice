@@ -95,11 +95,30 @@ for (const c of VOCAB) {
   }
 }
 
+// Endings drill (data/endings.js): every table has the right number of forms, written cleanly.
+const END = W.LT_ENDINGS || { forms: [], nouns: [], adjectives: [] };
+const kinds = new Set(END.nouns.map(n => n.kind));
+const clean = x => typeof x === 'string' && x.trim() === x && /^[a-ząčęėįšųūž]+$/.test(x);
+const endIds = new Set();
+for (const n of END.nouns) {
+  const where = `endings noun "${n.f && n.f[0]}"`;
+  if (!['m', 'f'].includes(n.g) || !n.en || !n.kind) errors.push(`${where}: needs g ('m' or 'f'), en and kind`);
+  if (!Array.isArray(n.f) || n.f.length !== END.forms.length || !n.f[0]) errors.push(`${where}: needs ${END.forms.length} forms, the first one filled`);
+  else if (n.f.some(x => x !== null && !clean(x))) errors.push(`${where}: a form has odd characters or spaces`);
+  if (endIds.has(n.f[0])) errors.push(`${where}: listed twice`); endIds.add(n.f[0]);
+}
+for (const a of END.adjectives) {
+  const where = `endings adjective "${a.m && a.m[0]}"`;
+  if (![a.m, a.f].every(x => Array.isArray(x) && x.length === 3 && x.every(clean))) errors.push(`${where}: needs 3 masculine and 3 feminine forms`);
+  if (!a.en || !Array.isArray(a.kinds) || !a.kinds.length || a.kinds.some(k => !kinds.has(k))) errors.push(`${where}: needs en and kinds from: ${[...kinds].join(', ')}`);
+}
+
 const { isCurrent } = await import('./build-review.mjs');
 if (!isCurrent()) errors.push('TEACHER-REVIEW.md is out of date: run node tools/build-review.mjs');
 
 const loose = Q.filter(q => !q.ex).length;
 console.log(`Word drill: ${wordCount} words in ${VOCAB.length} groups.`);
+console.log(`Endings drill: ${END.nouns.length} nouns, ${END.adjectives.length} adjectives.`);
 console.log(`Loaded ${dataFiles.length} data files: ${Q.length} items (${loose} loose, ${Q.length - loose} in ${EX.length} exercises), ${TOPICS.length} topics.`);
 for (const g of GROUPS) {
   const n = Q.filter(q => q.group === g.id).length;

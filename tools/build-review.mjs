@@ -56,6 +56,7 @@ export function render() {
   const chNo = t => (CH.find(c => c.id === t.chapter) || { no: 99 }).no;
   const loose = Q.filter(q => !q.ex);
   const words = VOCAB.reduce((s, c) => s + c.words.length, 0);
+  const END = W.LT_ENDINGS || { forms: [], nouns: [], adjectives: [] };
   const out = [];
   const p = (...xs) => out.push(...xs);
 
@@ -66,7 +67,8 @@ export function render() {
     `- **Part 1: Exercises** (${EX.length} exercises, ${Q.length - loose.length} items), in the style of the workbook. These make up the mock test.`,
     `- **Part 2: Question bank** (${loose.length} questions), used in practice by topic.`,
     `- **Part 3: Word list** (${words} words), English → Lithuanian, for the vocabulary drill.`,
-    '- **Part 4: Open questions**: forms and rules I was not sure about.',
+    `- **Part 4: Endings tables** (${END.nouns.length} nouns, ${END.adjectives.length} adjectives), for the endings drill.`,
+    '- **Part 5: Open questions**: forms and rules I was not sure about.',
     '',
     'Each item shows the correct answer in **bold**. Where the learner chooses, the wrong options are ~~crossed out~~: they should all be wrong.',
     '');
@@ -120,7 +122,20 @@ export function render() {
     .replace(/___/g, '\\_\\_\\_')
     .replace(/`([gz]-[a-z]+-\d+)` to `([gz]-[a-z]+-\d+)`/g, (_, a, b) => `Exercises ${num(a)} to ${num(b)}`)
     .replace(/`([gz]-[a-z]+-\d+)`/g, (_, a) => `Exercise ${num(a)}`);
-  p('## Part 4: Open questions', '', todo.trim(), '');
+  p('## Part 4: Endings tables', '',
+    'The endings drill gives a noun (or an adjective and a noun) and a question, and asks for the form. Every form it asks for is in these tables. A dash means the form is not asked (for example Kur? for people). Adjectives are asked only in three forms, and always with a noun of the right kind (adults, family, children, pets, places, food), so the phrases make sense.', '');
+  const kindName = { person: 'Adults', family: 'Family', child: 'Children', pet: 'Pets', place: 'Places', food: 'Food', dish: 'Dishes' };
+  for (const k of Object.keys(kindName)) {
+    const ns = END.nouns.filter(n => n.kind === k);
+    if (!ns.length) continue;
+    p(`### Nouns: ${kindName[k]}`, '', `| | ${END.forms.map(f => f.label).join(' | ')} |`, `| --- | ${END.forms.map(() => '---').join(' | ')} |`);
+    for (const n of ns) p(`| ${esc(n.en)} (${n.g === 'm' ? 'm.' : 'f.'}) | ${n.f.map(x => (x ? esc(x) : '–')).join(' | ')} |`);
+    p('');
+  }
+  p('### Adjectives', '', '| | Kas? one (m.) | Ką? one (m.) | Kas? more (m.) | Kas? one (f.) | Ką? one (f.) | Kas? more (f.) | Used with |', '| --- | --- | --- | --- | --- | --- | --- | --- |');
+  for (const a of END.adjectives) p(`| ${esc(a.en)} | ${a.m.concat(a.f).map(esc).join(' | ')} | ${a.kinds.map(k => kindName[k].toLowerCase()).join(', ')} |`);
+  p('');
+  p('## Part 5: Open questions', '', todo.trim(), '');
   return out.join('\n');
 }
 

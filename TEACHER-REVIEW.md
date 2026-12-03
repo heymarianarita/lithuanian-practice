@@ -5,7 +5,8 @@ Everything the practice site asks, shown with the answer it accepts as correct. 
 - **Part 1: Exercises** (84 exercises, 527 items), in the style of the workbook. These make up the mock test.
 - **Part 2: Question bank** (282 questions), used in practice by topic.
 - **Part 3: Word list** (346 words), English → Lithuanian, for the vocabulary drill.
-- **Part 4: Open questions**: forms and rules I was not sure about.
+- **Part 4: Endings tables** (30 nouns, 16 adjectives), for the endings drill.
+- **Part 5: Open questions**: forms and rules I was not sure about.
 
 Each item shows the correct answer in **bold**. Where the learner chooses, the wrong options are ~~crossed out~~: they should all be wrong.
 
@@ -1783,7 +1784,97 @@ The drill shows the English and the learner types or picks the Lithuanian. Where
 | 90 | devyniasdešimt |
 | 100 | šimtas |
 
-## Part 4: Open questions
+## Part 4: Endings tables
+
+The endings drill gives a noun (or an adjective and a noun) and a question, and asks for the form. Every form it asks for is in these tables. A dash means the form is not asked (for example Kur? for people). Adjectives are asked only in three forms, and always with a noun of the right kind (adults, family, children, pets, places, food), so the phrases make sense.
+
+### Nouns: Adults
+
+| | Kas? one | Ko? one | Ką? one | Kur? one | Kas? more than one | Ką? more than one | Kur? more than one |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| friend (m.) | draugas | draugo | draugą | – | draugai | draugus | – |
+| student (man) (m.) | studentas | studento | studentą | – | studentai | studentus | – |
+| student (woman) (f.) | studentė | studentės | studentę | – | studentės | studentes | – |
+| lecturer (woman) (f.) | dėstytoja | dėstytojos | dėstytoją | – | dėstytojos | dėstytojas | – |
+
+### Nouns: Family
+
+| | Kas? one | Ko? one | Ką? one | Kur? one | Kas? more than one | Ką? more than one | Kur? more than one |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| brother (m.) | brolis | brolio | brolį | – | broliai | brolius | – |
+| sister (f.) | sesuo | sesers | seserį | – | seserys | seseris | – |
+| daughter (f.) | duktė | dukters | dukterį | – | dukterys | dukteris | – |
+| son (m.) | sūnus | sūnaus | sūnų | – | sūnūs | sūnus | – |
+
+### Nouns: Children
+
+| | Kas? one | Ko? one | Ką? one | Kur? one | Kas? more than one | Ką? more than one | Kur? more than one |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| child (m.) | vaikas | vaiko | vaiką | – | vaikai | vaikus | – |
+| girl (f.) | mergaitė | mergaitės | mergaitę | – | mergaitės | mergaites | – |
+| boy (m.) | berniukas | berniuko | berniuką | – | berniukai | berniukus | – |
+
+### Nouns: Pets
+
+| | Kas? one | Ko? one | Ką? one | Kur? one | Kas? more than one | Ką? more than one | Kur? more than one |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| dog (m.) | šuo | šuns | šunį | – | šunys | šunis | – |
+| cat (f.) | katė | katės | katę | – | katės | kates | – |
+
+### Nouns: Places
+
+| | Kas? one | Ko? one | Ką? one | Kur? one | Kas? more than one | Ką? more than one | Kur? more than one |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| café (f.) | kavinė | kavinės | kavinę | kavinėje | kavinės | kavines | kavinėse |
+| park (m.) | parkas | parko | parką | parke | parkai | parkus | parkuose |
+| museum (m.) | muziejus | muziejaus | muziejų | muziejuje | muziejai | muziejus | muziejuose |
+| hotel (m.) | viešbutis | viešbučio | viešbutį | viešbutyje | viešbučiai | viešbučius | viešbučiuose |
+| station (f.) | stotis | stoties | stotį | stotyje | stotys | stotis | stotyse |
+| theatre (m.) | teatras | teatro | teatrą | teatre | teatrai | teatrus | teatruose |
+| bank (m.) | bankas | banko | banką | banke | bankai | bankus | bankuose |
+| castle (f.) | pilis | pilies | pilį | pilyje | pilys | pilis | pilyse |
+| house (m.) | namas | namo | namą | name | namai | namus | namuose |
+
+### Nouns: Food
+
+| | Kas? one | Ko? one | Ką? one | Kur? one | Kas? more than one | Ką? more than one | Kur? more than one |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| pie, cake (m.) | pyragas | pyrago | pyragą | – | pyragai | pyragus | – |
+| bun (f.) | bandelė | bandelės | bandelę | – | bandelės | bandeles | – |
+| apple (m.) | obuolys | obuolio | obuolį | – | obuoliai | obuolius | – |
+| pear (f.) | kriaušė | kriaušės | kriaušę | – | kriaušės | kriaušes | – |
+| tomato (m.) | pomidoras | pomidoro | pomidorą | – | pomidorai | pomidorus | – |
+| lemon (f.) | citrina | citrinos | citriną | – | citrinos | citrinas | – |
+| sandwich (m.) | sumuštinis | sumuštinio | sumuštinį | – | sumuštiniai | sumuštinius | – |
+
+### Nouns: Dishes
+
+| | Kas? one | Ko? one | Ką? one | Kur? one | Kas? more than one | Ką? more than one | Kur? more than one |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| soup (f.) | sriuba | sriubos | sriubą | – | – | – | – |
+
+### Adjectives
+
+| | Kas? one (m.) | Ką? one (m.) | Kas? more (m.) | Kas? one (f.) | Ką? one (f.) | Kas? more (f.) | Used with |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| good | geras | gerą | geri | gera | gerą | geros | adults, family, children, pets, food, dishes |
+| young | jaunas | jauną | jauni | jauna | jauną | jaunos | adults, family |
+| cheerful | linksmas | linksmą | linksmi | linksma | linksmą | linksmos | adults, family, children, pets |
+| tall | aukštas | aukštą | aukšti | aukšta | aukštą | aukštos | adults, family, children |
+| friendly | draugiškas | draugišką | draugiški | draugiška | draugišką | draugiškos | adults, family, children, pets |
+| smart | protingas | protingą | protingi | protinga | protingą | protingos | adults, family, children, pets |
+| cute | mielas | mielą | mieli | miela | mielą | mielos | adults, family, children, pets |
+| small | mažas | mažą | maži | maža | mažą | mažos | family, children, pets, places, food |
+| old | senas | seną | seni | sena | seną | senos | adults, family, pets, places |
+| noisy | triukšmingas | triukšmingą | triukšmingi | triukšminga | triukšmingą | triukšmingos | adults, family, children, places |
+| fresh | šviežias | šviežią | švieži | šviežia | šviežią | šviežios | food, dishes |
+| beautiful | gražus | gražų | gražūs | graži | gražią | gražios | adults, family, children, pets, places |
+| quiet | tylus | tylų | tylūs | tyli | tylią | tylios | adults, family, children, pets, places |
+| light, bright | šviesus | šviesų | šviesūs | šviesi | šviesią | šviesios | places |
+| tasty | skanus | skanų | skanūs | skani | skanią | skanios | food, dishes |
+| big | didelis | didelį | dideli | didelė | didelę | didelės | family, children, pets, places, food |
+
+## Part 5: Open questions
 
 These are Lithuanian forms or rules in the practice site that I was not fully sure of, or where the course notes disagree with each other. Each line says what the site does now.
 
@@ -1871,6 +1962,12 @@ Written in the formats of the class handouts. The content is new: none of it is 
 - Future forms of verbs other than the eleven in the notes are not asked.
 - At the table (Exercise 4): *Ačiū, ir jums!* as the reply to *Skanaus!*, *Į sveikatą!* as the reply to *Ačiū, buvo labai skanu!*, and *Aš nealkana* (the notes have *Aš nealkanas*).
 - *Prašom* + genitive or + infinitive (Exercise 67) follows the notes. *Prašom* + an imperative (*prašom valgykite*), which the course also uses, is not tested as wrong.
+
+#### Endings drill (Part 4)
+
+- Every form in the endings tables was written by hand. Please check the irregular ones: *sesuo → sesers, seserį, seserys, seseris*; *duktė → dukters, dukterį, dukterys, dukteris*; *šuo → šuns, šunį, šunys, šunis*; *sūnus → sūnaus, sūnų, sūnūs, sūnus*; *stotis, pilis → stoties, pilies; stotyje, pilyje; stotys, pilys*.
+- Adjectives are asked only for **Kas?** (one and more) and **Ką?** (one). The cards teach adjectives in the nominative, and class used the accusative (*juodą duoną, didelį moliūgą*). The adjective forms for **Ko?**, **Kur?** and plural **Ką?** (*geros kavos, dideliame mieste, gerus draugus*) are not in the notes, so they are not asked yet. Can they be added, or are they beyond A1.1?
+- Kur? is asked only for places, not for people or food.
 
 #### Proofreading notes (2 December)
 

@@ -87,6 +87,12 @@ Written in the formats of the class handouts. The content is new: none of it is 
 - At the table (`z-phr-4`): *Ačiū, ir jums!* as the reply to *Skanaus!*, *Į sveikatą!* as the reply to *Ačiū, buvo labai skanu!*, and *Aš nealkana* (the notes have *Aš nealkanas*).
 - *Prašom* + genitive or + infinitive (`g-cls-16`) follows the notes. *Prašom* + an imperative (*prašom valgykite*), which the course also uses, is not tested as wrong.
 
+## Endings drill (Part 4)
+
+- Every form in the endings tables was written by hand. Please check the irregular ones: *sesuo → sesers, seserį, seserys, seseris*; *duktė → dukters, dukterį, dukterys, dukteris*; *šuo → šuns, šunį, šunys, šunis*; *sūnus → sūnaus, sūnų, sūnūs, sūnus*; *stotis, pilis → stoties, pilies; stotyje, pilyje; stotys, pilys*.
+- Adjectives are asked only for **Kas?** (one and more) and **Ką?** (one). The cards teach adjectives in the nominative, and class used the accusative (*juodą duoną, didelį moliūgą*). The adjective forms for **Ko?**, **Kur?** and plural **Ką?** (*geros kavos, dideliame mieste, gerus draugus*) are not in the notes, so they are not asked yet. Can they be added, or are they beyond A1.1?
+- Kur? is asked only for places, not for people or food.
+
 ## Proofreading notes (2 December)
 
 - ***prašom* or *prašau***: the course uses *prašom* in requests (*Jonai, prašom įpilk …*, *Įpilk man pieno, prašom*). Standard usage prefers *prašau* when asking for something and *prašom* when offering. The site keeps *prašom*, as in the course. Is that what the exam expects?

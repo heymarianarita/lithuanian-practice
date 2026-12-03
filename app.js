@@ -18,7 +18,9 @@
   const WORD_ROUNDS = [10, 20, 0];           // word drill round lengths (0 = every selected word)
   const WORD_ROUND_DEFAULT = 20;
   const WORD_OPTIONS = 4;                    // answers to choose from in a word drill (choosing mode)
-  const WORD_PAGE_MAX = 8;                   // words per exercise screen in a word drill
+  const WORD_PAGE_MAX = 8;                   // words per exercise screen in a word drill (and the endings drill)
+  const END_ROUNDS = [10, 20, 30];           // endings drill round lengths
+  const END_ROUND_DEFAULT = 20;
   const KEYS = { hist: 'ltA1.history.v2', stats: 'ltA1.qstats.v2', set: 'ltA1.settings.v2', sync: 'ltA1.sync.v2' };
 
   /* ---------- data ---------- */
@@ -47,6 +49,52 @@
     ({ id: `w-${c.id}-${slug(en)}`, cat: c.id, en, lt: [].concat(lt), note: note || '', topic: topic || c.topic })));
   const catById = Object.fromEntries(WORD_CATS.map(c => [c.id, c]));
   const wordById = Object.fromEntries(WORDS.map(w => [w.id, w]));
+  const END = window.LT_ENDINGS || { forms: [], nouns: [], adjectives: [] };
+  const END_FORMS = END.forms;
+  const END_FORM = Object.fromEntries(END_FORMS.map(f => [f.id, f]));
+  const END_ADJ_FORMS = ['nom', 'acc', 'nomPl'];         // the only adjective forms in the course
+  const END_TOPIC = { gen: 'genitive', acc: 'accusative', loc: 'locative', nomPl: 'plural', accPl: 'caseforms', locPl: 'caseforms' };
+  const ENDINGS = (() => {
+    const out = [];
+    const fi = id => END_FORMS.findIndex(f => f.id === id);
+    const gender = n => (n.g === 'm' ? 'masculine' : 'feminine');
+    const what = f => `<b>${f.q}</b> ${f.more ? 'more than one' : 'one'}`;
+    END.nouns.forEach(n => {
+      const others = n.f.filter(Boolean);
+      END_FORMS.forEach((f, i) => {
+        if (f.id === 'nom' || !n.f[i]) return;
+        out.push({
+          id: `e-${slug(n.f[0])}-${f.id}`, form: f.id, adj: false, base: n.f[0], answer: n.f[i], near: () => shuffle(others), topic: END_TOPIC[f.id],
+          why: `${what(f)}: <i>${n.f[0]}</i> (${n.en}, ${gender(n)}) → <b>${n.f[i]}</b>.`
+        });
+      });
+    });
+    END.adjectives.forEach(a => END.nouns.filter(n => a.kinds.includes(n.kind)).forEach(n => {
+      const nounAt = k => n.f[fi(END_ADJ_FORMS[k])];
+      const near = [];
+      [0, 1, 2].forEach(j => { if (nounAt(j)) [0, 1, 2].forEach(k => ['m', 'f'].forEach(g => near.push(`${a[g][k]} ${nounAt(j)}`))); });
+      END_ADJ_FORMS.forEach((fid, k) => {
+        const f = END_FORM[fid];
+        if (!nounAt(k) || (fid === 'nom' && n.g === 'm')) return;   // masculine Kas? one is the prompt itself
+        const answer = `${a[n.g][k]} ${nounAt(k)}`;
+        const sameNoun = near.filter(x => x.endsWith(' ' + nounAt(k)) && x !== answer);
+        out.push({
+          id: `e-${slug(a.m[0])}-${slug(n.f[0])}-${fid}`, form: fid, adj: true, base: `${a.m[0]} + ${n.f[0]}`, answer, topic: 'adjectives',
+          near: () => shuffle(sameNoun).slice(0, 2).concat(shuffle(near.filter(x => !x.endsWith(' ' + nounAt(k))))),
+          why: `${what(f)}: <i>${n.f[0]}</i> (${n.en}) is ${gender(n)}, so the adjective is ${gender(n)} too, in the same case and number → <b>${answer}</b>. ` +
+            `<i>${a.m[0]}</i> (${a.en}) for Kas?, Ką?, Kas? more than one: ${a.m.join(', ')} (masculine) · ${a.f.join(', ')} (feminine).`
+        });
+      });
+    }));
+    return out;
+  })();
+  const endById = Object.fromEntries(ENDINGS.map(e => [e.id, e]));
+  const END_KINDS = [
+    { id: 'noun', title: 'Nouns on their own', sub: 'brolis → Ką? (more than one) → brolius' },
+    { id: 'adj', title: 'Adjective + noun', sub: 'gražus + sesuo → Ką? (one) → gražią seserį' }
+  ];
+  const endLabel = (kinds, forms) => (kinds.length === 1 ? (kinds[0] === 'adj' ? 'adjective + noun' : 'nouns') : 'nouns and adjectives') +
+    (forms.length === END_FORMS.length ? '' : ', ' + (forms.length <= 2 ? forms.map(f => END_FORM[f] ? END_FORM[f].label : f).join(', ') : plural(forms.length, 'form')));
   const catsLabel = ids => (ids.length === WORD_CATS.length ? 'all groups' : ids.length <= 2 ? ids.map(c => catById[c] ? catById[c].title : c).join(', ') : plural(ids.length, 'group'));
 
   const TYPE_INSTR = {
@@ -474,6 +522,49 @@
     startSession('words', wordPages(words), title, { cats: cats || [...new Set(words.map(w => w.cat))] });
   }
 
+  /* ---------- endings drill: a noun, or adjective + noun, in a given case ---------- */
+  function startEndings(specs, title, meta) {
+    if (!specs.length) { announce('Pick at least one form.'); return; }
+    const [instr, gloss] = settings.typeGaps
+      ? ['Parašykite tinkamą formą.', 'Write the form that answers the question.']
+      : ['Pasirinkite tinkamą formą.', 'Choose the right form.'];
+    const pages = chunk(specs.map(endItem), WORD_PAGE_MAX).map(items => ({ src: null, instr, gloss, text: null, bank: null, items }));
+    startSession('endings', pages, title, meta || {});
+  }
+  function endItem(e) {
+    const f = END_FORM[e.form];
+    const base = { id: e.id, ending: true, form: e.form, q: `${e.base} → ${f.q} (${f.more ? 'more than one' : 'one'})`, topic: e.topic, group: 'gramatika', area: e.adj ? 'agreement' : 'cases', why: e.why };
+    let item;
+    if (settings.typeGaps) item = Object.assign(base, { type: 'fill', answers: [e.answer] });
+    else {
+      const near = [...new Set(e.near(e))].filter(x => x !== e.answer);
+      item = Object.assign(base, { type: 'mcq', answer: e.answer, options: [e.answer].concat(near.slice(0, WORD_OPTIONS - 1)), ltOptions: true });
+    }
+    qById[item.id] = item;
+    return item;
+  }
+  const endKnown = e => { const st = stats[e.id]; return !!(st && st.correct && !st.lastWrong); };
+  const endingsMissed = () => ENDINGS.filter(e => { const st = stats[e.id]; return st && st.lastWrong; });
+  const endPool = (kinds, forms) => ENDINGS.filter(e => kinds.includes(e.adj ? 'adj' : 'noun') && forms.includes(e.form));
+  // Takes turns between the chosen questions (and nouns / adjective + noun), since some have far more phrases than others.
+  // Within each, missed forms first, then new ones, then the least known; the random part keeps the nouns varied.
+  function pickEndings(kinds, forms, size) {
+    const k = e => {
+      const st = stats[e.id];
+      return (!st ? 1 : st.lastWrong ? 0 : 2 + st.correct / st.seen) + Math.random() * 1.5;
+    };
+    const buckets = new Map();
+    endPool(kinds, forms).forEach(e => {
+      const key = e.form + (e.adj ? '+adj' : '');
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push({ e, k: k(e) });
+    });
+    const lists = shuffle([...buckets.values()].map(l => l.sort((a, b) => a.k - b.k)));
+    const out = [];
+    for (let i = 0; out.length < size && lists.some(l => l.length > i); i++) lists.forEach(l => { if (l[i] && out.length < size) out.push(l[i].e); });
+    return shuffle(out);
+  }
+
   /* ---------- session ---------- */
   // With "type the answer" on, a choice item with a gap becomes a typed item (same id, so stats carry over).
   const typeable = q => (q.type === 'choose' || q.type === 'mcq') && !q.noType && q.q && q.q.includes('___');
@@ -519,7 +610,7 @@
   }
   // Changing the hash fires hashchange, which renders; only render directly when the hash is already there.
   // Retry and word rounds bring a missed item back until it is right; the score is the first try.
-  const repeatsMisses = s => s.mode === 'retry' || s.mode === 'words';
+  const repeatsMisses = s => s.mode === 'retry' || s.mode === 'words' || s.mode === 'endings';
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 
   function tally(items, okFn) {
@@ -557,6 +648,13 @@
       entry.byCat = {};
       s.uniq.forEach(q => { const c = entry.byCat[q.cat] || (entry.byCat[q.cat] = [0, 0]); c[1]++; if (s.first[q.id]) c[0]++; });
       entry.cats = s.meta.cats;
+    }
+    if (s.mode === 'endings') {
+      // A drill on forms only, so like the word drill it stays out of the Žodynas / Gramatika and area readings.
+      entry.byGroup = {}; entry.byArea = {};
+      entry.byForm = {};
+      s.uniq.forEach(q => { const c = entry.byForm[q.form] || (entry.byForm[q.form] = [0, 0]); c[1]++; if (s.first[q.id]) c[0]++; });
+      entry.kinds = s.meta.kinds; entry.forms = s.meta.forms;
     }
     history.push(entry);
     saveAll();
@@ -596,13 +694,13 @@
     }));
   }
 
-  function catBars(byCat) {
-    return h('div', { class: 'gbars' }, Object.entries(byCat).filter(([c]) => catById[c]).map(([c, v]) => {
-      const p = pct(v[0], v[1]);
+  function catBars(byCat, titleOf = c => catById[c] && catById[c].title) {
+    return h('div', { class: 'gbars' }, Object.entries(byCat).filter(([c]) => titleOf(c)).map(([c, v]) => {
+      const p = pct(v[0], v[1]), t = titleOf(c);
       return h('div', { class: 'gbar ' + band(p) },
-        h('span', { class: 'gbar-l' }, catById[c].title),
+        h('span', { class: 'gbar-l' }, t),
         h('span', { class: 'gbar-n' }, h('strong', null, p + '%'), ` ${v[0]} of ${v[1]}`),
-        h('div', { class: 'gbar-track', role: 'img', 'aria-label': `${catById[c].title}: ${v[0]} of ${v[1]}, ${p} percent` }, h('span', { style: `width:${p}%` })));
+        h('div', { class: 'gbar-track', role: 'img', 'aria-label': `${t}: ${v[0]} of ${v[1]}, ${p} percent` }, h('span', { style: `width:${p}%` })));
     }));
   }
 
@@ -672,6 +770,7 @@
     if (name === 'revise') { mark('revise'); return arg ? viewCard(decodeURIComponent(arg)) : viewReviseIndex(); }
     if (['progress', 'history', 'account'].includes(name)) { mark('progress'); return viewProgress(name === 'account'); }
     if (name === 'words') { mark('words'); return viewWords(); }
+    if (name === 'endings') { mark('endings'); return viewEndings(); }
     mark('home');
     return viewHome();
   }
@@ -708,11 +807,15 @@
         h('h2', { id: 'plan-h' }, 'Up next'),
         h('ul', { class: 'plan-list' }, later.map(planRow))),
       h('section', { class: 'home-sec', 'aria-labelledby': 'words-h' },
-        h('h2', { id: 'words-h' }, 'Learn the words'),
+        h('h2', { id: 'words-h' }, 'Drills'),
         h('ul', { class: 'plan-list words-row' }, planRow({
           title: 'Word drill: English → Lietuvių',
           sub: `Family, food, places, feelings and more · ${WORDS.length} words`,
           start: () => go('#/words')
+        }), planRow({
+          title: 'Endings drill: nouns and adjectives',
+          sub: 'Masculine or feminine, one or more, Kas? Ko? Ką? Kur?',
+          start: () => go('#/endings')
         }))),
       h('section', { class: 'browse home-sec', 'aria-labelledby': 'browse-h' },
         h('div', { class: 'sec-head' },
@@ -890,6 +993,83 @@
             h('button', { class: 'linkish', type: 'button', onclick: () => setAll(true) }, 'Select all'), ' · ',
             h('button', { class: 'linkish', type: 'button', onclick: () => setAll(false) }, 'Clear'))),
         cats)
+    );
+  }
+
+  /* ---------- Endings: pick what to drill ---------- */
+  const endRound = () => (END_ROUNDS.includes(settings.endRound) ? settings.endRound : END_ROUND_DEFAULT);
+  const endKinds = () => (Array.isArray(settings.endKinds) ? settings.endKinds.filter(k => END_KINDS.some(x => x.id === k)) : END_KINDS.map(k => k.id));
+  const endForms = () => (Array.isArray(settings.endForms) ? settings.endForms.filter(f => END_FORM[f]) : END_FORMS.map(f => f.id));
+
+  function viewEndings() {
+    const kinds = new Set(endKinds()), forms = new Set(endForms());
+    const missed = endingsMissed();
+    const formBoxes = [];
+    const chosen = () => [END_KINDS.map(k => k.id).filter(k => kinds.has(k)), END_FORMS.map(f => f.id).filter(f => forms.has(f))];
+    const startBtn = h('button', { class: 'btn primary big', type: 'button', id: 'endings-start', onclick: () => {
+      const [k, f] = chosen();
+      startEndings(pickEndings(k, f, endRound()), 'Endings: ' + endLabel(k, f), { kinds: k, forms: f });
+    } });
+    const formRows = [];
+    const refresh = () => {
+      const [k, f] = chosen();
+      const n = endPool(k, f).length, size = endRound();
+      startBtn.disabled = n === 0;
+      startBtn.textContent = n === 0 ? 'Pick a kind and a form that go together' : `Start: ${Math.min(size, n)} forms`;
+      formRows.forEach(({ f: fm, sub }) => {
+        const c = endPool(k, [fm.id]).length;
+        sub.textContent = c ? `${c} to practise` : fm.id === 'nom' ? 'only with adjective + noun' : k.length ? 'not with adjectives yet' : 'pick what to practise';
+      });
+    };
+    const save = () => { const [k, f] = chosen(); settings.endKinds = k; settings.endForms = f; saveSettings(); refresh(); };
+    const setAll = on => { END_FORMS.forEach(f => (on ? forms.add(f.id) : forms.delete(f.id))); formBoxes.forEach(b => { b.checked = on; }); save(); };
+    const toggle = (set, id) => e => { if (e.target.checked) set.add(id); else set.delete(id); save(); };
+
+    const kindList = h('ul', { class: 'cats' }, END_KINDS.map(k => h('li', null, h('label', { class: 'cat' },
+      h('input', { type: 'checkbox', checked: kinds.has(k.id) ? true : null, onchange: toggle(kinds, k.id) }),
+      h('span', { class: 'cat-main' }, h('span', { class: 'cat-t' }, k.title), h('span', { class: 'topic-sub', lang: 'lt' }, k.sub))))));
+    const formList = h('ul', { class: 'cats' }, END_FORMS.map(f => {
+      const box = h('input', { type: 'checkbox', checked: forms.has(f.id) ? true : null, onchange: toggle(forms, f.id) });
+      formBoxes.push(box);
+      const sub = h('span', { class: 'topic-sub' });
+      formRows.push({ f, sub });
+      const all = ENDINGS.filter(e => e.form === f.id), known = all.filter(endKnown).length, p = pct(known, all.length);
+      return h('li', null, h('label', { class: 'cat' }, box,
+        h('span', { class: 'cat-main' },
+          h('span', { class: 'cat-t' }, h('span', { lang: 'lt' }, f.q), f.more ? ' more than one' : ' one'),
+          sub,
+          known > 0 && h('span', { class: 'meter thin ' + band(p), 'aria-hidden': 'true' }, h('span', { style: `width:${p}%` })))));
+    }));
+    const round = h('fieldset', { class: 'mode' },
+      h('legend', null, 'Forms per round'),
+      h('div', { class: 'seg' }, END_ROUNDS.map(n => h('label', null,
+        h('input', { type: 'radio', name: 'eround', value: String(n), checked: endRound() === n ? true : null, onchange: () => { settings.endRound = n; saveSettings(); refresh(); } }),
+        h('span', null, String(n))))));
+
+    refresh();
+    mount(
+      h('section', { class: 'hero words-hero', 'aria-labelledby': 'hero-h' },
+        h('p', { class: 'eyebrow' }, 'Gramatika · endings drill'),
+        h('h1', { id: 'hero-h', tabindex: '-1' }, 'Practise the endings'),
+        h('p', { class: 'hero-text' }, 'You get a noun, or an adjective and a noun, and a question: Kas? Ko? Ką? Kur?, one or more than one. Give the form with the right endings. Forms you miss come back until you get them right.'),
+        h('p', { class: 'fine' }, 'Adjectives are asked only in the forms from the course so far: Kas? one, Ką? one and Kas? more than one.'),
+        h('div', { class: 'cta-row' }, startBtn,
+          missed.length > 0 && h('button', { class: 'btn', type: 'button', onclick: () => { const [k, f] = chosen(); startEndings(missed.slice(0, endRound()), 'Endings: the ones I missed', { kinds: k, forms: f }); } }, `Forms I keep missing (${missed.length})`)),
+        answerMode('Answer by'),
+        round),
+      h('section', { class: 'home-sec', 'aria-labelledby': 'ekind-h' },
+        h('h2', { id: 'ekind-h' }, 'What to practise'),
+        kindList),
+      h('section', { class: 'home-sec', 'aria-labelledby': 'eform-h' },
+        h('div', { class: 'sec-head' },
+          h('h2', { id: 'eform-h' }, 'Which questions?'),
+          h('p', { class: 'fine' },
+            h('button', { class: 'linkish', type: 'button', onclick: () => setAll(true) }, 'Select all'), ' · ',
+            h('button', { class: 'linkish', type: 'button', onclick: () => setAll(false) }, 'Clear'))),
+        formList),
+      h('p', { class: 'fine' }, 'Revise: ',
+        h('a', { href: '#/revise/caseforms' }, topicTitle('caseforms')), ' · ',
+        h('a', { href: '#/revise/adjectives' }, topicTitle('adjectives')))
     );
   }
 
@@ -1163,7 +1343,7 @@
       checked = true;
       const r = w.get(), res = check(q, r);
       if (!(q.id in s.first)) { s.first[q.id] = res.ok; s.firstResp[q.id] = r; recordFirst(q, res.ok); }
-      else if (s.mode !== 'words') recordLater(q, res.ok);   // a missed word stays first in line for the next round
+      else if (s.mode !== 'words' && s.mode !== 'endings') recordLater(q, res.ok);   // a missed word or form stays first in line for the next round
       s.right[q.id] = res.ok;
       s.answers[q.id] = { response: r };
       saveAll();
@@ -1215,7 +1395,7 @@
     const exHead = h('div', { class: 'exhead' },
       h('p', { class: 'ex-no' },
         h('span', { class: 'ex-tag', lang: 'lt' }, `${exNo} pratimas`),
-        h('span', { class: 'ex-of' }, ` Exercise ${exNo} of ${s.pages.length}` + (mock ? '' : ` · ${groupById[q.group].title} · ${q.word ? catById[q.cat].title : areaTitle(q.area)}`))),
+        h('span', { class: 'ex-of' }, ` Exercise ${exNo} of ${s.pages.length}` + (mock ? '' : ` · ${groupById[q.group].title} · ${q.word ? catById[q.cat].title : q.ending ? 'Endings' : areaTitle(q.area)}`))),
       h('h1', { class: 'ex-h', id: 'ex-h', tabindex: '-1', lang: 'lt' }, page.instr),
       h('p', { class: 'gloss' }, page.gloss),
       st.n > 1 && h('p', { class: 'ex-same' },
@@ -1288,7 +1468,9 @@
     const headline = r.pct >= 85 ? 'Strong result.' : r.pct >= 70 ? 'Solid, with a few gaps to close.' : r.pct >= 50 ? 'Getting there. Revise the topics below, then try again.' : 'Start with the topics below, then retry the items you missed.';
     const missed = r.missed.map(id => qById[id]).filter(Boolean);
     const reading = groupReading(r.byGroup, r.byArea);
-    const words = r.mode === 'words';
+    const words = r.mode === 'words', endings = r.mode === 'endings';
+    const formTitle = id => END_FORM[id] && END_FORM[id].label;
+    const endTitle = 'Endings: ' + endLabel(r.kinds || [], r.forms || []);
 
     mount(
       h('section', { class: 'result-head' },
@@ -1302,6 +1484,10 @@
         ? h('section', { class: 'card groups', 'aria-labelledby': 'grp-h' },
           h('h2', { id: 'grp-h' }, 'By group of words'),
           catBars(r.byCat || {}))
+        : endings
+        ? h('section', { class: 'card groups', 'aria-labelledby': 'grp-h' },
+          h('h2', { id: 'grp-h' }, 'By question'),
+          catBars(r.byForm || {}, formTitle))
         : h('section', { class: 'card groups', 'aria-labelledby': 'grp-h' },
           h('h2', { id: 'grp-h' }, 'Žodynas and Gramatika'),
           groupBars(r.byGroup),
@@ -1311,6 +1497,11 @@
           missed.length > 0 && h('button', { class: 'btn primary', type: 'button', onclick: () => startWords(missed.map(q => wordById[q.id]).filter(Boolean), 'Words: the ones I missed') }, `Practise the ${plural(missed.length, 'word')} I missed`),
           h('button', { class: missed.length ? 'btn' : 'btn primary', type: 'button', onclick: () => startWords(pickWords(r.cats || [], wordRound()), 'Words: ' + catsLabel(r.cats || [])) }, 'New round, same words'),
           h('a', { class: 'btn ghost', href: '#/words', onclick: () => { session = null; } }, 'Choose other words'))
+        : endings
+        ? h('div', { class: 'cta-row' },
+          missed.length > 0 && h('button', { class: 'btn primary', type: 'button', onclick: () => startEndings(missed.map(q => endById[q.id]).filter(Boolean), 'Endings: the ones I missed', { kinds: r.kinds, forms: r.forms }) }, `Practise the ${plural(missed.length, 'form')} I missed`),
+          h('button', { class: missed.length ? 'btn' : 'btn primary', type: 'button', onclick: () => startEndings(pickEndings(r.kinds || [], r.forms || [], endRound()), endTitle, { kinds: r.kinds, forms: r.forms }) }, 'New round, same choices'),
+          h('a', { class: 'btn ghost', href: '#/endings', onclick: () => { session = null; } }, 'Change what to practise'))
         : h('div', { class: 'cta-row' },
           missed.length > 0 && h('button', { class: 'btn primary', type: 'button', onclick: () => startSession('retry', pickRetry(r), 'Retry: missed items') }, 'Practise the items I missed'),
           h('button', { class: 'btn', type: 'button', onclick: () => { session = null; location.hash = '#/'; } }, r.mode === 'mock' ? 'See your practice plan' : 'Back to home')),
@@ -1320,9 +1511,9 @@
           h('div', { class: 'topic-main' }, h('span', { class: 'topic-name' }, topicTitle(t)), h('span', { class: 'topic-sub' }, `${v[0]} of ${v[1]} right`)),
           h('div', { class: 'meter-wrap' }, h('div', { class: 'meter ' + band(pct(v[0], v[1])), role: 'img', 'aria-label': `${pct(v[0], v[1])}%` }, h('span', { style: `width:${pct(v[0], v[1])}%` }))),
           h('div', { class: 'topic-actions' }, h('a', { class: 'btn small', href: '#/revise/' + t }, 'Revise')))))),
-      missed.length === 0 && h('p', { class: 'lede' }, words ? 'Every word right on the first try.' : 'No mistakes this time. Try a mock test again later to keep it fresh.'),
+      missed.length === 0 && h('p', { class: 'lede' }, words ? 'Every word right on the first try.' : endings ? 'Every form right on the first try.' : 'No mistakes this time. Try a mock test again later to keep it fresh.'),
       missed.length > 0 && h('section', null,
-        h('h2', null, words ? `Words you missed (${missed.length})` : `Your mistakes (${missed.length})`),
+        h('h2', null, words ? `Words you missed (${missed.length})` : endings ? `Forms you missed (${missed.length})` : `Your mistakes (${missed.length})`),
         missed.map((q, i) => reviewItem(q, s.firstResp[q.id], missed.length <= 6 || i === 0)))
     );
   }
@@ -1592,7 +1783,7 @@
     window.addEventListener('beforeunload', ev => { if (session && !session.done) { ev.preventDefault(); ev.returnValue = ''; } });
     route();
   }
-  window.LT_APP = { groupReading, check, mergeData, item: id => qById[id], WORDS, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
+  window.LT_APP = { groupReading, check, mergeData, item: id => qById[id], WORDS, ENDINGS, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
   boot();
   startSync();
 })();
