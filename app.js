@@ -916,7 +916,7 @@
 
   function welcomeCard(startMock) {
     const share = g => Math.round(100 * (g === 'gramatika' ? MOCK_GRAMMAR_SHARE : 1 - MOCK_GRAMMAR_SHARE));
-    return h('section', { class: 'hero', 'aria-labelledby': 'hero-h' },
+    return h('section', { class: 'hero test-hero', 'aria-labelledby': 'hero-h' },
       h('p', { class: 'eyebrow' }, 'Lithuanian A1.1 practice'),
       h('h1', { id: 'hero-h', tabindex: '-1' }, 'Find out where you stand'),
       h('p', { class: 'hero-text' }, 'Take a mock test built like the exam. Afterwards you get a practice plan made from your own mistakes.'),
@@ -936,7 +936,7 @@
       : reading.kind === 'balanced' ? `${G('zodynas')} and ${G('gramatika')} are balanced.` : '';
     const d = prev ? e.pct - prev.pct : null;
     const first = plan[0];
-    return h('section', { class: 'hero last', 'aria-labelledby': 'hero-h' },
+    return h('section', { class: 'hero test-hero last', 'aria-labelledby': 'hero-h' },
       h('p', { class: 'eyebrow' }, `Your last mock test · ${fmtDate(e.t)}`),
       h('div', { class: 'score-row' },
         h('h1', { id: 'hero-h', tabindex: '-1', class: 'score-big' }, e.pct + '%', h('span', { class: 'sr-only' }, ` in your last mock test, ${e.correct} of ${e.total} right`)),
@@ -961,7 +961,7 @@
       announce(on ? 'You will type the answers.' : 'You will choose the answers.');
     };
     return h('fieldset', { class: 'mode' },
-      h('legend', null, legend || 'Fill the gaps by'),
+      h('legend', null, legend || 'Answer by'),
       h('div', { class: 'seg' },
         h('label', null, h('input', { type: 'radio', name: 'mode', value: 'type', checked: settings.typeGaps ? true : null, onchange: set(true) }), h('span', null, 'Typing')),
         h('label', null, h('input', { type: 'radio', name: 'mode', value: 'choose', checked: settings.typeGaps ? null : true, onchange: set(false) }), h('span', null, 'Choosing'))));

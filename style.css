@@ -10,6 +10,7 @@
   --edge: #111111;
   --pop: 3px 3px 0 var(--edge);
   --sun: #ffd84d;
+  --test: #b9ec5f;
   --primary: #111111;
   --primary-dark: #111111;
   --primary-hover: #2b2b2b;
@@ -580,6 +581,8 @@ h3 { color: var(--ink); }
 .hero .eyebrow { color: var(--ink); }
 .hero .score-sub, .hero .mode legend, .hero .hero-text, .hero .gbar-n { color: #3d3420; }
 .hero .mode { border-top: 2px solid rgba(17, 17, 17, .2); }
+.hero.test-hero { background: var(--test); }
+.test-hero .score-sub, .test-hero .mode legend, .test-hero .hero-text, .test-hero .gbar-n { color: #24331a; }
 .facts { display: block; line-height: 1.6; }
 .facts li { display: inline; background: none; border: 0; border-radius: 0; padding: 0; font-size: .95rem; font-weight: 700; }
 .facts li + li::before { content: "·"; margin: 0 .55rem; font-weight: 400; }
