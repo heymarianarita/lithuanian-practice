@@ -10,7 +10,7 @@
   --edge: #111111;
   --pop: 3px 3px 0 var(--edge);
   --sun: #ffd84d;
-  --test: #8eebc6;
+  --test: var(--vocab-bg);
   --primary: #111111;
   --primary-dark: #111111;
   --primary-hover: #2b2b2b;
