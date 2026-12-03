@@ -208,14 +208,13 @@
   // Until the sign-in check has answered, nothing is shown, so a signed-in visit does not flash the marker.
   let authKnown = false;
   function markSignedOut() {
-    const link = document.querySelector('.nav a[data-nav="progress"]');
-    if (!link) return;
+    const top = document.querySelector('header.top');
+    if (!top) return;
     const out = SYNC.configured && authKnown && !acct.user;
-    link.classList.toggle('signed-out', out);
-    let flag = link.querySelector('.out-flag');
-    if (out && !flag) link.append(h('span', { class: 'out-flag' }, h('span', { class: 'sr-only' }, ' (not signed in)')));
-    if (!out && flag) flag.remove();
-    if (out) link.title = 'Not signed in: your progress is only saved on this device'; else link.removeAttribute('title');
+    const pill = document.getElementById('signin-pill');
+    if (out && !pill) top.append(h('a', { id: 'signin-pill', class: 'signin-pill', href: '#/account', title: 'You are signed out, so your progress is only saved on this device' },
+      h('span', { class: 'sr-only' }, 'You are signed out. '), 'Sign in'));
+    if (!out && pill) pill.remove();
   }
   function syncStatus() {
     const txt = acct.status === 'syncing' ? 'Syncing…'
