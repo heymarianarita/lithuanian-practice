@@ -14,7 +14,6 @@
   const RETRY_EXTRA = 6;                     // fresh items added to a retry round
   const PAGE_MAX = { match: 2, order: 4 };   // items per page for loose questions (others: DEFAULT_PAGE_MAX)
   const DEFAULT_PAGE_MAX = 6;
-  const HOME_TOPIC_MIN = 4;                  // a topic is listed under an area on Home once it has this many items there
   const WORD_ROUNDS = [10, 20, 0];           // word drill round lengths (0 = every selected word)
   const WORD_ROUND_DEFAULT = 20;
   const WORD_OPTIONS = 4;                    // answers to choose from in a word drill (choosing mode)
@@ -838,35 +837,81 @@
   }
   const chapterOf = q => (topicById[q.topic] ? topicById[q.topic].chapter : null);
 
+  // Lesson and Topic work like the drills: tick what to include, then start one round.
+  const PRAC_ROUNDS = [12, 20, 30];
+  const PRAC_ROUND_DEFAULT = PRACTICE_SIZE;
+  const pracRound = () => (PRAC_ROUNDS.includes(settings.pracRound) ? settings.pracRound : PRAC_ROUND_DEFAULT);
+  // Each ticked chapter or area gets an equal share of the round.
+  function pickSpread(filters, size) {
+    const share = Math.max(3, Math.ceil(size / filters.length));
+    return shuffle(filters.flatMap(f => pickUnits(units(f), share)));
+  }
+
   function viewPractise(tab) {
-    const head = [
+    const lessons = tab !== 'topics';
+    const opts = lessons
+      ? CHAPTERS.filter(c => QUESTIONS.some(q => chapterOf(q) === c.id)).map(c => ({
+        id: c.id, title: chapterTitle(c), sub: `${c.en} · ${c.lessons}`, has: q => chapterOf(q) === c.id, lt: true }))
+      : AREAS.map(a => ({ id: a.id, group: a.group, title: a.title, sub: a.desc, has: q => q.area === a.id }));
+    const key = lessons ? 'pracChapters' : 'pracAreas';
+    const saved = Array.isArray(settings[key]) ? settings[key].filter(id => opts.some(o => o.id === id)) : opts.map(o => o.id);
+    const picked = new Set(saved);
+    const boxes = [];
+    const chosen = () => opts.filter(o => picked.has(o.id));
+    const label = list => (list.length === opts.length ? (lessons ? 'all chapters' : 'all areas')
+      : list.length <= 2 ? list.map(o => o.title).join(', ') : plural(list.length, lessons ? 'chapter' : 'area'));
+    const startBtn = h('button', { class: 'btn primary big', type: 'button', id: 'prac-start', onclick: () => {
+      const list = chosen();
+      if (!list.length) return;
+      startSession(lessons ? 'lesson' : 'area', pickSpread(list.map(o => o.has), pracRound()), (lessons ? 'Lessons: ' : 'Topics: ') + label(list));
+    } });
+    const refresh = () => {
+      const n = chosen().length;
+      startBtn.disabled = n === 0;
+      startBtn.textContent = n === 0 ? (lessons ? 'Pick at least one chapter' : 'Pick at least one area') : `Start: ${pracRound()} questions`;
+    };
+    const save = () => { settings[key] = chosen().map(o => o.id); saveSettings(); refresh(); };
+    const setAll = on => { opts.forEach(o => (on ? picked.add(o.id) : picked.delete(o.id))); boxes.forEach(b => { b.checked = on; }); save(); };
+    const optRow = o => {
+      const m = mastery(o.has);
+      const box = h('input', { type: 'checkbox', checked: picked.has(o.id) ? true : null, onchange: e => { if (e.target.checked) picked.add(o.id); else picked.delete(o.id); save(); } });
+      boxes.push(box);
+      return h('li', null, h('label', { class: 'cat' }, box,
+        h('span', { class: 'cat-main' },
+          h('span', { class: 'cat-t', lang: o.lt ? 'lt' : null }, o.title),
+          h('span', { class: 'topic-sub' }, o.sub + (m.seen > 0 ? ` · ${m.pct}% right so far` : '')),
+          m.seen > 0 && h('span', { class: 'meter thin ' + band(m.pct), 'aria-hidden': 'true' }, h('span', { style: `width:${m.pct}%` })))));
+    };
+    const round = h('fieldset', { class: 'mode' },
+      h('legend', null, 'Questions per round'),
+      h('div', { class: 'seg' }, PRAC_ROUNDS.map(n => h('label', null,
+        h('input', { type: 'radio', name: 'pround', value: String(n), checked: pracRound() === n ? true : null, onchange: () => { settings.pracRound = n; saveSettings(); refresh(); } }),
+        h('span', null, String(n))))));
+    const listHead = (id, title) => h('div', { class: 'sec-head' },
+      h('h2', { id }, title),
+      h('p', { class: 'fine' },
+        h('button', { class: 'linkish', type: 'button', onclick: () => setAll(true) }, 'Select all'), ' · ',
+        h('button', { class: 'linkish', type: 'button', onclick: () => setAll(false) }, 'Clear')));
+
+    refresh();
+    mount(
       practiseTabs(tab),
-      h('h1', { tabindex: '-1', id: 'prac-h' }, tab === 'topics' ? 'Practise by topic' : 'Practise by lesson'),
-      h('p', { class: 'lede' }, tab === 'topics'
-        ? 'Pick a Žodynas or Gramatika area, or one topic inside it. Instant feedback after every answer.'
-        : 'Pick a chapter of the textbook. Instant feedback after every answer.'),
-      answerMode()
-    ];
-    if (tab === 'topics') return mount(...head, h('div', { class: 'grp-grid' }, GROUPS.map(groupTile)));
-    mount(...head, h('ul', { class: 'areas chapters-prac' }, CHAPTERS.map(c => {
-      const has = q => chapterOf(q) === c.id;
-      const n = QUESTIONS.filter(has).length;
-      if (!n) return null;
-      const m = mastery(has);
-      const topics = TOPICS.filter(t => t.chapter === c.id && QUESTIONS.filter(q => q.topic === t.id).length >= HOME_TOPIC_MIN).map(t => t.id);
-      const name = chapterTitle(c);
-      return h('li', { class: 'area' },
-        h('div', { class: 'area-head' },
-          h('div', { class: 'topic-main' },
-            h('h4', { lang: 'lt' }, name),
-            h('span', { class: 'topic-sub' }, `${c.en} · ${c.lessons}` + (m.seen > 0 ? ` · ${m.pct}% right so far` : ''))),
-          h('button', { class: 'btn small', type: 'button', onclick: () => startSession('lesson', pickUnits(units(has), PRACTICE_SIZE), `${name} (${c.lessons})`) }, 'Practise', h('span', { class: 'sr-only' }, ' ' + name))),
-        m.seen > 0 && h('div', { class: 'meter thin ' + band(m.pct), role: 'img', 'aria-label': `${name}: ${m.pct}% right so far` }, h('span', { style: `width:${m.pct}%` })),
-        topics.length > 1 && h('details', { class: 'topics' },
-          h('summary', null, `Or one of ${topics.length} topics`),
-          h('div', { class: 'chips' }, topics.map(t =>
-            h('button', { class: 'chip-btn', type: 'button', 'aria-label': `Practise ${topicTitle(t)}`, onclick: () => startSession('topic', pickTopic(t), `Topic: ${topicTitle(t)}`) }, topicTitle(t))))));
-    })));
+      h('section', { class: 'hero words-hero', 'aria-labelledby': 'hero-h' },
+        h('p', { class: 'eyebrow' }, lessons ? 'Žodynas and Gramatika · by lesson' : 'Žodynas and Gramatika · by topic'),
+        h('h1', { id: 'hero-h', tabindex: '-1' }, lessons ? 'Practise by lesson' : 'Practise by topic'),
+        h('p', { class: 'hero-text' }, lessons
+          ? 'Pick the textbook chapters to practise. You get feedback after every answer, with a link to the revision card when you miss one.'
+          : 'Pick the Žodynas and Gramatika areas to practise. You get feedback after every answer, with a link to the revision card when you miss one. To practise one topic only, open its card in Study.'),
+        h('div', { class: 'cta-row' }, startBtn),
+        answerMode('Answer by'),
+        round),
+      lessons
+        ? h('section', { class: 'home-sec', 'aria-labelledby': 'popt-h' }, listHead('popt-h', 'Which chapters?'), h('ul', { class: 'cats' }, opts.map(optRow)))
+        : [h('section', { class: 'home-sec', 'aria-labelledby': 'popt-h' }, listHead('popt-h', 'Which areas?')),
+          GROUPS.map(g => h('section', { class: 'home-sec grp-sec ' + g.id, 'aria-labelledby': 'pg-' + g.id },
+            h('h3', { id: 'pg-' + g.id }, h('span', { class: 'gdot', 'aria-hidden': 'true' }), g.title, ' ', h('span', { class: 'en' }, g.en)),
+            h('ul', { class: 'cats' }, opts.filter(o => o.group === g.id).map(optRow))))]
+    );
   }
 
   function welcomeCard(startMock) {
@@ -959,26 +1004,6 @@
         h('strong', null, r.title),
         h('span', { class: 'topic-sub' }, r.group && h('span', { class: 'gtag ' + r.group }, groupById[r.group].title), r.group && ' · ', r.sub)),
       h('span', { class: 'chev', 'aria-hidden': 'true' }, '›')));
-  }
-
-  function groupTile(g) {
-    return h('section', { class: 'grp ' + g.id, 'aria-labelledby': 'g-' + g.id },
-      h('h3', { id: 'g-' + g.id }, h('span', { class: 'gdot', 'aria-hidden': 'true' }), g.title, ' ', h('span', { class: 'en' }, g.en)),
-      h('ul', { class: 'areas' }, areasOf(g.id).map(a => {
-        const m = mastery(q => q.area === a.id);
-        const topics = areaTopics(a.id).filter(t => QUESTIONS.filter(q => q.area === a.id && q.topic === t).length >= HOME_TOPIC_MIN);
-        return h('li', { class: 'area' },
-          h('div', { class: 'area-head' },
-            h('div', { class: 'topic-main' },
-              h('h4', null, a.title),
-              m.seen > 0 && h('span', { class: 'topic-sub' }, `${m.pct}% right so far`)),
-            h('button', { class: 'btn small', type: 'button', onclick: () => startSession('area', pickArea(a.id), 'Area: ' + a.title) }, 'Practise', h('span', { class: 'sr-only' }, ' ' + a.title))),
-          m.seen > 0 && h('div', { class: 'meter thin ' + band(m.pct), role: 'img', 'aria-label': `${a.title}: ${m.pct}% right so far` }, h('span', { style: `width:${m.pct}%` })),
-          topics.length > 1 && h('details', { class: 'topics' },
-            h('summary', null, `Or one of ${topics.length} topics`),
-            h('div', { class: 'chips' }, topics.map(t =>
-              h('button', { class: 'chip-btn', type: 'button', 'aria-label': `Practise ${topicTitle(t)} (${a.title})`, onclick: () => startSession('topic', pickTopic(t, a.id), `Topic: ${topicTitle(t)} · ${a.title}`) }, topicTitle(t))))));
-        })));
   }
 
   /* ---------- Words: pick the groups for a word drill ---------- */

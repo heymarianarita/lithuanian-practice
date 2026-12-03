@@ -200,7 +200,7 @@ async function run(browser, r) {
   const gapItem = async on => {
     await page.goto(URL + '#/practise/topics');
     await page.locator(`.mode input[value="${on ? 'type' : 'choose'}"]`).check();
-    await page.getByRole('button', { name: 'Practise Pronouns and questions', exact: true }).click();
+    await startArea(page, 'Pronouns and questions');
     await page.waitForSelector('.step');
     for (let k = 0; k < 20; k++) {
       const q = await qData(page, await page.locator('.step .item').getAttribute('data-qid'));
@@ -226,7 +226,7 @@ async function run(browser, r) {
   // 5. Practice with typing: Cases area, on-screen letter keys, keyboard number keys
   const startCases = async () => {
     await page.goto(URL + '#/practise/topics');
-    await page.getByRole('button', { name: 'Practise Cases', exact: true }).click();
+    await startArea(page, 'Cases');
     await page.waitForSelector('.step');
   };
   await startCases();
@@ -345,24 +345,35 @@ async function run(browser, r) {
   await phone.context().close();
 }
 
+// Practise → Topic: tick one area only and start.
+async function startArea(page, title) {
+  await page.waitForSelector('#prac-start');
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await page.locator('.grp-sec .cat', { has: page.locator('.cat-t', { hasText: new RegExp('^' + title + '$') }) }).locator('input').check();
+  await page.locator('#prac-start').click();
+}
+
 // Word drill: English cue, Lithuanian answer, typed and chosen; misses come back and stay first for next time.
 async function wordFlow(browser, shots) {
   const page = await newPage(browser);
   await page.goto(URL + '#/');
   await page.locator('.nav a', { hasText: 'Practise' }).click();
   await page.waitForSelector('.ptabs');
-  ok((await page.locator('#prac-h').innerText()) === 'Practise by lesson', 'practise: the menu opens Practise by lesson');
-  const chapters = await page.locator('.chapters-prac .area').count();
+  ok((await page.locator('#hero-h').innerText()) === 'Practise by lesson', 'practise: the menu opens Practise by lesson');
+  const chapters = await page.locator('.cats .cat').count();
   ok(chapters >= 7, `practise: every chapter is listed (${chapters})`);
-  await page.locator('.chapters-prac .area').first().locator('.area-head .btn').click();
+  await page.getByRole('button', { name: 'Clear' }).click();
+  ok(await page.locator('#prac-start').isDisabled(), 'practise: start is off with no chapter picked');
+  await page.locator('.cats .cat').first().locator('input').check();
+  await page.locator('#prac-start').click();
   await page.waitForSelector('.step');
   const lessonQ = await qData(page, await page.locator('.step .item').getAttribute('data-qid'));
   const ch1 = await page.evaluate(t => window.LT_TOPICS.find(x => x.id === t).chapter, lessonQ.topic);
   ok(ch1 === 'c1', `practise: a chapter round asks items from that chapter (${lessonQ.topic})`);
   await page.goto(URL + '#/practise');
   await page.locator('.ptabs a', { hasText: 'Topic' }).click();
-  await page.waitForSelector('.grp-grid');
-  ok((await page.locator('#prac-h').innerText()) === 'Practise by topic', 'practise: Topic tab shows the Žodynas and Gramatika areas');
+  await page.waitForSelector('.grp-sec');
+  ok((await page.locator('#hero-h').innerText()) === 'Practise by topic', 'practise: Topic tab shows the Žodynas and Gramatika areas');
   await page.locator('.ptabs a', { hasText: 'Words' }).click();
   await page.waitForSelector('#words-start');
   ok((await page.locator('#hero-h').innerText()) === 'Learn the words', 'words: the Words tab opens the word drill page');

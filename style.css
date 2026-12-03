@@ -556,6 +556,8 @@ h3 { color: var(--ink); }
 .ptabs-row a[aria-current="page"] { background: var(--ink); color: #fff; }
 @media (max-width: 26rem) { .ptabs-row a { padding: .35rem .6rem; } }
 .home-more { margin-top: 1.5rem; }
+.grp-sec > h3 { display: flex; align-items: center; gap: .4rem; margin: 0 0 .6rem; }
+.grp-sec > h3 .en { font-weight: 400; font-size: .95rem; color: var(--muted); }
 .out-flag { display: inline-block; width: .7rem; height: .7rem; margin-left: .3rem; vertical-align: .45em; border-radius: 50%; background: var(--sun); border: 2px solid var(--edge); }
 
 .btn { border: 2.5px solid var(--edge); box-shadow: var(--pop); }
