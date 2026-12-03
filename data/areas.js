@@ -14,7 +14,7 @@ window.LT_AREAS = [
   { id: 'food', group: 'zodynas', title: 'Food and market', desc: 'food, drinks, meals, the market' },
   { id: 'verbmeaning', group: 'zodynas', title: 'Verb meanings', desc: 'what common verbs mean' },
 
-  { id: 'verbs', group: 'gramatika', title: 'Verbs', desc: 'būti / nebūti, present-tense endings, ne-, imperative' },
+  { id: 'verbs', group: 'gramatika', title: 'Verbs', desc: 'būti / nebūti, present-tense endings, ne-, imperative, future tense' },
   { id: 'cases', group: 'gramatika', title: 'Cases', desc: 'vocative, genitive, locative, accusative, į or pas, after negatives' },
   { id: 'agreement', group: 'gramatika', title: 'Agreement and plurals', desc: 'gender, plural nouns and adjectives, numbers by gender, comparatives' },
   { id: 'pronouns', group: 'gramatika', title: 'Pronouns and questions', desc: 'personal and possessive pronouns, šis / tas, man patinka, koks / kokia' },

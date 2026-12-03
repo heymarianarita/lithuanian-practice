@@ -79,6 +79,14 @@ Written in the formats of the class handouts. The content is new: none of it is 
 - `g-cls-13` uses plural adjective forms that follow the adjectives card: *geltoni bananai, žali žirniai, šviežios braškės*. Plurals of *saldus* and *rūgštus* (*saldžios, rūgščios*) are avoided.
 - The site does not ask for past forms (*pusryčiavo, norėjo, mėgo, gėrė, valgė, darė, kepė, virė, davė, pirko*).
 
+## Lesson 22 (future tense, time words, at the table)
+
+- **Is the future tense in the A1.1 exam?** It was taught in lesson 22, so the site now includes it (`g-fut-1` to `g-fut-3`) in practice and in the mock test.
+- The notes write "Daryti → Dar + ending" but list *darysiu, darysi …*. The site uses *darysiu*, keeping the y like *valgysiu*.
+- Future forms of verbs other than the eleven in the notes are not asked.
+- At the table (`z-phr-4`): *Ačiū, ir jums!* as the reply to *Skanaus!*, *Į sveikatą!* as the reply to *Ačiū, buvo labai skanu!*, and *Aš nealkana* (the notes have *Aš nealkanas*).
+- *Prašom* + genitive or + infinitive (`g-cls-16`) follows the notes. *Prašom* + an imperative (*prašom valgykite*), which the course also uses, is not tested as wrong.
+
 ## Proofreading notes (2 December)
 
 - ***prašom* or *prašau***: the course uses *prašom* in requests (*Jonai, prašom įpilk …*, *Įpilk man pieno, prašom*). Standard usage prefers *prašau* when asking for something and *prašom* when offering. The site keeps *prašom*, as in the course. Is that what the exam expects?

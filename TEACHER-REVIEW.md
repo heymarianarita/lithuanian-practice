@@ -2,9 +2,9 @@
 
 Everything the practice site asks, shown with the answer it accepts as correct. Please mark anything that is wrong, unnatural, or outside the A1.1 course (chapters 1 to 7).
 
-- **Part 1: Exercises** (77 exercises, 485 items), in the style of the workbook. These make up the mock test.
+- **Part 1: Exercises** (84 exercises, 527 items), in the style of the workbook. These make up the mock test.
 - **Part 2: Question bank** (282 questions), used in practice by topic.
-- **Part 3: Word list** (332 words), English → Lithuanian, for the vocabulary drill.
+- **Part 3: Word list** (346 words), English → Lithuanian, for the vocabulary drill.
 - **Part 4: Open questions**: forms and rules I was not sure about.
 
 Each item shows the correct answer in **bold**. Where the learner chooses, the wrong options are ~~crossed out~~: they should all be wrong.
@@ -44,9 +44,20 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 3. Odd one out: **atsiprašau** (the others: gerai, puikiai, normaliai)
 4. Odd one out: **Malonu susipažinti** (the others: Sudie, Iki pasimatymo, Viso gero)
 
+#### Food, meals and market words: Exercise 4. Sujunkite frazę ir atsakymą.
+
+*At the table: match each phrase with its reply. One reply is left over.*
+
+1. Skanaus! ↔ **Ačiū, ir jums!**
+2. Ar sriuba skani? ↔ **Labai skani!**
+3. Ačiū, buvo labai skanu! ↔ **Į sveikatą!**
+4. Gal įpilti kavos? ↔ **Taip, įpilk!**
+5. Imk dar vieną bandelę! ↔ **Ačiū, aš nealkana.**
+6. Tavo tortas labai skanus. ↔ **Ačiū, malonu girdėti!**
+
 ### Žodynas (vocabulary): Numbers
 
-#### Numbers: Exercise 4. Parašykite skaičius žodžiais.
+#### Numbers: Exercise 5. Parašykite skaičius žodžiais.
 
 *Write the numbers in words.*
 
@@ -58,7 +69,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. 300 = **trys šimtai**
 7. 88 = **aštuoniasdešimt aštuoni**
 
-#### Numbers: Exercise 5. Sujunkite žodį ir skaičių.
+#### Numbers: Exercise 6. Sujunkite žodį ir skaičių.
 
 *Match the word with the number.*
 
@@ -69,7 +80,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. devyniasdešimt ↔ **90**
 6. dvidešimt du ↔ **22**
 
-#### Numbers: Exercise 6. Suskaičiuokite.
+#### Numbers: Exercise 7. Suskaičiuokite.
 
 *Work out the sum and choose the answer.*
 
@@ -79,7 +90,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 4. šimtas − vienas = ? → **devyniasdešimt devyni** / ~~devyniolika~~ / ~~devyniasdešimt~~
 5. dvylika + aštuoni = ? → **dvidešimt** / ~~aštuoniolika~~ / ~~dvidešimt du~~
 
-#### Telling the time: Exercise 7. Kelinta valanda? Parašykite.
+#### Telling the time: Exercise 8. Kelinta valanda? Parašykite.
 
 *What time is it? Write the hour.*
 
@@ -89,7 +100,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 4. 16:00 — Dabar yra **šešiolikta** valanda.
 5. 2:00 — Dabar yra **antra** valanda.
 
-#### Telling the time: Exercise 8. Parašykite, kelintą valandą susitinkame.
+#### Telling the time: Exercise 9. Parašykite, kelintą valandą susitinkame.
 
 *Write the time in words. Either the 12-hour or the 24-hour form is fine.*
 
@@ -100,7 +111,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Susitinkame **pusę septintos**. (6.30)
 6. Susitinkame **pusę penktos**. (16.30) (also accepted: pusę septynioliktos)
 
-#### Telling the time: Exercise 9. Sugrupuokite laiką.
+#### Telling the time: Exercise 10. Sugrupuokite laiką.
 
 *Before noon (prieš pietus) or after noon (po pietų)?*
 
@@ -113,7 +124,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 ### Žodynas (vocabulary): Time words
 
-#### Days, seasons and frequency: Exercise 10. Sujunkite žodį ir reikšmę.
+#### Days, seasons and frequency: Exercise 11. Sujunkite žodį ir reikšmę.
 
 *Match each English word with the Lithuanian word.*
 
@@ -124,7 +135,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. weekend ↔ **savaitgalis**
 6. sometimes ↔ **kartais**
 
-#### Days, seasons and frequency: Exercise 11. Atspėkite žodį.
+#### Days, seasons and frequency: Exercise 12. Atspėkite žodį.
 
 *Guess the word from the clue.*
 
@@ -135,7 +146,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. The opposite of visada. → **niekada**
 6. The month after lapkritis. → **gruodis**
 
-#### Days, seasons and frequency: Exercise 12. Raskite žodį, kuris netinka.
+#### Days, seasons and frequency: Exercise 13. Raskite žodį, kuris netinka.
 
 *Find the word that does not belong.*
 
@@ -144,9 +155,20 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 3. Odd one out: **rytoj** (the others: visada, dažnai, retai)
 4. Odd one out: **lapkritis** (the others: rytas, vakaras, naktis)
 
+#### Days, seasons and frequency: Exercise 14. Sujunkite žodžius.
+
+*Match each English time word with the Lithuanian.*
+
+1. tomorrow ↔ **rytoj**
+2. the day after tomorrow ↔ **poryt**
+3. in three days ↔ **užporyt**
+4. next week ↔ **kitą savaitę**
+5. next month ↔ **kitą mėnesį**
+6. next Sunday ↔ **kitą sekmadienį**
+
 ### Žodynas (vocabulary): Family and people
 
-#### Family vocabulary: Exercise 13. Perskaitykite tekstą. Pažymėkite: teisingas ar neteisingas.
+#### Family vocabulary: Exercise 15. Perskaitykite tekstą. Pažymėkite: teisingas ar neteisingas.
 
 *Read the text. Mark each sentence true or false.*
 
@@ -157,7 +179,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 3. Tomo žmona kalba ispaniškai. → **Teisingas** / ~~Neteisingas~~
 4. Onutė yra Tomo duktė. → **Teisingas** / ~~Neteisingas~~
 
-#### Family vocabulary: Exercise 14. Parašykite, kas tai yra.
+#### Family vocabulary: Exercise 16. Parašykite, kas tai yra.
 
 *Write who this person is.*
 
@@ -168,7 +190,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Mano sūnaus sūnus yra mano **anūkas**.
 6. Mano brolio duktė yra mano **dukterėčia**.
 
-#### Nationalities and languages: Exercise 15. Sujunkite tautybę ir kalbą.
+#### Nationalities and languages: Exercise 17. Sujunkite tautybę ir kalbą.
 
 *Match the nationality with the language he speaks.*
 
@@ -179,7 +201,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Jis yra vengras. Jis kalba… ↔ **vengriškai**
 6. Jis yra vokietis. Jis kalba… ↔ **vokiškai**
 
-#### Family vocabulary: Exercise 16. Raskite žodį, kuris netinka.
+#### Family vocabulary: Exercise 18. Raskite žodį, kuris netinka.
 
 *Find the word that does not belong.*
 
@@ -188,7 +210,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 3. Odd one out: **lietuvis** (the others: angliškai, rusiškai, lietuviškai)
 4. Odd one out: **laimingas** (the others: vedęs, ištekėjusi, išsiskyręs)
 
-#### Family vocabulary: Exercise 17. Perskaitykite tekstą ir pasirinkite tinkamą žodį.
+#### Family vocabulary: Exercise 19. Perskaitykite tekstą ir pasirinkite tinkamą žodį.
 
 *Agnė’s family. Choose the missing word (when typing, the English is given).*
 
@@ -200,7 +222,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Agnės **močiutė** / ~~senelis~~ / ~~dėdė~~ gyvena arti.
 7. Sekmadienį visa šeima **pietauja** / ~~dirba~~ / ~~studijuoja~~ pas močiutę.
 
-#### Family vocabulary: Exercise 18. Perskaitykite tekstą. Teisingas ar neteisingas?
+#### Family vocabulary: Exercise 20. Perskaitykite tekstą. Teisingas ar neteisingas?
 
 *Read the text. True or false?*
 
@@ -212,7 +234,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 4. Močiutė gyvena toli. → **Neteisingas** / ~~Teisingas~~
 5. Sekmadienį šeima pietauja pas močiutę. → **Teisingas** / ~~Neteisingas~~
 
-#### Family vocabulary: Exercise 19. Perskaitykite pokalbį ir pasirinkite tinkamą žodį.
+#### Family vocabulary: Exercise 21. Perskaitykite pokalbį ir pasirinkite tinkamą žodį.
 
 *Rūta and Gintaras look at a family photo. Choose the missing word (when typing, the English is given).*
 
@@ -225,7 +247,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 ### Žodynas (vocabulary): Describing words
 
-#### Adjectives and comparison: Exercise 20. Sujunkite priešingos reikšmės žodžius.
+#### Adjectives and comparison: Exercise 22. Sujunkite priešingos reikšmės žodžius.
 
 *Match the opposites.*
 
@@ -236,7 +258,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. tylus ↔ **triukšmingas**
 6. šviesus ↔ **tamsus**
 
-#### Adjectives and comparison: Exercise 21. Pasirinkite tinkamą žodį.
+#### Adjectives and comparison: Exercise 23. Pasirinkite tinkamą žodį.
 
 *Choose the word with the meaning in brackets.*
 
@@ -247,7 +269,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Ji yra **linksma** / ~~liūdna~~ / ~~pikta~~ ir protinga. (cheerful)
 6. Šis parkas yra **tylus** / ~~triukšmingas~~ / ~~įdomus~~. (quiet)
 
-#### Adjectives and comparison: Exercise 22. Atspėkite žodį.
+#### Adjectives and comparison: Exercise 24. Atspėkite žodį.
 
 *Guess the adjective (masculine form).*
 
@@ -257,7 +279,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 4. Very good, excellent. → **puikus**
 5. The opposite of senas. → **jaunas**
 
-#### Food, meals and market words: Exercise 23. Sujunkite žodžius.
+#### Food, meals and market words: Exercise 25. Sujunkite žodžius.
 
 *Match each describing word with the noun it fits: the meaning and the ending must both fit.*
 
@@ -267,7 +289,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 4. alkana ↔ **mergaitė**
 5. didelės ↔ **bandelės**
 
-#### Adjectives and comparison: Exercise 24. Įrašykite tinkamą žodį.
+#### Adjectives and comparison: Exercise 26. Įrašykite tinkamą žodį.
 
 *Not this, but the opposite: write the opposite word in the same form.*
 
@@ -281,7 +303,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 ### Žodynas (vocabulary): Food and market
 
-#### Food, meals and market words: Exercise 25. Raskite žodį, kuris netinka.
+#### Food, meals and market words: Exercise 27. Raskite žodį, kuris netinka.
 
 *Find the word that does not belong.*
 
@@ -290,7 +312,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 3. Odd one out: **pienas** (the others: pyragas, tortas, spurga)
 4. Odd one out: **šokoladas** (the others: kilogramas, gabaliukas, maišelis)
 
-#### Food, meals and market words: Exercise 26. Atspėkite žodį.
+#### Food, meals and market words: Exercise 28. Atspėkite žodį.
 
 *Guess the food word from the clue.*
 
@@ -301,7 +323,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. A warm breakfast made from oats. → **košė**
 6. The place where you buy vegetables outdoors. → **turgus**
 
-#### Food, meals and market words: Exercise 27. Sujunkite žodį ir reikšmę.
+#### Food, meals and market words: Exercise 29. Sujunkite žodį ir reikšmę.
 
 *Match each English word with the Lithuanian word.*
 
@@ -312,7 +334,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. juice ↔ **sultys**
 6. sweets ↔ **saldainiai**
 
-#### Food, meals and market words: Exercise 28. Perskaitykite tekstą. Pažymėkite: teisingas ar neteisingas.
+#### Food, meals and market words: Exercise 30. Perskaitykite tekstą. Pažymėkite: teisingas ar neteisingas.
 
 *Read the text. Mark each sentence true or false.*
 
@@ -323,7 +345,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 3. Kavinė yra prie universiteto. → **Teisingas** / ~~Neteisingas~~
 4. Jonas mėgsta mėsą. → **Neteisingas** / ~~Teisingas~~
 
-#### Food, meals and market words: Exercise 29. Sujunkite žodžius.
+#### Food, meals and market words: Exercise 31. Sujunkite žodžius.
 
 *Match each English vegetable with the Lithuanian word. One word is left over.*
 
@@ -336,7 +358,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. pumpkin ↔ **moliūgas**
 8. beetroot ↔ **burokėlis**
 
-#### Food, meals and market words: Exercise 30. Sujunkite žodžius.
+#### Food, meals and market words: Exercise 32. Sujunkite žodžius.
 
 *Match each English fruit with the Lithuanian word. One word is left over.*
 
@@ -349,7 +371,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. strawberries ↔ **braškės**
 8. raspberries ↔ **avietės**
 
-#### Food, meals and market words: Exercise 31. Raskite žodį, kuris netinka.
+#### Food, meals and market words: Exercise 33. Raskite žodį, kuris netinka.
 
 *Find the word that does not belong.*
 
@@ -361,7 +383,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Odd one out: **mėlynas** (the others: rūgštus, saldus, riebus)
 7. Odd one out: **morka** (the others: euras, centas, kaina)
 
-#### Food, meals and market words: Exercise 32. Pasirinkite tinkamą žodį.
+#### Food, meals and market words: Exercise 34. Pasirinkite tinkamą žodį.
 
 *Choose the word that fits the meaning. All the options have the right ending.*
 
@@ -374,7 +396,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. Šis kumpis yra **rūkytas** / ~~saldus~~ / ~~žalias~~. (smoked)
 8. Agurkas yra **žalias** / ~~raudonas~~ / ~~geltonas~~.
 
-#### Food, meals and market words: Exercise 33. Atspėkite žodį.
+#### Food, meals and market words: Exercise 35. Atspėkite žodį.
 
 *Guess the word from the clue.*
 
@@ -386,7 +408,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. A big orange vegetable you see in autumn. → **moliūgas**
 7. A small, yellow, sour fruit. → **citrina**
 
-#### Food, meals and market words: Exercise 34. Perskaitykite tekstą. Teisingas ar neteisingas?
+#### Food, meals and market words: Exercise 36. Perskaitykite tekstą. Teisingas ar neteisingas?
 
 *At the market. Read the text. True or false?*
 
@@ -398,9 +420,21 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 4. Vakare Tomas verda sriubą. → **Neteisingas** / ~~Teisingas~~
 5. Moliūgas yra didelis. → **Teisingas** / ~~Neteisingas~~
 
+#### Food, meals and market words: Exercise 37. Perskaitykite tekstą. Teisingas ar neteisingas?
+
+*Rūta’s week. Read the text. True or false?*
+
+> Mano vardas Rūta. Darbo dieną aš pietauju universiteto valgykloje. Mano brolis Tomas pietauja kavinėje prie banko. Vakare mes vakarieniaujame namie: mama verda sriubą, o tėtis kepa žuvį. Šeštadienį mes važiuosime į mišką, o sekmadienį pietausime pas senelius. Senelės pyragas yra labai skanus.
+
+1. Darbo dieną Rūta pietauja kavinėje. → **Neteisingas** / ~~Teisingas~~
+2. Tomas pietauja prie banko. → **Teisingas** / ~~Neteisingas~~
+3. Tėtis verda sriubą. → **Neteisingas** / ~~Teisingas~~
+4. Šeštadienį šeima važiuos į mišką. → **Teisingas** / ~~Neteisingas~~
+5. Senelės pyragas nėra skanus. → **Neteisingas** / ~~Teisingas~~
+
 ### Žodynas (vocabulary): Verb meanings
 
-#### Present-tense verbs: Exercise 35. Sujunkite veiksmažodį ir reikšmę.
+#### Present-tense verbs: Exercise 38. Sujunkite veiksmažodį ir reikšmę.
 
 *Match each English verb with the Lithuanian verb.*
 
@@ -411,7 +445,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. to be late ↔ **vėluoti**
 6. to do ↔ **daryti**
 
-#### Present-tense verbs: Exercise 36. Pasirinkite tinkamą veiksmažodį.
+#### Present-tense verbs: Exercise 39. Pasirinkite tinkamą veiksmažodį.
 
 *Choose the verb with the meaning in brackets.*
 
@@ -422,7 +456,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Tu **vaikščioji** / ~~skubi~~ / ~~sėdi~~ parke. (are walking)
 6. Jonas **geria** / ~~valgo~~ / ~~turi~~ kavą. (is drinking)
 
-#### Present-tense verbs: Exercise 37. Raskite žodį, kuris netinka.
+#### Present-tense verbs: Exercise 40. Raskite žodį, kuris netinka.
 
 *Find the verb that does not belong.*
 
@@ -433,7 +467,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 ### Gramatika (grammar): Verbs
 
-#### Present-tense verbs: Exercise 38. Parašykite tinkamą veiksmažodžio formą.
+#### Present-tense verbs: Exercise 41. Parašykite tinkamą veiksmažodžio formą.
 
 *Write the right present-tense form of the verb.*
 
@@ -445,7 +479,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Aš **valgau** sumuštinį. (valgyti)
 7. Ką tu **darai**? (daryti)
 
-#### Būti and nebūti (to be): Exercise 39. Pasirinkite tinkamą žodį.
+#### Būti and nebūti (to be): Exercise 42. Pasirinkite tinkamą žodį.
 
 *Choose the right form of būti / nebūti.*
 
@@ -456,7 +490,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Tomas **nėra** / ~~nesi~~ / ~~nesame~~ namie. (also accepted: yra)
 6. Ar jūs **esate** / ~~esame~~ / ~~esi~~ dėstytoja? (also accepted: nesate)
 
-#### Būti and nebūti (to be): Exercise 40. Atsakykite neigiamai.
+#### Būti and nebūti (to be): Exercise 43. Atsakykite neigiamai.
 
 *Answer "no": write the negative verb.*
 
@@ -467,7 +501,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. — Ar tu supranti? — Ne, aš **nesuprantu**.
 6. — Ar jie sportuoja? — Ne, jie **nesportuoja**.
 
-#### Imperative and "some / one": Exercise 41. Parašykite liepiamąją nuosaką.
+#### Imperative and "some / one": Exercise 44. Parašykite liepiamąją nuosaką.
 
 *Write the imperative (command) form.*
 
@@ -479,7 +513,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Jonai, **paduok** man sūrį. (paduoti — tu)
 7. Studentai, **kalbėkite** lietuviškai! (kalbėti — jūs)
 
-#### Imperative and "some / one": Exercise 42. Pasirinkite tinkamą veiksmažodžio formą.
+#### Imperative and "some / one": Exercise 45. Pasirinkite tinkamą veiksmažodžio formą.
 
 *Choose the verb form: asking someone to do something.*
 
@@ -491,7 +525,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Draugai, **eikime** / ~~eina~~ / ~~eiti~~ į kavinę!
 7. Sauliau, **valgyk** / ~~valgo~~ / ~~valgyti~~ košę!
 
-#### Patikti, mėgti, norėti: Exercise 43. Parašykite tinkamą formą.
+#### Patikti, mėgti, norėti: Exercise 46. Parašykite tinkamą formą.
 
 *Write the verb in the present tense. "not" means add ne-.*
 
@@ -504,7 +538,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. Jis **nemėgsta** grietinės. (mėgti, not)
 8. Mes **norime** vandens. (norėti)
 
-#### Present-tense verbs: Exercise 44. Parašykite tinkamą formą.
+#### Present-tense verbs: Exercise 47. Parašykite tinkamą formą.
 
 *Write the verb in the present tense.*
 
@@ -517,9 +551,43 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. Ką jūs **darote** šeštadienį? (daryti)
 8. Aš **kepu** vištieną. (kepti)
 
+#### Future tense: Exercise 48. Parašykite veiksmažodį būsimuoju laiku.
+
+*Write the verb in the future tense.*
+
+1. Rytoj aš **eisiu** į universitetą. (eiti)
+2. Poryt mes **kepsime** pyragą. (kepti)
+3. Kitą savaitę jie **važiuos** į Palangą. (važiuoti)
+4. Ką tu **darysi** rytoj? (daryti)
+5. Kitą sekmadienį mama **virs** sriubą. (virti)
+6. Ar jūs rytoj **būsite** namie? (būti)
+7. Kitą mėnesį Lina **studijuos** Vilniuje. (studijuoti)
+8. Užporyt aš **pirksiu** duonos ir sūrio. (pirkti)
+
+#### Future tense: Exercise 49. Pasirinkite tinkamą formą.
+
+*Choose the future form that goes with the person.*
+
+1. Rytoj jis **bus** / ~~būs~~ / ~~būsi~~ namie.
+2. Kitą savaitę mes **valgysime** / ~~valgysite~~ / ~~valgys~~ tortą.
+3. Ar tu **duosi** / ~~duosiu~~ / ~~duos~~ man pieno?
+4. Vaikai **ims** / ~~imsite~~ / ~~imsiu~~ sumuštinius.
+5. Poryt aš **virsiu** / ~~virsi~~ / ~~virs~~ kiaušinius.
+6. Jūs **važiuosite** / ~~važiuosime~~ / ~~važiuos~~ į mišką?
+
+#### Future tense: Exercise 50. Sujunkite asmenį ir veiksmažodį.
+
+*Match each person with the future form of eiti. One form is left over.*
+
+1. aš ↔ **eisiu**
+2. tu ↔ **eisi**
+3. jie ↔ **eis**
+4. mes ↔ **eisime**
+5. jūs ↔ **eisite**
+
 ### Gramatika (grammar): Cases
 
-#### Locative (vietininkas): kur?: Exercise 45. Parašykite tinkamą formą.
+#### Locative (vietininkas): kur?: Exercise 51. Parašykite tinkamą formą.
 
 *Write the noun in the right case: where (kur?), where to (į / pas + ką?) or next to (prie + ko?).*
 
@@ -531,7 +599,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Einu pas **draugą**. (draugas)
 7. Susitinkame prie **pilies**. (pilis)
 
-#### Motion verbs: į and pas: Exercise 46. Pasirinkite tinkamą žodį.
+#### Motion verbs: į and pas: Exercise 52. Pasirinkite tinkamą žodį.
 
 *Choose į (places), pas (people) or namo (home).*
 
@@ -542,7 +610,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Tu eini **pas** / ~~į~~ brolį.
 6. Vakare aš einu **namo** / ~~į namą~~ / ~~pas namą~~. (home)
 
-#### Verbs with objects: accusative or genitive: Exercise 47. Atsakykite neigiamai.
+#### Verbs with objects: accusative or genitive: Exercise 53. Atsakykite neigiamai.
 
 *Answer "no". After a negative verb the object goes into the genitive.*
 
@@ -553,7 +621,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. — Ar mėgsti sūrį? — Ne, nemėgstu **sūrio**.
 6. — Ar žinai adresą? — Ne, nežinau **adreso**.
 
-#### Vocative (šauksmininkas): Exercise 48. Pasisveikinkite. Parašykite šauksmininką.
+#### Vocative (šauksmininkas): Exercise 54. Pasisveikinkite. Parašykite šauksmininką.
 
 *Greet the person: write the name in the vocative.*
 
@@ -564,7 +632,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Iki, **Pauliau**! (Paulius)
 6. Labas vakaras, **Vyti**! (Vytis)
 
-#### Days, seasons and frequency: Exercise 49. Kada? Parašykite tinkamą formą.
+#### Days, seasons and frequency: Exercise 55. Kada? Parašykite tinkamą formą.
 
 *When? Write the time word in the right case.*
 
@@ -576,7 +644,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. **Vakare** mes vakarieniaujame namie. (vakaras — in the evening)
 7. **Rudenį** jie važiuoja į Vilnių. (ruduo — in autumn)
 
-#### Imperative and "some / one": Exercise 50. Pasirinkite tinkamą formą.
+#### Imperative and "some / one": Exercise 56. Pasirinkite tinkamą formą.
 
 *Some (genitive) or one whole thing (accusative)?*
 
@@ -586,7 +654,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 4. Ragauk **sūrio** / ~~sūrį~~! (some cheese)
 5. Paduok man **knygą** / ~~knygos~~. (the book)
 
-#### Motion verbs: į and pas: Exercise 51. Pasirinkite tinkamą žodį.
+#### Motion verbs: į and pas: Exercise 57. Pasirinkite tinkamą žodį.
 
 *Choose the right word: look at the case of the next word, and whether it is a person or a place.*
 
@@ -599,7 +667,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. Mes susitinkame devintą valandą **prieš** / ~~po~~ / ~~be~~ pietus.
 8. Vakare aš einu **namo** / ~~į~~ / ~~pas~~.
 
-#### Cases in the singular and plural: Exercise 52. Parašykite tinkamą formą. Kur?
+#### Cases in the singular and plural: Exercise 58. Parašykite tinkamą formą. Kur?
 
 *Where? Write the place in the locative. Watch out: some are plural.*
 
@@ -611,7 +679,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Ji dirba **kavinėje**. (kavinė)
 7. Mano senelė gyvena **Palangoje**. (Palanga)
 
-#### Cases in the singular and plural: Exercise 53. Parašykite tinkamą formą.
+#### Cases in the singular and plural: Exercise 59. Parašykite tinkamą formą.
 
 *Where to (į / pas + ką?) or where (kur?)? One or more?*
 
@@ -623,7 +691,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Mes einame į **kavinę**. (kavinė)
 7. Rytoj aš važiuoju pas **brolį**. (brolis)
 
-#### Cases in the singular and plural: Exercise 54. Parašykite formą, kuri atsako į klausimą.
+#### Cases in the singular and plural: Exercise 60. Parašykite formą, kuri atsako į klausimą.
 
 *Write the form that answers the question word.*
 
@@ -636,7 +704,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. Fabijoniškės → Ką? → **Fabijoniškes**
 8. mergaitė → Kas? (plural) → **mergaitės**
 
-#### Motion verbs: į and pas: Exercise 55. Įrašykite tinkamą prielinksnį į, pas, prie, iš, jeigu reikia.
+#### Motion verbs: į and pas: Exercise 61. Įrašykite tinkamą prielinksnį į, pas, prie, iš, jeigu reikia.
 
 *Add į, pas, prie or iš where one is needed. Choose — when no preposition is needed.*
 
@@ -649,7 +717,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. Vakare aš važiuoju **—** / ~~į~~ / ~~pas~~ / ~~prie~~ / ~~iš~~ namo.
 8. Jonas skuba **pas** / ~~į~~ / ~~prie~~ / ~~iš~~ / ~~—~~ gydytoją.
 
-#### Motion verbs: į and pas: Exercise 56. Baikite sakinius. Važiuoju …
+#### Motion verbs: į and pas: Exercise 62. Baikite sakinius. Važiuoju …
 
 *Finish the sentence: į + the place and pas + the person, both in the accusative.*
 
@@ -661,7 +729,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Šiauliai // ponia Rūta → **į Šiaulius pas ponią Rūtą** (also accepted: Važiuoju į Šiaulius pas ponią Rūtą)
 7. teatras // draugė → **į teatrą pas draugę** (also accepted: Važiuoju į teatrą pas draugę)
 
-#### Patikti, mėgti, norėti: Exercise 57. Sugrupuokite žodžius.
+#### Patikti, mėgti, norėti: Exercise 63. Sugrupuokite žodžius.
 
 *Which beginning fits each form? Man patinka + kas?, Aš mėgstu + ką?, Aš noriu + ko?*
 
@@ -674,7 +742,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. vištieną → **Aš mėgstu …** / ~~Man patinka …~~ / ~~Aš noriu …~~
 8. picos → **Aš noriu …** / ~~Man patinka …~~ / ~~Aš mėgstu …~~
 
-#### Patikti, mėgti, norėti: Exercise 58. Išbraukite netinkamas formas.
+#### Patikti, mėgti, norėti: Exercise 64. Išbraukite netinkamas formas.
 
 *Cross out the wrong forms: pick the one that fits.*
 
@@ -687,7 +755,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. Rytą mes valgome **košę** / ~~košė~~ / ~~košės~~.
 8. Lina nori **bandelės** / ~~bandelė~~ / ~~bandelę~~ ir arbatos.
 
-#### Genitive (kilmininkas): ko?: Exercise 59. Parašykite tinkamą formą.
+#### Genitive (kilmininkas): ko?: Exercise 65. Parašykite tinkamą formą.
 
 *Rasa writes about her family. Put the word in brackets in the genitive.*
 
@@ -702,7 +770,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. Aš neturiu **sesers**. (sesuo)
 8. Mes visi esame iš **Klaipėdos**. (Klaipėda)
 
-#### Imperative and "some / one": Exercise 60. Išbraukite netinkamą formą.
+#### Imperative and "some / one": Exercise 66. Išbraukite netinkamą formą.
 
 *Some (genitive) or the whole thing / one (accusative)? Cross out the wrong form.*
 
@@ -715,9 +783,20 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. Mes neperkame **mėsos** / ~~mėsą~~.
 8. Prašom, imk gabaliuką **pyrago** / ~~pyragą~~.
 
+#### Imperative and "some / one": Exercise 67. Pasirinkite tinkamą formą.
+
+*Offering with prašom: prašom + some (genitive), or prašom + the infinitive.*
+
+1. Prašom **pyrago** / ~~pyragą~~ / ~~pyragas~~! (some cake)
+2. Prašom **valgyti** / ~~valgo~~ / ~~valgau~~! (eat)
+3. Prašom **arbatos** / ~~arbatą~~ / ~~arbata~~! (some tea)
+4. Prašom **gerti** / ~~geria~~ / ~~geriu~~! (drink)
+5. Prašom **medaus** / ~~medų~~ / ~~medus~~! (some honey)
+6. Prašom **sūrio** / ~~sūrį~~ / ~~sūris~~! (some cheese)
+
 ### Gramatika (grammar): Agreement and plurals
 
-#### Adjectives and comparison: Exercise 61. Pasirinkite tinkamą būdvardžio formą.
+#### Adjectives and comparison: Exercise 68. Pasirinkite tinkamą būdvardžio formą.
 
 *Choose the adjective form that agrees with the noun.*
 
@@ -728,7 +807,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Tos mergaitės yra **protingos** / ~~protingi~~ / ~~protinga~~.
 6. Mano brolis yra **didelis** / ~~didelė~~ / ~~dideli~~.
 
-#### Plural nouns and numbers: Exercise 62. Parašykite daugiskaitą.
+#### Plural nouns and numbers: Exercise 69. Parašykite daugiskaitą.
 
 *Write the noun in the plural.*
 
@@ -740,7 +819,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Tie **mokiniai** yra tylūs. (mokinys)
 7. Mano **dukterys** yra mažos. (duktė)
 
-#### Plural nouns and numbers: Exercise 63. Parašykite skaitvardžius žodžiais.
+#### Plural nouns and numbers: Exercise 70. Parašykite skaitvardžius žodžiais.
 
 *Write the number in words, in the form that matches the gender of the noun.*
 
@@ -751,7 +830,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Ten sėdi **aštuonios** (8) moterys.
 6. Šeimoje yra **septynios** (7) seserys.
 
-#### Adjectives and comparison: Exercise 64. Parašykite aukštesniojo arba aukščiausiojo laipsnio formą.
+#### Adjectives and comparison: Exercise 71. Parašykite aukštesniojo arba aukščiausiojo laipsnio formą.
 
 *Write the comparative (-esnis / -esnė) or superlative (-iausias / -iausia).*
 
@@ -762,7 +841,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Lina yra **jauniausia** šeimoje. (jauna — the youngest)
 6. Petras yra **vyriausias** brolis. (the oldest)
 
-#### Plural nouns and numbers: Exercise 65. Aš turiu / aš matau + ką? Parašykite tinkamą formą.
+#### Plural nouns and numbers: Exercise 72. Aš turiu / aš matau + ką? Parašykite tinkamą formą.
 
 *Write the number and the noun in the accusative plural.*
 
@@ -775,7 +854,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 7. Mes turime **septynias spurgas**. (7, spurga)
 8. Aš matau **tris ežerus**. (3, ežeras)
 
-#### Adjectives and comparison: Exercise 66. Parašykite žodžius pagal pavyzdį.
+#### Adjectives and comparison: Exercise 73. Parašykite žodžius pagal pavyzdį.
 
 *Write the adjective in the feminine to go with the second noun.*
 
@@ -787,7 +866,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. laimingas senelis → **laiminga** senelė
 7. didelis šuo → **didelė** katė
 
-#### Adjectives and comparison: Exercise 67. Išbraukite netinkamą formą.
+#### Adjectives and comparison: Exercise 74. Išbraukite netinkamą formą.
 
 *Cross out the wrong form: one or more? masculine or feminine?*
 
@@ -799,7 +878,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. Mano **gera** / ~~geros~~ teta gyvena Palangoje.
 7. Kur dirba tavo **protingos** / ~~protinga~~ seserys?
 
-#### Adjectives and comparison: Exercise 68. Parašykite tinkamą formą.
+#### Adjectives and comparison: Exercise 75. Parašykite tinkamą formą.
 
 *Make the describing word agree with the noun: masculine or feminine, one or more.*
 
@@ -814,7 +893,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 ### Gramatika (grammar): Pronouns and questions
 
-#### Possessives and "this / that": Exercise 69. Pasirinkite tinkamą žodį.
+#### Possessives and "this / that": Exercise 76. Pasirinkite tinkamą žodį.
 
 *Choose the right possessive (whose?).*
 
@@ -825,7 +904,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Ponia, ar čia **jūsų** / ~~tavo~~ / ~~mūsų~~ telefonas?
 6. Marija turi šunį. **Jos** / ~~Jo~~ / ~~Jų~~ šuo yra mažas.
 
-#### Patikti, mėgti, norėti: Exercise 70. Parašykite tinkamą įvardį.
+#### Patikti, mėgti, norėti: Exercise 77. Parašykite tinkamą įvardį.
 
 *Write the pronoun that goes with patinka (to me, to you…).*
 
@@ -836,7 +915,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Ar **jums** patinka Vilnius? (jūs)
 6. **Joms** patinka sportas. (jos)
 
-#### Question words: Exercise 71. Pasirinkite tinkamą žodį.
+#### Question words: Exercise 78. Pasirinkite tinkamą žodį.
 
 *Choose koks / kokia / kokie or šis / tas in the right form.*
 
@@ -848,7 +927,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 6. **Ta** / ~~Tas~~ / ~~Tos~~ moteris yra mano teta.
 7. **Šios** / ~~Šie~~ / ~~Ši~~ mergaitės yra lietuvės.
 
-#### Pronouns and gender: Exercise 72. Pakeiskite įvardžiu.
+#### Pronouns and gender: Exercise 79. Pakeiskite įvardžiu.
 
 *Replace the people with a pronoun.*
 
@@ -858,7 +937,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 4. Tu ir aš esame draugai. → **Mes** esame draugai.
 5. Rūta ir tu esate studentės. → **Jūs** esate studentės.
 
-#### Question words: Exercise 73. Pasirinkite tinkamą klausiamąjį žodį.
+#### Question words: Exercise 80. Pasirinkite tinkamą klausiamąjį žodį.
 
 *Choose the question word. The answer tells you which one.*
 
@@ -873,7 +952,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 ### Gramatika (grammar): Sentence building
 
-#### Present-tense verbs: Exercise 74. Sudėkite žodžius į sakinį.
+#### Present-tense verbs: Exercise 81. Sudėkite žodžius į sakinį.
 
 *Put the words in order to make the sentence.*
 
@@ -883,7 +962,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 4. “I do not have a brother.” → **Aš neturiu brolio** (also accepted: Aš brolio neturiu, Brolio aš neturiu)
 5. “I like coffee a lot.” → **Man labai patinka kava** (also accepted: Man kava labai patinka, Kava man labai patinka)
 
-#### Motion verbs: į and pas: Exercise 75. Sujunkite sakinio dalis.
+#### Motion verbs: į and pas: Exercise 82. Sujunkite sakinio dalis.
 
 *Match the two halves of each sentence.*
 
@@ -894,7 +973,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 5. Man patinka ↔ **šis pyragas.**
 6. Ar tu kalbi ↔ **lietuviškai?**
 
-#### Question words: Exercise 76. Sudėkite žodžius į klausimą.
+#### Question words: Exercise 83. Sudėkite žodžius į klausimą.
 
 *Put the words in order to make the question.*
 
@@ -903,7 +982,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 3. “At what time are we meeting?” → **Kelintą valandą mes susitinkame?** (also accepted: Kelintą valandą susitinkame mes?)
 4. “What is your name?” → **Koks tavo vardas?**
 
-#### Verbs with objects: accusative or genitive: Exercise 77. Sujunkite sakinio dalis.
+#### Verbs with objects: accusative or genitive: Exercise 84. Sujunkite sakinio dalis.
 
 *Match the two halves of each sentence. Two endings are left over.*
 
@@ -1364,6 +1443,9 @@ The drill shows the English and the learner types or picks the Lithuanian. Where
 | chocolate | šokoladas |
 | sweets | saldainiai |
 | pizza | pica |
+| tasty | skanus / skani |
+| canteen | valgykla |
+| working day | darbo diena |
 | soup | sriuba |
 | salad | salotos |
 
@@ -1456,6 +1538,7 @@ The drill shows the English and the learner types or picks the Lithuanian. Where
 | bar | baras |
 | castle | pilis |
 | park | parkas |
+| forest | miškas |
 | lake | ežeras |
 | theatre | teatras |
 | museum | muziejus |
@@ -1530,6 +1613,11 @@ The drill shows the English and the learner types or picks the Lithuanian. Where
 | December | gruodis |
 | today | šiandien |
 | tomorrow | rytoj |
+| the day after tomorrow | poryt |
+| in three days | užporyt |
+| next week | kitą savaitę |
+| next month | kitą mėnesį |
+| next Sunday | kitą sekmadienį |
 | now | dabar |
 | always | visada |
 | often | dažnai |
@@ -1562,6 +1650,10 @@ The drill shows the English and the learner types or picks the Lithuanian. Where
 | How are you? (How is it going?) | Kaip sekasi? |
 | What happened? | Kas atsitiko? |
 | nice to meet you | Malonu susipažinti |
+| enjoy your meal | Skanaus |
+| you're welcome (after "it was tasty") | Į sveikatą |
+| it was very tasty | Buvo labai skanu |
+| nice to hear | Malonu girdėti |
 | nice to meet you too | Man taip pat malonu |
 | and you? (formal) | O jums? |
 | and you? (informal) | O tau? |
@@ -1595,6 +1687,7 @@ The drill shows the English and the learner types or picks the Lithuanian. Where
 | to want | norėti |
 | to drink | gerti |
 | to eat | valgyti |
+| to hear | girdėti |
 | to know | žinoti |
 | to do, to make | daryti |
 | to fry, bake, roast | kepti |
@@ -1707,15 +1800,15 @@ These are Lithuanian forms or rules in the practice site that I was not fully su
 
 They follow rules the cards teach, but the words themselves do not appear there:
 
-- Comparatives *aukštesnis*, *mažesnis*, and *linksmesnis* (Exercise 64). The card only shows *jaunesnis* and *vyresnis/vyresnė*. Is *-esnis / -esnė* plus *už* + accusative in scope for the exam?
-- *ispanė* (a Spanish woman) and *Ji kalba ispaniškai* in the reading (Exercise 13).
-- *kalbėkite* and *paduok man sūrį* (Exercise 41): imperative of verbs that are not in the card's table.
-- *žuvies* (genitive of *žuvis*) and *televizoriaus* (genitive of *televizorius*) after a negative verb (Exercise 47).
-- *Panevėžyje* (locative of *Panevėžys*, Exercise 45). The card has the genitive *Panevėžio* and the accusative *Panevėžį*.
+- Comparatives *aukštesnis*, *mažesnis*, and *linksmesnis* (Exercise 71). The card only shows *jaunesnis* and *vyresnis/vyresnė*. Is *-esnis / -esnė* plus *už* + accusative in scope for the exam?
+- *ispanė* (a Spanish woman) and *Ji kalba ispaniškai* in the reading (Exercise 15).
+- *kalbėkite* and *paduok man sūrį* (Exercise 44): imperative of verbs that are not in the card's table.
+- *žuvies* (genitive of *žuvis*) and *televizoriaus* (genitive of *televizorius*) after a negative verb (Exercise 53).
+- *Panevėžyje* (locative of *Panevėžys*, Exercise 51). The card has the genitive *Panevėžio* and the accusative *Panevėžį*.
 
 #### Meanings worth confirming
 
-- ***dukterėčia***: the site says "brother's daughter = niece" (Exercise 14). Is the same word also used for a sister's daughter in the course?
+- ***dukterėčia***: the site says "brother's daughter = niece" (Exercise 16). Is the same word also used for a sister's daughter in the course?
 - ***pietauti***: the card says "to have dinner" (the midday meal). The site glosses it as "the midday meal" and "to have dinner".
 - ***žemas*** given as the opposite of *aukštas* for people ("short"). The card lists it this way; some speakers prefer *žemo ūgio*.
 - ***Labukas***: the site treats it as an informal greeting only following the phrases card, and never as a goodbye (Exercise 2).
@@ -1739,15 +1832,15 @@ They follow rules the cards teach, but the words themselves do not appear there:
 
 When "Type the answer instead of choosing" is on, these items also accept a second answer, because without the options both are correct Lithuanian:
 
-- būti (Exercise 39): *esu / nesu*, *esame / nesame*, *yra / nėra* (twice), *nesi / esi*, *esate / nesate*;
+- būti (Exercise 42): *esu / nesu*, *esame / nesame*, *yra / nėra* (twice), *nesi / esi*, *esate / nesate*;
 - *Kur \_\_\_ brolis?*: *tavo* or *jūsų*.
 
-These stay as choices: the greetings exercise (Exercise 2), the adjective agreement exercise (Exercise 61), the short closed sets (*koks / kokia / kokie* and *šis / tas* (Exercise 71), *į / pas / namo* (Exercise 46), some or one (Exercise 50), and the loose *Which preposition fits?* and *Kokie / Kokios* questions), *Imk vieną \_\_\_*, *Rytą aš geriu kavą \_\_\_ arbatą* (where *ir* would also be correct) and the two "married" items.
+These stay as choices: the greetings exercise (Exercise 2), the adjective agreement exercise (Exercise 68), the short closed sets (*koks / kokia / kokie* and *šis / tas* (Exercise 78), *į / pas / namo* (Exercise 52), some or one (Exercise 56), and the loose *Which preposition fits?* and *Kokie / Kokios* questions), *Imk vieną \_\_\_*, *Rytą aš geriu kavą \_\_\_ arbatą* (where *ir* would also be correct) and the two "married" items.
 
-#### Cases in the singular and plural (Exercises 52 to 54)
+#### Cases in the singular and plural (Exercises 58 to 60)
 
 - Plural forms used: nominative plural, the full accusative plural (*draugus, brolius, tetas, kavines, stotis, sūnus*, and the irregular *seseris, dukteris, šunis, žmones*), which the "Aš turiu / aš matau + ką?" homework covers, and locative plural **-ai → -uose**, **-ės → -ėse**. The plural genitive is left out.
-- Numbers in the accusative (*du / dvi, tris, keturis / keturias, penkis / penkias … devynis / devynias*) are taken from the same homework (Exercise 65).
+- Numbers in the accusative (*du / dvi, tris, keturis / keturias, penkis / penkias … devynis / devynias*) are taken from the same homework (Exercise 72).
 - *Šiauliuose* (-iai → -iuose) follows the notes' *Plauciskiai → Plauciskiuose*. Is that in scope?
 - The lesson 14 notes write the plural of *sūnus* as *Sūnus*; the site uses *sūnūs*.
 
@@ -1755,21 +1848,29 @@ These stay as choices: the greetings exercise (Exercise 2), the adjective agreem
 
 Written in the formats of the class handouts. The content is new: none of it is copied from the workbook or from the homework.
 
-- Exercise 55: *Vakare aš važiuoju namo* and *Mano sesuo gyvena Klaipėdoje* are counted as "no preposition needed" (—).
-- Exercise 57: *Man patinka sultys*. *Sultys* only exists in the plural; the site keeps *patinka* (the same form for one or more). Is that right?
-- Exercise 58 and Exercise 23: *sotus* is used for people (*sotus vaikas*). The notes say it is only for people; in standard Lithuanian it can also describe a filling meal (*soti vakarienė*). The site no longer says "only people".
-- Exercise 42: *Pone Jonai, imkite …* uses the polite *-kite* form for one person.
-- Exercise 19: uses the vocative *Gintarai* (-as → -ai).
-- Exercise 23 and Exercise 24: *virti kiaušiniai* and *kepti kiaušiniai* as the plurals of *virtas* and *keptas*.
-- Exercise 8: both the 12-hour and 24-hour forms are accepted (*ketvirtą* or *šešioliktą valandą*, *pusę penktos* or *pusę septynioliktos*).
+- Exercise 61: *Vakare aš važiuoju namo* and *Mano sesuo gyvena Klaipėdoje* are counted as "no preposition needed" (—).
+- Exercise 63: *Man patinka sultys*. *Sultys* only exists in the plural; the site keeps *patinka* (the same form for one or more). Is that right?
+- Exercise 64 and Exercise 25: *sotus* is used for people (*sotus vaikas*). The notes say it is only for people; in standard Lithuanian it can also describe a filling meal (*soti vakarienė*). The site no longer says "only people".
+- Exercise 45: *Pone Jonai, imkite …* uses the polite *-kite* form for one person.
+- Exercise 21: uses the vocative *Gintarai* (-as → -ai).
+- Exercise 25 and Exercise 26: *virti kiaušiniai* and *kepti kiaušiniai* as the plurals of *virtas* and *keptas*.
+- Exercise 9: both the 12-hour and 24-hour forms are accepted (*ketvirtą* or *šešioliktą valandą*, *pusę penktos* or *pusę septynioliktos*).
 
 #### Lesson 21 words (fruit, vegetables, herbs, flavours, colours)
 
 - *Bazilikai* (basil) is written in the plural, as in the lesson notes. The word drill also accepts *bazilikas*.
-- The notes give *virti, verda* and *pirkti, perka*. The site also uses *aš verdu, mes verdame* and *tu perki, jūs perkate* (Exercise 44).
-- Exercise 60 uses *gabaliuką pyrago* (a piece of → genitive) and *dar vieną citriną* (one more → accusative).
-- Exercise 68 uses plural adjective forms that follow the adjectives card: *geltoni bananai, žali žirniai, šviežios braškės*. Plurals of *saldus* and *rūgštus* (*saldžios, rūgščios*) are avoided.
+- The notes give *virti, verda* and *pirkti, perka*. The site also uses *aš verdu, mes verdame* and *tu perki, jūs perkate* (Exercise 47).
+- Exercise 66 uses *gabaliuką pyrago* (a piece of → genitive) and *dar vieną citriną* (one more → accusative).
+- Exercise 75 uses plural adjective forms that follow the adjectives card: *geltoni bananai, žali žirniai, šviežios braškės*. Plurals of *saldus* and *rūgštus* (*saldžios, rūgščios*) are avoided.
 - The site does not ask for past forms (*pusryčiavo, norėjo, mėgo, gėrė, valgė, darė, kepė, virė, davė, pirko*).
+
+#### Lesson 22 (future tense, time words, at the table)
+
+- **Is the future tense in the A1.1 exam?** It was taught in lesson 22, so the site now includes it (Exercises 48 to 50) in practice and in the mock test.
+- The notes write "Daryti → Dar + ending" but list *darysiu, darysi …*. The site uses *darysiu*, keeping the y like *valgysiu*.
+- Future forms of verbs other than the eleven in the notes are not asked.
+- At the table (Exercise 4): *Ačiū, ir jums!* as the reply to *Skanaus!*, *Į sveikatą!* as the reply to *Ačiū, buvo labai skanu!*, and *Aš nealkana* (the notes have *Aš nealkanas*).
+- *Prašom* + genitive or + infinitive (Exercise 67) follows the notes. *Prašom* + an imperative (*prašom valgykite*), which the course also uses, is not tested as wrong.
 
 #### Proofreading notes (2 December)
 
@@ -1785,4 +1886,4 @@ Written in the formats of the class handouts. The content is new: none of it is 
 
 ---
 
-*Created by Mariana Rita; Last updated on 2 December 2026*
+*Created by Mariana Rita; Last updated on 3 December 2026*

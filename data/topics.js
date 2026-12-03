@@ -8,7 +8,7 @@ window.LT_CHAPTERS = [
   { id: 'c4', no: 4, lt: 'Kada ir kur susitinkame?', en: 'When and where do we meet?', lessons: 'Lessons 8–10' },
   { id: 'c5', no: 5, lt: 'Čia mano šeima', en: 'This is my family', lessons: 'Lessons 12–14' },
   { id: 'c6', no: 6, lt: null, en: 'Describing people and things', lessons: 'Lessons 16–18' },
-  { id: 'c7', no: 7, lt: null, en: 'Food', lessons: 'Lessons 19–21' }
+  { id: 'c7', no: 7, lt: null, en: 'Food', lessons: 'Lessons 19–22' }
 ];
 
 window.LT_TOPICS = [
@@ -261,7 +261,7 @@ window.LT_TOPICS = [
 <ul>
 <li>Times of day: rytas → <b>rytą</b>, vakaras → <b>vakare</b>, naktis → <b>naktį</b>, diena = day.</li>
 <li>Seasons "in": žiema → žiemą · pavasaris → pavasarį · vasara → vasarą · ruduo → rudenį.</li>
-<li>Kada? šiandien (today), rytoj (tomorrow), visada (always), dažnai (often), kartais (sometimes), retai (rarely), niekada (never), kasdien (every day).</li>
+<li>Kada? šiandien (today), rytoj (tomorrow), poryt (the day after tomorrow), užporyt (in three days), kitą savaitę (next week), kitą mėnesį (next month), visada (always), dažnai (often), kartais (sometimes), retai (rarely), niekada (never), kasdien (every day).</li>
 <li><b>Niekada</b> is always followed by a negated verb: Niekada nedirbu.</li>
 <li>Po to = after that · kartu = together · toli = far · arti = near · paprastai = usually · lapkritis = November · gruodis = December.</li>
 </ul>`
@@ -423,7 +423,7 @@ window.LT_TOPICS = [
 </ul>`
   },
   {
-    id: 'imperative', chapter: 'c7', title: 'Imperative and "some / one"', lessons: 'Lessons 20 and 21',
+    id: 'imperative', chapter: 'c7', title: 'Imperative and "some / one"', lessons: 'Lessons 20, 21 and 22',
     html: `
 <table class="tbl"><thead><tr><th>Verb</th><th>tu</th><th>mes (let's)</th><th>jūs</th></tr></thead><tbody>
 <tr><td>paduoti</td><td>paduok</td><td>paduokime</td><td>paduokite</td></tr>
@@ -445,10 +445,15 @@ window.LT_TOPICS = [
 <li><b>Accusative</b> = the whole thing or a precise number: Marija, imk <b>bandelę</b> (one). Imkite dar <b>vieną</b> sumuštinį.</li>
 <li>You would not use the "some" genitive with something you cannot divide, like a book.</li>
 </ul>
-<p>The prefix <b>į-</b> adds "in": deda (puts) → įdeda (puts in); pila (pours) → įpila (pours in).</p>`
+<p>The prefix <b>į-</b> adds "in": deda (puts) → įdeda (puts in); pila (pours) → įpila (pours in).</p>
+<p><b>Prašom</b> when you offer something:</p>
+<ul>
+<li><b>Prašom + ko?</b> (genitive): <i>Prašom torto! Prašom arbatos!</i> The genitive leaves the amount open, so the guest takes as much as they like.</li>
+<li><b>Prašom + infinitive</b>: <i>Prašom valgyti! Prašom gerti!</i></li>
+</ul>`
   },
   {
-    id: 'foodvocab', chapter: 'c7', title: 'Food, meals and market words', lessons: 'Lessons 20 and 21',
+    id: 'foodvocab', chapter: 'c7', title: 'Food, meals and market words', lessons: 'Lessons 20, 21 and 22',
     html: `
 <table class="tbl"><tbody>
 <tr><td>duona — bread</td><td>kumpis — ham</td><td>mėsa — meat</td></tr>
@@ -470,6 +475,47 @@ window.LT_TOPICS = [
 <li>Flavours: saldus / saldi sweet · rūgštus / rūgšti sour · šviežias fresh · senas stale · riebus / riebi fatty · rūkytas smoked · žalias raw.</li>
 <li>Colours: baltas white · geltonas yellow · mėlynas blue · raudonas red · žalias green (žalias is also "raw").</li>
 <li>Verbs: daryti, daro <i>ką?</i> do, make · kepti, kepa <i>ką?</i> fry, bake · virti, <b>verda</b> <i>ką?</i> boil, cook · duoti, duoda <i>ką? ko?</i> give · pirkti, <b>perka</b> <i>ką? ko?</i> buy. With <i>ko?</i> it means "some": <i>Perku sūrio.</i> A piece of: <i>gabaliukas pyrago</i>.</li>
-</ul>`
+<li>More words: skanus / skani tasty · valgykla canteen · miškas forest · darbo diena working day · girdėti to hear.</li>
+</ul>
+<p><b>At the table</b></p>
+<table class="tbl"><tbody>
+<tr><td>Skanaus! (enjoy your meal)</td><td>Ačiū, ir tau! / Ačiū, ir jums!</td></tr>
+<tr><td>Ar skanu? (is it tasty?)</td><td>Labai skanu!</td></tr>
+<tr><td>Ačiū, buvo labai skanu!</td><td>Į sveikatą! (you're welcome)</td></tr>
+<tr><td>Gal įpilti arbatos?</td><td>Įpilk! / Ačiū, ne.</td></tr>
+<tr><td>Imk sumuštinį!</td><td>Ačiū, aš nealkanas / nealkana.</td></tr>
+<tr><td>Tavo pyragas labai skanus.</td><td>Ačiū, malonu girdėti!</td></tr>
+</tbody></table>
+<p><i>Skanu</i> (with no noun) means "it is tasty"; with a noun the adjective agrees: <i>pyragas skanus</i>, <i>sriuba skani</i>.</p>`
+  },
+  {
+    id: 'future', chapter: 'c7', title: 'Future tense', lessons: 'Lesson 22',
+    html: `
+<p>Take the stem, add <b>-s-</b>, then the ending: <b>-iu, -i, -(nothing), -ime, -ite</b>. Eiti:</p>
+<table class="tbl"><tbody>
+<tr><th>aš</th><td>ei<b>siu</b></td><th>mes</th><td>ei<b>sime</b></td></tr>
+<tr><th>tu</th><td>ei<b>si</b></td><th>jūs</th><td>ei<b>site</b></td></tr>
+<tr><th>jis, ji</th><td>ei<b>s</b></td><th>jie, jos</th><td>ei<b>s</b></td></tr>
+</tbody></table>
+<table class="tbl"><thead><tr><th>Verb</th><th>aš</th><th>jis / jie</th></tr></thead><tbody>
+<tr><td>eiti</td><td>eisiu</td><td>eis</td></tr>
+<tr><td>daryti</td><td>darysiu</td><td>darys</td></tr>
+<tr><td>valgyti</td><td>valgysiu</td><td>valgys</td></tr>
+<tr><td>kepti</td><td>kepsiu</td><td>keps</td></tr>
+<tr><td>virti</td><td>virsiu</td><td>virs</td></tr>
+<tr><td>duoti</td><td>duosiu</td><td>duos</td></tr>
+<tr><td>imti</td><td>imsiu</td><td>ims</td></tr>
+<tr><td>pirkti</td><td>pirksiu</td><td>pirks</td></tr>
+<tr><td>studijuoti</td><td>studijuosiu</td><td>studijuos</td></tr>
+<tr><td>važiuoti</td><td>važiuosiu</td><td>važiuos</td></tr>
+<tr><td>būti</td><td>būsiu</td><td><b>bus</b></td></tr>
+</tbody></table>
+<ul>
+<li>The stem is the infinitive without <b>-ti</b>: ei-ti → <b>eis</b>iu, kep-ti → <b>keps</b>iu. Verbs in <b>-yti</b> keep the y (valgy<b>s</b>iu); verbs in <b>-uoti</b> keep uo (važiuo<b>s</b>iu).</li>
+<li>Jis, ji, jie and jos share one form, ending in <b>-s</b>: <i>Rytoj jis eis, jie eis.</i></li>
+<li><b>Būti</b> is irregular: jis / jie <b>bus</b> (not "būs").</li>
+<li>Virti and pirkti keep their infinitive stem in the future (virsiu, pirksiu), unlike the present (verdu, perku).</li>
+</ul>
+<p><b>When?</b> <i>rytoj</i> (tomorrow), <i>poryt</i> (the day after tomorrow), <i>užporyt</i> (in three days) never change. <b>Kitą</b> + accusative: <i>kitą sekmadienį</i> (next Sunday), <i>kitą savaitę</i> (next week), <i>kitą mėnesį</i> (next month).</p>`
   }
 ];

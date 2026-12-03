@@ -236,6 +236,102 @@
     ]
   });
 
+  /* ---------- Lesson 22: future tense, time markers, at the table ---------- */
+  ex({
+    id: 'g-fut-1', group: G, area: 'verbs', topic: 'future', type: 'fill',
+    instr: 'Parašykite veiksmažodį būsimuoju laiku.', gloss: 'Write the verb in the future tense.',
+    items: [
+      { q: 'Rytoj aš ___ į universitetą. (eiti)', a: 'eisiu', why: `Eiti: ei- + <b>-s-</b> + -iu → <b>eisiu</b>.` },
+      { q: 'Poryt mes ___ pyragą. (kepti)', a: 'kepsime', why: `Kepti: kep- + <b>-s-</b> + -ime → <b>kepsime</b>.` },
+      { q: 'Kitą savaitę jie ___ į Palangą. (važiuoti)', a: 'važiuos', why: `Jie: just <b>-s</b>. -uoti verbs keep uo: <b>važiuos</b>.` },
+      { q: 'Ką tu ___ rytoj? (daryti)', a: 'darysi', why: `-yti verbs keep the y: dary- + s + i → <b>darysi</b>.` },
+      { q: 'Kitą sekmadienį mama ___ sriubą. (virti)', a: 'virs', why: `Ji: <b>virs</b>. The future keeps the infinitive stem vir- (present: verda).` },
+      { q: 'Ar jūs rytoj ___ namie? (būti)', a: 'būsite', why: `Būti: būsiu, būsi, bus, būsime, <b>būsite</b>.` },
+      { q: 'Kitą mėnesį Lina ___ Vilniuje. (studijuoti)', a: 'studijuos', why: `Ji: <b>studijuos</b>; -uoti verbs keep uo.` },
+      { q: 'Užporyt aš ___ duonos ir sūrio. (pirkti)', a: 'pirksiu', why: `Pirkti: pirk- + s + iu → <b>pirksiu</b> (present: perku).` }
+    ]
+  });
+
+  ex({
+    id: 'g-fut-2', group: G, area: 'verbs', topic: 'future', type: 'choose',
+    instr: 'Pasirinkite tinkamą formą.', gloss: 'Choose the future form that goes with the person.',
+    items: [
+      { q: 'Rytoj jis ___ namie.', a: 'bus', opts: ['būs', 'būsi'], typeHint: '(būti)', why: `Jis / jie: <b>bus</b>, with a short u. "Būs" does not exist.` },
+      { q: 'Kitą savaitę mes ___ tortą.', a: 'valgysime', opts: ['valgysite', 'valgys'], typeHint: '(valgyti)', why: `Mes → <b>-sime</b>: valgysime. Jūs would be valgysite.` },
+      { q: 'Ar tu ___ man pieno?', a: 'duosi', opts: ['duosiu', 'duos'], typeHint: '(duoti)', why: `Tu → <b>-si</b>: duosi. Aš would be duosiu.` },
+      { q: 'Vaikai ___ sumuštinius.', a: 'ims', opts: ['imsite', 'imsiu'], typeHint: '(imti)', why: `Vaikai = jie → just <b>-s</b>: ims.` },
+      { q: 'Poryt aš ___ kiaušinius.', a: 'virsiu', opts: ['virsi', 'virs'], typeHint: '(virti)', why: `Aš → <b>-siu</b>: virsiu.` },
+      { q: 'Jūs ___ į mišką?', a: 'važiuosite', opts: ['važiuosime', 'važiuos'], typeHint: '(važiuoti)', why: `Jūs → <b>-site</b>: važiuosite.` }
+    ]
+  });
+
+  ex({
+    id: 'g-fut-3', group: G, area: 'verbs', topic: 'future', type: 'pair',
+    instr: 'Sujunkite asmenį ir veiksmažodį.', gloss: 'Match each person with the future form of eiti. One form is left over.',
+    extra: ['eina'],
+    items: [
+      { l: 'aš', r: 'eisiu', why: `Aš → <b>eisiu</b>.` },
+      { l: 'tu', r: 'eisi', why: `Tu → <b>eisi</b>.` },
+      { l: 'jie', r: 'eis', why: `Jis, ji, jie, jos → <b>eis</b>. (Eina is the present tense.)` },
+      { l: 'mes', r: 'eisime', why: `Mes → <b>eisime</b>.` },
+      { l: 'jūs', r: 'eisite', why: `Jūs → <b>eisite</b>.` }
+    ]
+  });
+
+  ex({
+    id: 'z-time-4', group: Z, area: 'time', topic: 'days', type: 'pair',
+    instr: 'Sujunkite žodžius.', gloss: 'Match each English time word with the Lithuanian.',
+    items: [
+      { l: 'tomorrow', r: 'rytoj', why: `<b>Rytoj</b> = tomorrow.` },
+      { l: 'the day after tomorrow', r: 'poryt', why: `<b>Poryt</b> = the day after tomorrow.` },
+      { l: 'in three days', r: 'užporyt', why: `<b>Užporyt</b> = the day after poryt.` },
+      { l: 'next week', r: 'kitą savaitę', why: `<b>Kitą savaitę</b>: kitą + accusative.` },
+      { l: 'next month', r: 'kitą mėnesį', why: `<b>Kitą mėnesį</b>: mėnuo → mėnesį (accusative).` },
+      { l: 'next Sunday', r: 'kitą sekmadienį', why: `<b>Kitą sekmadienį</b>: kitą + accusative.` }
+    ]
+  });
+
+  ex({
+    id: 'z-phr-4', group: Z, area: 'phrases', topic: 'foodvocab', type: 'pair',
+    instr: 'Sujunkite frazę ir atsakymą.', gloss: 'At the table: match each phrase with its reply. One reply is left over.',
+    extra: ['Nieko tokio.'],
+    items: [
+      { l: 'Skanaus!', r: 'Ačiū, ir jums!', why: `<b>Skanaus!</b> = enjoy your meal. You wish it back: <i>Ačiū, ir jums / ir tau!</i>` },
+      { l: 'Ar sriuba skani?', r: 'Labai skani!', why: `<i>Sriuba</i> is feminine → <b>skani</b>.` },
+      { l: 'Ačiū, buvo labai skanu!', r: 'Į sveikatą!', why: `After thanks for a meal, the host says <b>Į sveikatą!</b>` },
+      { l: 'Gal įpilti kavos?', r: 'Taip, įpilk!', why: `<i>Gal įpilti …?</i> = shall I pour …? Yes: <b>įpilk!</b>` },
+      { l: 'Imk dar vieną bandelę!', r: 'Ačiū, aš nealkana.', why: `<b>Nealkana</b> = not hungry (a woman speaking).` },
+      { l: 'Tavo tortas labai skanus.', r: 'Ačiū, malonu girdėti!', why: `<b>Malonu girdėti</b> = nice to hear (girdėti = to hear).` }
+    ]
+  });
+
+  ex({
+    id: 'g-cls-16', group: G, area: 'cases', topic: 'imperative', type: 'choose', noType: true,
+    instr: 'Pasirinkite tinkamą formą.', gloss: 'Offering with prašom: prašom + some (genitive), or prašom + the infinitive.',
+    items: [
+      { q: 'Prašom ___! (some cake)', a: 'pyrago', opts: ['pyragą', 'pyragas'], why: `Prašom + <b>ko?</b>: an open amount → genitive <i>pyrago</i>.` },
+      { q: 'Prašom ___! (eat)', a: 'valgyti', opts: ['valgo', 'valgau'], why: `Prašom + the <b>infinitive</b>: <i>Prašom valgyti!</i>` },
+      { q: 'Prašom ___! (some tea)', a: 'arbatos', opts: ['arbatą', 'arbata'], why: `Prašom + genitive: arbata → <b>arbatos</b>.` },
+      { q: 'Prašom ___! (drink)', a: 'gerti', opts: ['geria', 'geriu'], why: `Prašom + infinitive: <b>gerti</b>.` },
+      { q: 'Prašom ___! (some honey)', a: 'medaus', opts: ['medų', 'medus'], why: `Prašom + genitive: medus → <b>medaus</b>.` },
+      { q: 'Prašom ___! (some cheese)', a: 'sūrio', opts: ['sūrį', 'sūris'], why: `Prašom + genitive: sūris → <b>sūrio</b>.` }
+    ]
+  });
+
+  const RUTA = 'Mano vardas Rūta. Darbo dieną aš pietauju universiteto valgykloje. Mano brolis Tomas pietauja kavinėje prie banko. Vakare mes vakarieniaujame namie: mama verda sriubą, o tėtis kepa žuvį. Šeštadienį mes važiuosime į mišką, o sekmadienį pietausime pas senelius. Senelės pyragas yra labai skanus.';
+  ex({
+    id: 'z-food-11', group: Z, area: 'food', topic: 'foodvocab', type: 'tf',
+    instr: 'Perskaitykite tekstą. Teisingas ar neteisingas?', gloss: 'Rūta’s week. Read the text. True or false?',
+    text: RUTA,
+    items: [
+      { q: 'Darbo dieną Rūta pietauja kavinėje.', a: false, why: `Rūta eats in the university <b>valgykla</b> (canteen); Tomas eats in the café.` },
+      { q: 'Tomas pietauja prie banko.', a: true, why: `<i>Tomas pietauja kavinėje <b>prie banko</b>.</i>` },
+      { q: 'Tėtis verda sriubą.', a: false, why: `<b>Mama</b> verda sriubą; tėtis kepa žuvį.` },
+      { q: 'Šeštadienį šeima važiuos į mišką.', a: true, why: `<i>Šeštadienį mes <b>važiuosime</b> į mišką</i> (future tense).` },
+      { q: 'Senelės pyragas nėra skanus.', a: false, why: `<i>Senelės pyragas yra <b>labai skanus</b>.</i>` }
+    ]
+  });
+
   /* ---------- Žodynas: people (reading text, dialogue) ---------- */
   const AGNE = 'Agnė ir jos vyras Darius gyvena Kaune. Darius dirba banke. Jie turi sūnų, jo vardas Matas. Matas dar yra mažas berniukas. Agnė dirba universitete. Agnės močiutė gyvena arti. Sekmadienį visa šeima pietauja pas močiutę.';
   ex({
