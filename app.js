@@ -206,7 +206,7 @@
     markSignedOut();
   }
   // Until the sign-in check has answered, nothing is shown, so a signed-in visit does not flash the marker.
-  let authKnown = false;
+  let authKnown = false, authDown = false;
   function markSignedOut() {
     const top = document.querySelector('header.top');
     if (!top) return;
@@ -215,6 +215,9 @@
     if (out && !pill) top.append(h('a', { id: 'signin-pill', class: 'signin-pill', href: '#/account', title: 'You are signed out, so your progress is only saved on this device' },
       h('span', { class: 'sr-only' }, 'You are signed out. '), 'Sign in'));
     if (!out && pill) pill.remove();
+    // With sign-in switched on, the Progress tab shows only once signed in; signed out, the Sign in button opens the same page.
+    const tab = document.querySelector('.nav a[data-nav="progress"]');
+    if (tab) tab.hidden = SYNC.configured && !authDown && !(authKnown && acct.user);
   }
   function syncStatus() {
     const txt = acct.status === 'syncing' ? 'Syncing…'
@@ -231,7 +234,7 @@
       if (u && u.id !== was) syncNow();
       if (!u && was) { acct.status = 'idle'; acct.at = null; rerenderIfIdle(); }
       if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') rerenderIfIdle();
-    }).catch(() => { acct.status = 'error'; acct.error = 'Could not reach the sync service. Check your connection.'; refreshAccountBits(); });
+    }).catch(() => { authDown = true; acct.status = 'error'; acct.error = 'Could not reach the sync service. Check your connection.'; refreshAccountBits(); });
   }
 
   /* ---------- small helpers ---------- */
@@ -1856,5 +1859,6 @@
   }
   window.LT_APP = { groupReading, check, mergeData, item: id => qById[id], WORDS, ENDINGS, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
   boot();
+  markSignedOut();
   startSync();
 })();

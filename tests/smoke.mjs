@@ -587,6 +587,7 @@ async function syncFlow(browser, shots) {
   await page.waitForFunction(() => window.__cloud.google === true, null, { timeout: 3000 }).catch(() => {});
   ok((await cloud()).google === true, 'sync: Google button starts Google sign-in');
   ok(await page.locator('#signin-pill', { hasText: 'Sign in' }).count() === 1, 'sync: the header shows a Sign in button while signed out');
+  ok(await page.locator('.nav a[data-nav="progress"]').isHidden(), 'sync: the Progress tab is hidden while signed out');
   if (shots) await page.screenshot({ path: path.join(OUT, 'account-google.png') });
   await page.locator('#acc-email').fill('not-an-email');
   await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
@@ -607,6 +608,7 @@ async function syncFlow(browser, shots) {
   await page.waitForFunction(() => /Synced at/.test((document.getElementById('sync-status') || {}).textContent || ''));
   ok(/Signed in as mariana@example.com/.test(await page.locator('#acct-box').innerText()), 'sync: signed in');
   ok(await page.locator('#signin-pill').count() === 0, 'sync: the Sign in button goes away after signing in');
+  ok(await page.locator('.nav a[data-nav="progress"]').isVisible(), 'sync: the Progress tab shows once signed in');
   const localLen = await page.evaluate(() => JSON.parse(localStorage.getItem('ltA1.history.v2')).length);
   ok(localLen === 1, `sync: attempt from the other device arrived (${localLen})`);
   if (shots) await page.screenshot({ path: path.join(OUT, 'account-signed-in.png') });
