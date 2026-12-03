@@ -1089,7 +1089,7 @@
   /* ---------- Revise ---------- */
   function viewReviseIndex() {
     mount(
-      h('h1', { tabindex: '-1' }, 'Revise'),
+      h('h1', { tabindex: '-1' }, 'Study'),
       h('p', { class: 'lede' }, 'One card per topic, built from your lessons and the two cheatsheets.'),
       h('div', { class: 'chapters' }, CHAPTERS.map(c => h('section', { class: 'chapter', 'aria-labelledby': 'ch-' + c.id },
         h('div', { class: 'ch-head' },
