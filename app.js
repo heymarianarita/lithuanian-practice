@@ -204,6 +204,19 @@
   function refreshAccountBits() {
     const st = document.getElementById('sync-status');
     if (st) st.replaceWith(syncStatus());
+    markSignedOut();
+  }
+  // Until the sign-in check has answered, nothing is shown, so a signed-in visit does not flash the marker.
+  let authKnown = false;
+  function markSignedOut() {
+    const link = document.querySelector('.nav a[data-nav="progress"]');
+    if (!link) return;
+    const out = SYNC.configured && authKnown && !acct.user;
+    link.classList.toggle('signed-out', out);
+    let flag = link.querySelector('.out-flag');
+    if (out && !flag) link.append(h('span', { class: 'out-flag' }, h('span', { class: 'sr-only' }, ' (not signed in)')));
+    if (!out && flag) flag.remove();
+    if (out) link.title = 'Not signed in: your progress is only saved on this device'; else link.removeAttribute('title');
   }
   function syncStatus() {
     const txt = acct.status === 'syncing' ? 'Syncing…'
@@ -215,7 +228,7 @@
     if (!SYNC.configured) return;
     SYNC.onAuth((u, event) => {
       const was = acct.user && acct.user.id;
-      acct.user = u;
+      acct.user = u; authKnown = true;
       refreshAccountBits();
       if (u && u.id !== was) syncNow();
       if (!u && was) { acct.status = 'idle'; acct.at = null; rerenderIfIdle(); }
@@ -934,7 +947,7 @@
             h('summary', null, `Or one of ${topics.length} topics`),
             h('div', { class: 'chips' }, topics.map(t =>
               h('button', { class: 'chip-btn', type: 'button', 'aria-label': `Practise ${topicTitle(t)} (${a.title})`, onclick: () => startSession('topic', pickTopic(t, a.id), `Topic: ${topicTitle(t)} · ${a.title}`) }, topicTitle(t))))));
-      })));
+        })));
   }
 
   /* ---------- Words: pick the groups for a word drill ---------- */

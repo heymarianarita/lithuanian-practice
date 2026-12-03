@@ -548,6 +548,7 @@ h3 { color: var(--ink); }
 .top { border-bottom: 2.5px solid var(--edge); }
 .brand span { background: var(--sun); color: var(--ink); border: 2px solid var(--edge); border-radius: 6px; }
 .nav a[aria-current="page"] { background: var(--ink); color: #fff; }
+.out-flag { display: inline-block; width: .7rem; height: .7rem; margin-left: .3rem; vertical-align: .45em; border-radius: 50%; background: var(--sun); border: 2px solid var(--edge); }
 
 .btn { border: 2.5px solid var(--edge); box-shadow: var(--pop); }
 .btn.primary { background: var(--primary); border-color: var(--edge); color: var(--primary-ink); box-shadow: var(--pop); }

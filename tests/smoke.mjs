@@ -560,6 +560,7 @@ async function syncFlow(browser, shots) {
   await page.getByRole('button', { name: 'Continue with Google' }).click();
   await page.waitForFunction(() => window.__cloud.google === true, null, { timeout: 3000 }).catch(() => {});
   ok((await cloud()).google === true, 'sync: Google button starts Google sign-in');
+  ok(await page.locator('.nav a[data-nav="progress"] .out-flag').count() === 1, 'sync: menu marks "My progress" while signed out');
   if (shots) await page.screenshot({ path: path.join(OUT, 'account-google.png') });
   await page.locator('#acc-email').fill('not-an-email');
   await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
@@ -579,6 +580,7 @@ async function syncFlow(browser, shots) {
   await page.getByRole('button', { name: 'Sign in with the code' }).click();
   await page.waitForFunction(() => /Synced at/.test((document.getElementById('sync-status') || {}).textContent || ''));
   ok(/Signed in as mariana@example.com/.test(await page.locator('#acct-box').innerText()), 'sync: signed in');
+  ok(await page.locator('.out-flag').count() === 0, 'sync: the signed-out mark goes away after signing in');
   const localLen = await page.evaluate(() => JSON.parse(localStorage.getItem('ltA1.history.v2')).length);
   ok(localLen === 1, `sync: attempt from the other device arrived (${localLen})`);
   if (shots) await page.screenshot({ path: path.join(OUT, 'account-signed-in.png') });
@@ -598,6 +600,7 @@ async function syncFlow(browser, shots) {
   await page.getByRole('button', { name: 'Sign out' }).click();
   await page.waitForSelector('#acc-email');
   ok(await page.locator('#acct-box #acc-email').count() === 1, 'sync: signed out');
+  ok(await page.locator('.out-flag').count() === 1, 'sync: the signed-out mark is back after signing out');
   ok(page.errors.length === 0, 'sync: no console errors' + (page.errors.length ? ': ' + page.errors.slice(0, 3).join(' | ') : ''));
   await page.context().close();
 }
