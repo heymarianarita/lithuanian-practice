@@ -79,7 +79,7 @@ The user's teacher said the exam is similar to the workbook exercises: short num
 
 ### 6. Home screen
 
-Menu (agreed with the user): **Test** (`#/`, this screen) · **Practise** (`#/practise`, a "Practise by" switcher: Lesson = textbook chapter, Topic = Žodynas / Gramatika areas, Words, Endings) · **Study** (the revision cards, `#/revise`) · **Progress**. Home no longer lists topics or drills; they live in Practise.
+Menu (agreed with the user): **Test** (`#/`, this screen) · **Practise** (`#/practise`, a "Practise by" switcher: Lesson = textbook chapter, Topic = Žodynas / Gramatika areas, Words, Endings) · **Progress**. The user removed the separate Study tab as redundant: the revision cards (`#/revise`, page heading "Notes") open from the "Revise" links and from "Read the notes" on Practise. Home no longer lists topics or drills; they live in Practise.
 
 Redesigned after a design review (the user disliked the dark gradient banner). Top card depends on progress: before any mock it invites one ("Find out where you stand"); after a mock it shows the score, change since the last mock, the Žodynas/Gramatika bars, and the first plan step as the main button ("New mock test" secondary). The typing setting is a small Typing/Choosing switch inside that card. Then "Up next" (remaining plan rows, whole row clickable) and "Practise by topic" (two group cards, areas with a Practise button, topics behind a small disclosure). No countdown to the exam date (the user asked to remove it).
 

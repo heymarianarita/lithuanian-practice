@@ -779,7 +779,7 @@
     const mark = n => { const el = document.querySelector(`.nav a[data-nav="${n}"]`); if (el) el.setAttribute('aria-current', 'page'); };
     if (name === 'test' && session && !session.done) return viewTest();
     if (name === 'results' && session && session.done) return viewResults();
-    if (name === 'revise') { mark('revise'); return arg ? viewCard(decodeURIComponent(arg)) : viewReviseIndex(); }
+    if (name === 'revise') { mark('practise'); return arg ? viewCard(decodeURIComponent(arg)) : viewReviseIndex(); }
     if (['progress', 'history', 'account'].includes(name)) { mark('progress'); return viewProgress(name === 'account'); }
     if (name === 'practise' || name === 'practice') { mark('practise'); return viewPractise(arg === 'topics' ? 'topics' : 'lessons'); }
     if (name === 'words') { mark('practise'); return viewWords(); }
@@ -901,10 +901,11 @@
         h('h1', { id: 'hero-h', tabindex: '-1' }, lessons ? 'Practise by lesson' : 'Practise by topic'),
         h('p', { class: 'hero-text' }, lessons
           ? 'Pick the textbook chapters to practise. You get feedback after every answer, with a link to the revision card when you miss one.'
-          : 'Pick the Žodynas and Gramatika areas to practise. You get feedback after every answer, with a link to the revision card when you miss one. To practise one topic only, open its card in Study.'),
+          : 'Pick the Žodynas and Gramatika areas to practise. You get feedback after every answer, with a link to the revision card when you miss one. To practise one topic only, open its card in the notes.'),
         h('div', { class: 'cta-row' }, startBtn),
         answerMode('Answer by'),
-        round),
+        round,
+        h('p', { class: 'fine hero-notes' }, h('a', { href: '#/revise' }, 'Read the notes'), lessons ? ': the tables and rules from every lesson.' : ': the tables and rules for every topic.')),
       lessons
         ? h('section', { class: 'home-sec', 'aria-labelledby': 'popt-h' }, listHead('popt-h', 'Which chapters?'), h('ul', { class: 'cats' }, opts.map(optRow)))
         : [h('section', { class: 'home-sec', 'aria-labelledby': 'popt-h' }, listHead('popt-h', 'Which areas?')),
@@ -1147,7 +1148,7 @@
   /* ---------- Revise ---------- */
   function viewReviseIndex() {
     mount(
-      h('h1', { tabindex: '-1' }, 'Study'),
+      h('h1', { tabindex: '-1' }, 'Notes'),
       h('p', { class: 'lede' }, 'One card per topic, built from your lessons and the two cheatsheets.'),
       h('div', { class: 'chapters' }, CHAPTERS.map(c => h('section', { class: 'chapter', 'aria-labelledby': 'ch-' + c.id },
         h('div', { class: 'ch-head' },

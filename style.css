@@ -660,3 +660,4 @@ h3 { color: var(--ink); }
 .chapter .ch-head .fine { margin: 0; }
 .chapter .ex-tag { display: inline-block; }
 a.prow { text-decoration: none; }
+.hero-notes { margin: .9rem 0 0; color: #3d3420; }
