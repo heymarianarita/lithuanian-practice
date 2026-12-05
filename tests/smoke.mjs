@@ -312,8 +312,17 @@ async function run(browser, r) {
   await page.goto(URL + '#/progress');
   const attempts = await page.locator('table.tbl.wide tbody tr').count();
   ok(attempts >= 4, `history: ${attempts} attempts in the table`);
-  ok(await page.locator('.chart svg polyline.ln-o').count() === 1 && await page.locator('.chart svg polyline.ln-z').count() === 1 && await page.locator('.chart svg polyline.ln-g').count() === 1, 'history: overall, Žodynas and Gramatika lines');
-  ok(await page.locator('.chart svg .mk-p').count() >= 1, 'history: practice rounds as hollow points');
+  const chartDay = await page.evaluate(() => {
+    const svg = document.querySelector('.chart svg');
+    return { o: svg.querySelectorAll('.mk-o').length, z: svg.querySelectorAll('.mk-z').length, g: svg.querySelectorAll('.mk-g').length, x: [...svg.querySelectorAll('.xlab')].map(t => t.textContent) };
+  });
+  ok(chartDay.o === 1 && chartDay.z === 1 && chartDay.g === 1 && chartDay.x.length === 1 && /\d/.test(chartDay.x[0]), `history: one point per line for today, dated on the axis (${chartDay.x})`);
+  const multiDay = await page.evaluate(() => {
+    const e = (t, z, g) => ({ t, mode: 'practice', byGroup: { zodynas: z, gramatika: g } });
+    const days = window.LT_APP.dailyScores([e('2026-12-01T09:00:00', [1, 2], [3, 4]), e('2026-12-01T18:00:00', [1, 2], [0, 0]), e('2026-12-03T10:00:00', [4, 4], [2, 4]), { t: '2026-12-04T10:00:00', mode: 'words', byGroup: {} }]);
+    return days.map(d => `${d.z.join('/')} ${d.g.join('/')} ${d.o.join('/')}`).join(' | ');
+  });
+  ok(multiDay === '2/4 3/4 5/8 | 4/4 2/4 6/8', `history: attempts add up per day, drills left out (${multiDay})`);
   ok(/All attempts combined/.test(await page.locator('#lt-h').innerText()) && await page.locator('#lt-h ~ .verdict, .groups .verdict').count() >= 1, 'history: long-term reading shown');
   const stored = await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('ltA1.')));
   ok(stored.every(k => k.endsWith('.v2')) && stored.includes('ltA1.history.v2'), 'storage keys are .v2');

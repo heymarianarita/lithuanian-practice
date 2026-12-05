@@ -72,7 +72,7 @@ The user's teacher said the exam is similar to the workbook exercises: short num
 ### 5. History
 
 - Store per attempt: date, mode, total, correct, time, and correct/total per group and per area (plus per topic as now).
-- Chart: overall and per-group lines for mock tests; practice rounds as separate hollow points. Keep it legible on a 390 px wide phone.
+- Chart ("Your score day by day", redesigned at the user's request: the per-attempt chart was hard to read and did not show progress over time): one point per day with real dates on the axis, overall, Žodynas and Gramatika lines, each the share of answers right that day from mock tests and practice together (word and endings drills excluded). Keep it legible on a 390 px wide phone.
 - Add a long-term "where am I weaker" reading from **all attempts combined** on the History page (less noisy than one test).
 - History, sign-in ("Account and sync") and settings/backup share one nav tab, **Progress** (`#/progress`; page heading "My progress"; the old `#/history` and `#/account` addresses still open it, and the sign-in link returns to `#/account`).
 - Keep export/import backup. Old v1 history has no group data: **start fresh** (bump the storage keys to `.v2`; do not try to migrate).

@@ -1642,34 +1642,51 @@
     const t = title ? `<title>${esc(title)}</title>` : '';
     if (kind === 'zodynas') return `<rect class="mk-z" x="${(cx - 4).toFixed(1)}" y="${(cy - 4).toFixed(1)}" width="8" height="8">${t}</rect>`;
     if (kind === 'gramatika') return `<path class="mk-g" d="M${cx.toFixed(1)} ${(cy - 5).toFixed(1)} l5 8.5 h-10 z">${t}</path>`;
-    if (kind === 'prac') return `<circle class="mk-p" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4">${t}</circle>`;
     return `<circle class="mk-o" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5">${t}</circle>`;
   }
-  function chartSvg(entries) {
-    const W = 360, H = 230, L = 38, R = 12, T = 12, B = 26;
-    const x = i => (entries.length === 1 ? L + (W - L - R) / 2 : L + ((W - L - R) * i) / (entries.length - 1));
+  // One point per day: the share of Žodynas and Gramatika answers right that day, from mock tests and
+  // practice together. Word and endings rounds carry no group tallies, so they stay out.
+  function dailyScores(entries) {
+    const days = new Map();
+    entries.forEach(e => {
+      const z = (e.byGroup && e.byGroup.zodynas) || [0, 0], g = (e.byGroup && e.byGroup.gramatika) || [0, 0];
+      if (!z[1] && !g[1]) return;
+      const d = new Date(e.t), key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      const day = days.get(key) || { date: d, z: [0, 0], g: [0, 0], mock: false };
+      day.z[0] += z[0]; day.z[1] += z[1]; day.g[0] += g[0]; day.g[1] += g[1];
+      if (e.mode === 'mock') day.mock = true;
+      days.set(key, day);
+    });
+    return [...days.values()].map(d => Object.assign(d, { o: [d.z[0] + d.g[0], d.z[1] + d.g[1]] }));
+  }
+  const fmtDay = d => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  function chartSvg(days) {
+    const W = 360, H = 230, L = 38, R = 14, T = 12, B = 26;
+    const x = i => (days.length === 1 ? L + (W - L - R) / 2 : L + ((W - L - R) * i) / (days.length - 1));
     const y = p => T + (H - T - B) * (1 - p / 100);
     let g = '';
     [0, 25, 50, 75, 100].forEach(v => { g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ylab" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`; });
-    const mocks = entries.map((e, i) => ({ e, i })).filter(o => o.e.mode === 'mock');
-    const gp = (e, gid) => (e.byGroup && e.byGroup[gid] && e.byGroup[gid][1] ? pct(e.byGroup[gid][0], e.byGroup[gid][1]) : null);
-    const poly = (cls, val) => {
-      const pts = mocks.map(o => ({ i: o.i, v: val(o.e) })).filter(o => o.v != null);
+    const val = (d, k) => (d[k][1] ? pct(d[k][0], d[k][1]) : null);
+    const poly = (cls, k) => {
+      const pts = days.map((d, i) => ({ i, v: val(d, k) })).filter(o => o.v != null);
       return pts.length > 1 ? `<polyline class="${cls}" points="${pts.map(o => `${x(o.i).toFixed(1)},${y(o.v).toFixed(1)}`).join(' ')}"/>` : '';
     };
-    let lines = poly('ln-z', e => gp(e, 'zodynas')) + poly('ln-g', e => gp(e, 'gramatika')) + poly('ln-o', e => e.pct);
+    const lines = poly('ln-z', 'z') + poly('ln-g', 'g') + poly('ln-o', 'o');
     let dots = '';
-    entries.forEach((e, i) => {
-      if (e.mode !== 'mock') { dots += marker('prac', x(i), y(e.pct), `${fmtDate(e.t)}: ${e.pct}% (${e.label})`); return; }
-      ['zodynas', 'gramatika'].forEach(gid => { const v = gp(e, gid); if (v != null) dots += marker(gid, x(i), y(v), `${fmtDate(e.t)}: ${groupById[gid].title} ${v}%`); });
-      dots += marker('overall', x(i), y(e.pct), `${fmtDate(e.t)}: mock test ${e.pct}% overall`);
+    days.forEach((d, i) => {
+      [['zodynas', 'z'], ['gramatika', 'g']].forEach(([gid, k]) => { const v = val(d, k); if (v != null) dots += marker(gid, x(i), y(v), `${fmtDay(d.date)}: ${groupById[gid].title} ${v}% (${d[k][0]} of ${d[k][1]})`); });
+      dots += marker('overall', x(i), y(val(d, 'o')), `${fmtDay(d.date)}: ${val(d, 'o')}% overall (${d.o[0]} of ${d.o[1]})`);
     });
-    const step = Math.ceil(entries.length / 8);
+    const step = Math.ceil(days.length / 6);
     let xl = '';
-    entries.forEach((e, i) => { if (i % step === 0 || i === entries.length - 1) xl += `<text class="xlab" x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`; });
-    const last = mocks[mocks.length - 1];
-    const desc = last ? `Latest mock test: ${last.e.pct}% overall, Žodynas ${gp(last.e, 'zodynas')}%, Gramatika ${gp(last.e, 'gramatika')}%.` : 'No mock tests yet, only practice rounds.';
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart of ${entries.length} attempts. ${esc(desc)}"><title>Scores over time</title>${g}${lines}${dots}${xl}</svg>`;
+    const anchor = i => (days.length > 1 && i === days.length - 1 ? 'end' : 'middle');
+    days.forEach((d, i) => {
+      if ((i % step === 0 && i + step / 2 < days.length - 1) || i === days.length - 1 || days.length === 1)
+        xl += `<text class="xlab" x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${anchor(i)}">${esc(fmtDay(d.date))}</text>`;
+    });
+    const last = days[days.length - 1];
+    const desc = last ? `Latest day, ${fmtDay(last.date)}: ${val(last, 'o')}% overall, Žodynas ${val(last, 'z') ?? '–'}%, Gramatika ${val(last, 'g') ?? '–'}%.` : '';
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart of your score on each of ${plural(days.length, 'day')}. ${esc(desc)}"><title>Score per day</title>${g}${lines}${dots}${xl}</svg>`;
   }
   const legendSwatch = (cls, mk) => `<svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true">${cls ? `<line class="${cls}" x1="1" x2="33" y1="7" y2="7"/>` : ''}${marker(mk, 17, 7)}</svg>`;
 
@@ -1688,6 +1705,7 @@
 
   function viewProgress(toAccount) {
     const rows = history.slice().reverse();
+    const days = dailyScores(history);
     const all = combined(history);
     const longReading = groupReading(all.byGroup, all.byArea);
     const gcell = (e, gid) => {
@@ -1717,12 +1735,14 @@
       history.length === 0
         ? h('p', { class: 'lede' }, 'No attempts yet. Take a mock test and your scores will appear here.')
         : [
-          h('div', { class: 'card chart', html: chartSvg(history) }),
-          h('ul', { class: 'legend fine' },
-            h('li', { html: legendSwatch('ln-o', 'overall') + ' Mock test, overall' }),
-            h('li', { html: legendSwatch('ln-z', 'zodynas') + ' Mock test, Žodynas' }),
-            h('li', { html: legendSwatch('ln-g', 'gramatika') + ' Mock test, Gramatika' }),
-            h('li', { html: legendSwatch(null, 'prac') + ' Practice round (overall, not joined)' })),
+          days.length > 0 && [
+            h('h2', null, 'Your score day by day'),
+            h('p', { class: 'fine' }, 'Each point is the share of questions you got right that day, from mock tests and practice together. Word and endings drills are not counted.'),
+            h('div', { class: 'card chart', html: chartSvg(days) }),
+            h('ul', { class: 'legend fine' },
+              h('li', { html: legendSwatch('ln-o', 'overall') + ' Overall' }),
+              h('li', { html: legendSwatch('ln-z', 'zodynas') + ' Žodynas' }),
+              h('li', { html: legendSwatch('ln-g', 'gramatika') + ' Gramatika' }))],
           h('section', { class: 'card groups', 'aria-labelledby': 'lt-h' },
             h('h2', { id: 'lt-h' }, 'Where am I weaker? All attempts combined'),
             h('p', { class: 'fine' }, `Every first-try answer from ${plural(history.length, 'attempt')} (${sum(Object.values(all.byGroup).map(v => v[1]))} answers), so it is steadier than a single test.`),
@@ -1891,7 +1911,7 @@
     window.addEventListener('beforeunload', ev => { if (session && !session.done) { ev.preventDefault(); ev.returnValue = ''; } });
     route();
   }
-  window.LT_APP = { groupReading, check, mergeData, item: id => qById[id], WORDS, ENDINGS, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
+  window.LT_APP = { groupReading, check, mergeData, dailyScores, item: id => qById[id], WORDS, ENDINGS, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
   boot();
   markSignedOut();
   startSync();
