@@ -111,7 +111,10 @@ async function checkMockShape(label, all, pages, page) {
   const wantG = Math.round(cfg.MOCK_ITEMS * cfg.MOCK_GRAMMAR_SHARE);
   ok(all.length === cfg.MOCK_ITEMS, `${label}: ${all.length} items (want ${cfg.MOCK_ITEMS})`);
   ok(g === wantG && z === cfg.MOCK_ITEMS - wantG, `${label}: Gramatika ${g} / Žodynas ${z} (want ${wantG} / ${cfg.MOCK_ITEMS - wantG})`);
-  ok(pages >= cfg.MOCK_EXERCISES && pages <= cfg.MOCK_EXERCISES + 2, `${label}: ${pages} exercises`);
+  const want = await page.evaluate(() => ({ topics: [...new Set(window.LT_QUESTIONS.map(q => q.topic))], areas: window.LT_AREAS.map(a => a.id) }));
+  const missT = want.topics.filter(t => !all.some(x => x.q.topic === t)), missA = want.areas.filter(a => !all.some(x => x.q.area === a));
+  ok(!missT.length && !missA.length, `${label}: every topic and area appears (missing: ${missT.concat(missA).join(', ') || 'none'})`);
+  ok(pages >= 6 && pages <= 18, `${label}: ${pages} exercises`);
   ok(new Set(all.map(x => x.q.id)).size === all.length, `${label}: no repeated items`);
 }
 

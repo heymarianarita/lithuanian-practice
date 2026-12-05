@@ -23,7 +23,7 @@ The menu has three tabs: **Test** (the start page: the mock test, your last scor
 
 Every round shows one item per screen, with its exercise instruction on top. Number keys pick an answer, and Enter checks or moves on.
 
-- **Mock test**: about 8 workbook-style exercises (40 items), about 60% Gramatika and 40% Žodynas. The "Mock test feedback" switch on the Test page (also in Progress → Settings) picks how it runs. **After each answer** (the default) works like practice: Check, see the right answer and why, then Continue. **At the end** is exam-style: no feedback until you finish, and Back, Next and the "jump to an item" grid let you change any answer first. Either way the score counts your first answer.
+- **Mock test**: 40 items on about 10 workbook-style exercise pages, 60% Gramatika and 40% Žodynas. Every test covers every topic and every area at least once, using the questions you have seen least. The "Mock test feedback" switch on the Test page (also in Progress → Settings) picks how it runs. **After each answer** (the default) works like practice: Check, see the right answer and why, then Continue. **At the end** is exam-style: no feedback until you finish, and Back, Next and the "jump to an item" grid let you change any answer first. Either way the score counts your first answer.
 - **Practise by lesson or topic** (Practise → Lesson / Topic): laid out like the drills. Tick textbook chapters (Lesson) or Žodynas / Gramatika areas (Topic), pick 12, 20 or 30 questions, and start; each ticked chapter or area gets an equal share. One topic on its own is practised from its card in the notes. "Check" marks the item straight away. A right answer moves on by itself after a second (`AUTO_NEXT_MS` in `app.js`), unless you open "Why" or there is a spelling note. After a wrong answer the bottom panel shows the right answer, your answer, why, and a link to the revision card, and waits for Continue.
 - **Weak spots**: items you got wrong before.
 - **Retry missed** (from the results page): your missed items plus a few fresh ones from the same topics. Missed items come back until you get them right. The score counts first tries only.
@@ -170,7 +170,7 @@ An adjective is only paired with nouns of the kinds it lists, so every phrase ma
 
 ## Settings in `app.js`
 
-These constants sit at the top of `app.js`: `MOCK_ITEMS` (40), `MOCK_EXERCISES` (8), `MOCK_GRAMMAR_SHARE` (0.6), `MOCK_FRESH_POOL` (2: a mock only uses items you have not seen while enough are left), `WEAKER_GAP` (10 points: a smaller gap between the groups counts as "balanced"), the sizes of practice rounds, and the word drill settings (`WORD_ROUNDS`, `WORD_OPTIONS`, `WORD_PAGE_MAX`).
+These constants sit at the top of `app.js`: `MOCK_ITEMS` (40), `MOCK_GRAMMAR_SHARE` (0.6), `MOCK_PAGE_MAX` (8 loose questions per mock page), `WEAKER_GAP` (10 points: a smaller gap between the groups counts as "balanced"), the sizes of practice rounds, and the word drill settings (`WORD_ROUNDS`, `WORD_OPTIONS`, `WORD_PAGE_MAX`).
 
 ## Checking your changes
 

@@ -4,16 +4,15 @@
   'use strict';
 
   /* ---------- configuration ---------- */
-  const MOCK_ITEMS = 40;                     // items in a mock test
-  const MOCK_EXERCISES = 8;                  // exercises (workbook pages) in a mock test
+  const MOCK_ITEMS = 40;                     // items in a mock test (every topic and area appears at least once)
   const MOCK_GRAMMAR_SHARE = 0.6;            // share of mock items from Gramatika; the rest is Žodynas
-  const MOCK_FRESH_POOL = 2;                 // a mock draws only from unseen items while at least this × its size are left
   const WEAKER_GAP = 10;                     // points between the groups before one is called "weaker"
   const PRACTICE_SIZE = 12;                  // items in a practice round (area or topic)
   const WEAK_SIZE = 15;                      // items in a weak-spots round
   const RETRY_EXTRA = 6;                     // fresh items added to a retry round
   const PAGE_MAX = { match: 2, order: 4 };   // items per page for loose questions (others: DEFAULT_PAGE_MAX)
   const DEFAULT_PAGE_MAX = 6;
+  const MOCK_PAGE_MAX = 8;                   // loose questions per page in a mock test (mixed topics, one instruction)
   const WORD_ROUNDS = [10, 20, 0];           // word drill round lengths (0 = every selected word)
   const WORD_ROUND_DEFAULT = 20;
   const WORD_OPTIONS = 4;                    // answers to choose from in a word drill (choosing mode)
@@ -360,32 +359,32 @@
     return out;
   }
   // Groups loose items by type and exercise items by their exercise, so each page has one instruction.
-  function pagesFromItems(items) {
+  function pagesFromItems(items, looseMax = DEFAULT_PAGE_MAX) {
     const buckets = new Map();
     items.forEach(q => { const k = q.ex || '~' + q.type; if (!buckets.has(k)) buckets.set(k, []); buckets.get(k).push(q); });
     const pages = [];
     for (const [k, qs] of buckets) {
-      const max = exById[k] ? 8 : (PAGE_MAX[qs[0].type] || DEFAULT_PAGE_MAX);
+      const max = exById[k] ? 8 : (PAGE_MAX[qs[0].type] || looseMax);
       chunk(qs, max).forEach(c => pages.push(makePage(exById[k] || null, c)));
     }
     return shuffle(pages);
   }
 
   // A unit is a candidate page: an authored exercise, or a handful of loose questions of one area and type.
-  function units(filter, { mock = false } = {}) {
+  function units(filter) {
     const out = [];
     for (const e of EXERCISES) {
       const its = e.items.filter(filter);
       if (its.length) out.push({ src: e, area: e.area, items: its, whole: its.some(q => q.fixedOrder), gen: false });
     }
     const byKey = {};
-    QUESTIONS.filter(q => !q.ex && filter(q) && !(mock && q.type === 'match')).forEach(q => {
+    QUESTIONS.filter(q => !q.ex && filter(q)).forEach(q => {
       const k = q.area + '|' + q.type; (byKey[k] = byKey[k] || []).push(q);
     });
     for (const k of Object.keys(byKey)) {
       const qs = sortedBySeen(byKey[k]);
       const max = PAGE_MAX[qs[0].type] || DEFAULT_PAGE_MAX;
-      chunk(qs, max).forEach(c => { if (!mock || c.length >= 3) out.push({ src: null, area: c[0].area, items: c, whole: false, gen: true }); });
+      chunk(qs, max).forEach(c => out.push({ src: null, area: c[0].area, items: c, whole: false, gen: true }));
     }
     return out;
   }
@@ -409,63 +408,88 @@
     return shuffle(pages);
   }
 
-  // Draws from the least-seen items first: only once fewer than MOCK_FRESH_POOL × target unseen items are left
-  // does a mock reuse items, and then the ones seen least often.
-  function pickMockGroup(group, nEx, target) {
-    const pool = QUESTIONS.filter(q => q.group === group && q.type !== 'match');
-    const levels = [...new Set(pool.map(seenCount))].sort((a, b) => a - b);
-    const first = levels.findIndex(L => pool.filter(q => seenCount(q) <= L).length >= target * MOCK_FRESH_POOL);
-    let best = null;
-    // If the freshest items cannot fill the exact count, allow items seen once more, and so on.
-    for (const L of first < 0 ? [null] : levels.slice(first).concat(null)) {
-      const r = composeMockGroup(group, nEx, target, L);
-      if (r.total === target) return r.pages;
-      if (!best || Math.abs(r.total - target) < Math.abs(best.total - target)) best = r;
-    }
-    return best.pages;
-  }
-  function composeMockGroup(group, nEx, target, maxSeen) {
-    const want = Math.ceil(target / nEx);
-    const cands = units(q => q.group === group && (maxSeen == null || seenCount(q) <= maxSeen), { mock: true })
-      .filter(u => u.whole || u.items.length >= 3)
-      .map(u => ({ u, k: unitFreshness(u) + (u.items.length < want ? 2 : 0) })).sort((a, b) => a.k - b.k).map(x => x.u);
-    const chosen = [], used = new Set();
-    for (const u of cands) { if (chosen.length >= nEx) break; if (!used.has(u.area)) { chosen.push(u); used.add(u.area); } }
-    for (const u of cands) { if (chosen.length >= nEx) break; if (!chosen.includes(u)) chosen.push(u); }
-    const per = Math.ceil(target / Math.max(1, chosen.length));
-    const counts = chosen.map(u => (u.whole ? u.items.length : Math.min(u.items.length, per)));
-    let total = sum(counts);
-    const trim = () => {
-      while (total > target) {
-        let best = -1;
-        counts.forEach((c, i) => { if (!chosen[i].whole && c > 3 && (best < 0 || c > counts[best])) best = i; });
-        if (best < 0) break;
-        counts[best]--; total--;
+  // Every mock covers every topic and every area at least once, keeps the Gramatika / Žodynas split exact,
+  // and prefers the least-seen items. Items are picked one by one, then grouped into exercise pages.
+  function pickMock() {
+    const tG = Math.round(MOCK_ITEMS * MOCK_GRAMMAR_SHARE);
+    const room = { gramatika: tG, zodynas: MOCK_ITEMS - tG };
+    const pool = QUESTIONS.filter(q => q.topic && room[q.group] != null && (q.ex || q.type !== 'match'));
+    const fresh = new Map(pool.map(q => [q, seenCount(q) + Math.random()]));    const pageKey = q => q.ex || '~' + q.type;
+    const pageMax = q => (q.ex ? 8 : PAGE_MAX[q.type] || MOCK_PAGE_MAX);
+    // A reading text (fixed order) comes whole or not at all.
+    const bundle = q => (q.ex && exById[q.ex].items.some(x => x.fixedOrder) ? pool.filter(x => x.ex === q.ex) : [q]);
+    const chosen = new Set(), onPage = new Map(), nTopic = new Map(), nArea = new Map();
+    const fits = b => b.every(x => !chosen.has(x)) && Object.keys(room).every(g => b.filter(x => x.group === g).length <= room[g]);
+    const take = b => b.forEach(x => {
+      chosen.add(x); room[x.group]--;
+      [[onPage, pageKey(x)], [nTopic, x.topic], [nArea, x.area]].forEach(([m, k]) => m.set(k, (m.get(k) || 0) + 1));
+    });
+    const untake = b => b.forEach(x => {
+      chosen.delete(x); room[x.group]++;
+      [[onPage, pageKey(x)], [nTopic, x.topic], [nArea, x.area]].forEach(([m, k]) => m.set(k, m.get(k) - 1));
+    });
+    const best = score => {
+      let top = null, topS = -Infinity;
+      for (const q of pool) {
+        if (chosen.has(q)) continue;
+        const b = bundle(q);
+        if (!fits(b)) continue;
+        const s = score(q, b);
+        if (s > topS) { top = b; topS = s; }
+      }
+      return top && topS > -Infinity ? top : null;
+    };
+    const isOpen = q => onPage.get(pageKey(q)) < pageMax(q);
+    const pageBonus = q => (isOpen(q) ? (onPage.get(pageKey(q)) < 3 ? 8 - onPage.get(pageKey(q)) : 3) : -10);
+    const topicSet = new Set(pool.map(q => q.topic)), areaSet = new Set(pool.map(q => q.area));
+    const missing = () => [...topicSet].filter(t => !nTopic.get(t)).length + [...areaSet].filter(a => !nArea.get(a)).length;
+
+    // 1. Cover every topic and area; among items that add as much, prefer open pages and the roomier group.
+    const cover = openOnly => {
+      const added = [];
+      for (;;) {
+        const b = best((q, b) => {
+          if (openOnly && !isOpen(q)) return -Infinity;
+          const gain = new Set(b.filter(x => !nTopic.get(x.topic)).map(x => 't' + x.topic).concat(b.filter(x => !nArea.get(x.area)).map(x => 'a' + x.area))).size;
+          return gain ? gain * 20 / b.length + 4 * pageBonus(q) + 4 * room[q.group] / MOCK_ITEMS - fresh.get(q) : -Infinity;
+        });
+        if (!b) return added;
+        take(b); added.push(...b);
       }
     };
-    trim();
-    while (total < target) {
-      let best = -1;
-      counts.forEach((c, i) => { if (!chosen[i].whole && c < chosen[i].items.length && (best < 0 || c < counts[best])) best = i; });
-      if (best >= 0) { counts[best]++; total++; continue; }
-      const next = cands.find(u => !chosen.includes(u) && !u.whole);
-      if (!next) break;
-      chosen.push(next);
-      const c = Math.min(next.items.length, Math.max(3, target - total));
-      counts.push(c); total += c;
-      trim();
+    // 2. Fill up, first giving short pages company, then spreading over the least-asked topics and areas.
+    const fill = openOnly => {
+      const added = [];
+      while (chosen.size < MOCK_ITEMS) {
+        const b = best(q => (openOnly && !isOpen(q) ? -Infinity
+          : pageBonus(q) - 1.5 * (nTopic.get(q.topic) || 0) - (nArea.get(q.area) || 0) - fresh.get(q)));
+        if (!b) break;
+        take(b); added.push(...b);
+      }
+      return added;
+    };
+    cover(false);
+    fill(false);
+    // 3. Swap out pages of one or two items: cover what they held from open pages instead, if that works out.
+    for (const k of [...onPage.keys()]) {
+      const its = [...chosen].filter(x => pageKey(x) === k);
+      if (!its.length || its.length >= 3) continue;
+      untake(its);
+      const added = cover(true).concat(fill(true));
+      if (chosen.size < MOCK_ITEMS || missing()) { untake(added); take(its); }
     }
-    if (total > target) {
-      // Two fixed-length reading texts can leave no room to trim: drop one for an ordinary exercise.
-      const r = chosen.findIndex(u => u.whole);
-      const alt = cands.find(u => !chosen.includes(u) && !u.whole && u.items.length >= counts[r] - (total - target));
-      if (r >= 0 && alt) { const c = counts[r] - (total - target); chosen[r] = alt; counts[r] = c; total = target; }
+    // 4. Still short pages: move items over from pages of four or more, keeping every topic and area.
+    for (const k of [...onPage.keys()]) {
+      while (onPage.get(k) > 0 && onPage.get(k) < 3) {
+        const add = pool.filter(y => pageKey(y) === k && !chosen.has(y) && bundle(y).length === 1).sort((a, b) => fresh.get(a) - fresh.get(b));
+        const give = [...chosen].filter(x => onPage.get(pageKey(x)) >= 4 && bundle(x).length === 1 && nTopic.get(x.topic) > 1 && nArea.get(x.area) > 1)
+          .sort((a, b) => fresh.get(b) - fresh.get(a));
+        const x = give.find(x => add.some(y => y.group === x.group));
+        if (!x) break;
+        untake([x]); take([add.find(y => y.group === x.group)]);
+      }
     }
-    return { total, pages: chosen.map((u, i) => makePage(u.src, subset(u.items, counts[i]))) };
-  }
-  function pickMock() {
-    const nG = Math.round(MOCK_EXERCISES * MOCK_GRAMMAR_SHARE), tG = Math.round(MOCK_ITEMS * MOCK_GRAMMAR_SHARE);
-    return shuffle(pickMockGroup('gramatika', nG, tG).concat(pickMockGroup('zodynas', MOCK_EXERCISES - nG, MOCK_ITEMS - tG)));
+    return pagesFromItems([...chosen], MOCK_PAGE_MAX);
   }
   const pickArea = id => pickUnits(units(q => q.area === id), PRACTICE_SIZE);
   const pickTopic = (id, area) => pickUnits(units(q => q.topic === id && (!area || q.area === area)), PRACTICE_SIZE);
@@ -1898,7 +1922,7 @@
     window.addEventListener('beforeunload', ev => { if (session && !session.done) { ev.preventDefault(); ev.returnValue = ''; } });
     route();
   }
-  window.LT_APP = { groupReading, check, mergeData, dailyScores, item: id => qById[id], WORDS, ENDINGS, WEAKER_GAP, MOCK_ITEMS, MOCK_EXERCISES, MOCK_GRAMMAR_SHARE };
+  window.LT_APP = { groupReading, check, mergeData, dailyScores, item: id => qById[id], WORDS, ENDINGS, WEAKER_GAP, MOCK_ITEMS, MOCK_GRAMMAR_SHARE, pickMock };
   boot();
   markSignedOut();
   startSync();
