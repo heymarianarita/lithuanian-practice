@@ -20,6 +20,7 @@ function noSync() { Object.defineProperty(window, 'LT_SYNC_CONFIG', { get: () =>
 async function newPage(browser, width = 1000, init = noSync) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true });
   const page = await ctx.newPage();
+  await page.addInitScript(() => { window.LT_AUTO_NEXT_MS = 0; });   // the flows click Continue themselves
   if (init) await page.addInitScript(init);
   page.errors = [];
   page.on('dialog', d => d.accept());
@@ -74,8 +75,9 @@ async function answerCurrent(page, decide) {
 const hasAnswer = page => page.locator('.step .item').evaluate(el =>
   !!el.querySelector('input[type=radio]:checked') || [...el.querySelectorAll('input.fill')].some(i => i.value) || !!el.querySelector('.line .tile') || [...el.querySelectorAll('select')].some(s => s.value));
 
-const startMock = async page => {
+const startMock = async (page, feedback = 'end') => {
   await page.goto(URL + '#/');
+  await page.locator(`.mode input[name="fbmode"][value="${feedback}"]`).check();
   await page.getByRole('button', { name: /^Start (the|a new) mock test$/ }).click();
   await page.waitForSelector('.step');
 };
@@ -196,6 +198,30 @@ async function run(browser, r) {
   ok(/Gramatika is your weaker side/.test(v), 'mock C: says Gramatika is weaker');
   ok(/Lowest area inside Gramatika/.test(v), 'mock C: names the lowest Gramatika area');
 
+  // 4a. Mock test with feedback after each answer: Check, feedback, Continue; scored on the first answer
+  await startMock(page, 'each');
+  ok(await page.locator('.ov-b').count() === 0 && await page.locator('#check').count() === 1, 'mock D (feedback after each answer): Check button, no jump grid');
+  const dAll = [];
+  let dPages = 0, dFeedbackOk = 0;
+  for (let k = 0; k < 60; k++) {
+    dPages = Math.max(dPages, parseInt(await page.locator('.ex-tag').innerText(), 10));
+    const info = await answerCurrent(page, q => (q.group === 'zodynas' ? 'right' : 'wrong'));
+    dAll.push(info);
+    await page.locator('#check').click();
+    const bad = info.q.group !== 'zodynas';
+    if (bad ? await page.locator('.bar.fb.bad .why').count() && await page.locator('.bar.fb.bad a[target="_blank"]').count()
+      : await page.locator('.bar.fb.ok').count()) dFeedbackOk++;
+    const label = await page.locator('#next').innerText();
+    await page.locator('#next').click();
+    if (label === 'See results') break;
+  }
+  ok(dFeedbackOk === dAll.length, `mock D: ${dFeedbackOk} of ${dAll.length} items showed feedback straight away (wrong ones with why and a revision link)`);
+  await page.waitForSelector('.result-head');
+  await checkMockShape('mock D', dAll, dPages, page);
+  ok(/Gramatika is your weaker side/.test(await page.locator('.verdict').innerText()), 'mock D: says Gramatika is weaker');
+  await page.goto(URL + '#/');
+  await page.locator('.mode input[name="fbmode"][value="end"]').check();
+
   // 4b. "Type the answer" switch: gap items are typed when on, chosen when off
   const gapItem = async on => {
     await page.goto(URL + '#/practise/topics');
@@ -258,6 +284,21 @@ async function run(browser, r) {
     ok(await page.locator('.step .opt').nth(1).evaluate(l => l.querySelector('input').checked), 'practice: number key 2 picks the second answer');
   }
 
+  // A right answer moves on by itself; a wrong one waits for Continue.
+  await startCases();
+  await page.evaluate(() => { window.LT_AUTO_NEXT_MS = 300; });
+  const firstId = await page.locator('.step .item').getAttribute('data-qid');
+  await answerCurrent(page, () => 'right');
+  await page.locator('#check').click();
+  const moved = await page.waitForFunction(id => { const el = document.querySelector('.step .item'); return el && el.dataset.qid !== id; }, firstId, { timeout: 3000 }).then(() => true, () => false);
+  ok(moved, 'practice: a right answer moves on to the next item by itself');
+  const secondId = await page.locator('.step .item').getAttribute('data-qid');
+  await answerCurrent(page, () => 'wrong');
+  await page.locator('#check').click();
+  await page.waitForTimeout(800);
+  ok(await page.locator('.step .item').getAttribute('data-qid') === secondId && await page.locator('.bar.fb.bad #next').count() === 1, 'practice: a wrong answer stays until you click Continue');
+  await page.evaluate(() => { window.LT_AUTO_NEXT_MS = 0; });
+
   // Spelling leniency: a missing mark mid-word passes with a note; on the last letter (the case ending) it fails.
   const spell = await page.evaluate(() => {
     const { check } = window.LT_APP;
@@ -311,6 +352,11 @@ async function run(browser, r) {
     return [c(q, q.answers[0]).ok, c(q, q.answers[0].replace(/^Mano /, 'mano ')).ok, c(q, 'xyz').ok, c(q, q.answers[0].split(' ')).ok];
   });
   ok(typedSentence.join() === 'true,true,false,true', `typed sentence is marked like tiles (${typedSentence})`);
+  const formalYou = await page.evaluate(() => {
+    const q = window.LT_APP.item('g-sen-1-2'), c = window.LT_APP.check;
+    return [c(q, 'Ar jūs kalbate lietuviškai?').ok, c(q, 'Ar kalbate lietuviškai?').ok, c(q, 'Ar jūs kalbi lietuviškai?').ok];
+  });
+  ok(formalYou.join() === 'true,true,false', `typed "you" accepts the jūs form too (${formalYou})`);
 
   ok(page.errors.length === 0, 'no console errors' + (page.errors.length ? ': ' + page.errors.slice(0, 3).join(' | ') : ''));
   await page.context().close();
@@ -326,6 +372,7 @@ async function run(browser, r) {
     ok(w <= 390, `phone 390px: ${name} fits (${w}px)`);
   };
   await overflow('home');
+  await phone.locator('.mode input[name="fbmode"][value="end"]').check();
   await phone.getByRole('button', { name: /^Start (the|a new) mock test$/ }).click();
   await phone.waitForSelector('.step');
   const phoneTotal = await phone.locator('.ov-b').count();

@@ -20,6 +20,8 @@
   const WORD_PAGE_MAX = 8;                   // words per exercise screen in a word drill (and the endings drill)
   const END_ROUNDS = [10, 20, 30];           // endings drill round lengths
   const END_ROUND_DEFAULT = 20;
+  const AUTO_NEXT_MS = 1100;                 // after a right answer, move on by itself after this pause (0 = wait for Continue)
+  const autoNextMs = () => (typeof window.LT_AUTO_NEXT_MS === 'number' ? window.LT_AUTO_NEXT_MS : AUTO_NEXT_MS);
   const KEYS = { hist: 'ltA1.history.v2', stats: 'ltA1.qstats.v2', set: 'ltA1.settings.v2', sync: 'ltA1.sync.v2' };
 
   /* ---------- data ---------- */
@@ -124,7 +126,7 @@
 
   let history = store.get(KEYS.hist, []);
   let stats = store.get(KEYS.stats, {});
-  let settings = Object.assign({ strict: false, typeGaps: true }, store.get(KEYS.set, {}));
+  let settings = Object.assign({ strict: false, typeGaps: true, mockAtEnd: false }, store.get(KEYS.set, {}));
   // settingsAt: when settings last changed (newer wins on sync); resetAt: "Delete all data" time,
   // so attempts and item stats from before it are dropped on every device.
   let syncMeta = Object.assign({ settingsAt: 0, resetAt: 0 }, store.get(KEYS.sync, {}));
@@ -585,7 +587,7 @@
   // Word-order items are written out in full; aš, tu, mes and jūs can be left out, as in normal Lithuanian.
   const DROPPABLE = /^(aš|tu|mes|jūs)$/i;
   const withoutPronoun = a => a.split(' ').filter(w => !DROPPABLE.test(w)).join(' ').replace(/^\p{Ll}/u, c => c.toUpperCase());
-  function sentenceAnswers(q) { return [...new Set(q.answers.concat(q.answers.map(withoutPronoun)))]; }
+  function sentenceAnswers(q) { const all = q.answers.concat(q.typeAlts || []); return [...new Set(all.concat(all.map(withoutPronoun)))]; }
   const asTyped = q => {
     if (!settings.typeGaps) return q;
     if (q.type === 'order') return Object.assign({}, q, { type: 'fill', answers: sentenceAnswers(q), typedFrom: 'order', q: q.q.replace(/^Build the sentence: /, '') });
@@ -617,7 +619,7 @@
     const steps = [];
     pages.forEach((p, ex) => p.items.forEach((q, k) => steps.push({ q, page: p, ex, k, n: p.items.length })));
     session = {
-      mode, title, meta: meta || {}, instant: mode !== 'mock', pages, steps, uniq, idx: 0, ovOpen: false,
+      mode, title, meta: meta || {}, instant: mode !== 'mock' || !settings.mockAtEnd, pages, steps, uniq, idx: 0, ovOpen: false,
       answers: {}, first: {}, firstResp: {}, right: {}, orders: {}, started: Date.now(), done: false, result: null
     };
     go('#/test');
@@ -638,7 +640,7 @@
 
   function finish() {
     const s = session;
-    if (s.mode === 'mock') {
+    if (!s.instant) {
       for (const q of s.uniq) {
         const a = s.answers[q.id];
         const ok = a ? check(q, a.response).ok : false;
@@ -926,10 +928,10 @@
       h('ul', { class: 'facts' },
         h('li', null, `${MOCK_ITEMS} questions`),
         h('li', null, `${share('gramatika')}% grammar, ${share('zodynas')}% vocabulary`),
-        h('li', null, 'Answers at the end')),
+        h('li', { id: 'fact-fb' }, feedbackFact())),
       h('div', { class: 'cta-row' },
         h('button', { class: 'btn primary big', type: 'button', onclick: startMock }, 'Start the mock test')),
-      answerMode());
+      answerMode(), feedbackMode());
   }
 
   function statusCard(e, prev, plan, startMock) {
@@ -953,7 +955,23 @@
           ? h('button', { class: 'btn primary big', type: 'button', onclick: first.start }, first.cta)
           : h('button', { class: 'btn primary big', type: 'button', onclick: startMock }, 'Start a new mock test'),
         first && h('button', { class: 'btn', type: 'button', onclick: startMock }, 'Start a new mock test')),
-      answerMode());
+      answerMode(), feedbackMode());
+  }
+
+  const feedbackFact = () => (settings.mockAtEnd ? 'Answers at the end' : 'Feedback after each answer');
+  function feedbackMode() {
+    const set = atEnd => () => {
+      if (settings.mockAtEnd === atEnd) return;
+      settings.mockAtEnd = atEnd; saveSettings();
+      const fact = document.getElementById('fact-fb');
+      if (fact) fact.textContent = feedbackFact();
+      announce(atEnd ? 'The mock test shows the answers at the end.' : 'The mock test shows feedback after each answer.');
+    };
+    return h('fieldset', { class: 'mode' },
+      h('legend', null, 'Mock test feedback'),
+      h('div', { class: 'seg' },
+        h('label', null, h('input', { type: 'radio', name: 'fbmode', value: 'each', checked: settings.mockAtEnd ? null : true, onchange: set(false) }), h('span', null, 'After each answer')),
+        h('label', null, h('input', { type: 'radio', name: 'fbmode', value: 'end', checked: settings.mockAtEnd ? true : null, onchange: set(true) }), h('span', null, 'At the end'))));
   }
 
   function answerMode(legend) {
@@ -1353,7 +1371,8 @@
     const st = s.steps[s.idx], q = st.q, page = st.page;
     const total = s.steps.length;
     const isLast = s.idx === total - 1;
-    const mock = s.mode === 'mock';
+    const exam = s.mode === 'mock';
+    const mock = exam && !s.instant;
     let checked = false;
 
     const prior = mock ? s.answers[q.id] : null;
@@ -1373,7 +1392,13 @@
       if (unanswered && !confirm(`You left ${plural(unanswered, 'item')} unanswered. Finish anyway?`)) return;
       finish();
     }
-    function cont() { s.idx++; if (s.idx >= s.steps.length) finish(); else viewTest(); }
+    let moved = false, autoNext = null;
+    function cont() {
+      if (moved || session !== s) return;
+      moved = true; clearTimeout(autoNext);
+      s.idx++; if (s.idx >= s.steps.length) finish(); else viewTest();
+    }
+    const holdAutoNext = () => { clearTimeout(autoNext); autoNext = null; };
     function primary() {
       if (mock) nextMock();
       else if (!checked) checkItem();
@@ -1427,11 +1452,19 @@
       if (again) s.steps.push(Object.assign({}, st));
       const last = s.idx + 1 >= s.steps.length;
       bar.className = 'bar fb ' + (res.ok ? 'ok' : 'bad');
-      barIn.replaceChildren(feedback(q, r, res, again),
+      const fb = feedback(q, r, res, again);
+      barIn.replaceChildren(fb,
         h('button', { class: 'btn primary wide', type: 'button', id: 'next', onclick: cont }, last ? 'See results' : 'Continue'));
       announce(res.ok ? 'Correct.' : 'Not quite.');
       fitSpacer();
-      document.getElementById('next').focus({ preventScroll: true });
+      if (res.ok && !res.note && !last && autoNextMs() > 0) {
+        autoNext = setTimeout(cont, autoNextMs());
+        fb.querySelectorAll('details').forEach(d => d.addEventListener('toggle', holdAutoNext));
+      }
+      const next = document.getElementById('next');
+      next.classList.add('autofocus');
+      next.addEventListener('blur', () => next.classList.remove('autofocus'), { once: true });
+      next.focus({ preventScroll: true });
     }
 
     keyHandler = e => {
@@ -1469,7 +1502,7 @@
     const exHead = h('div', { class: 'exhead' },
       h('p', { class: 'ex-no' },
         h('span', { class: 'ex-tag', lang: 'lt' }, `${exNo} pratimas`),
-        h('span', { class: 'ex-of' }, ` Exercise ${exNo} of ${s.pages.length}` + (mock ? '' : ` · ${groupById[q.group].title} · ${q.word ? catById[q.cat].title : q.ending ? 'Endings' : areaTitle(q.area)}`))),
+        h('span', { class: 'ex-of' }, ` Exercise ${exNo} of ${s.pages.length}` + (exam ? '' : ` · ${groupById[q.group].title} · ${q.word ? catById[q.cat].title : q.ending ? 'Endings' : areaTitle(q.area)}`))),
       h('h1', { class: 'ex-h', id: 'ex-h', tabindex: '-1', lang: 'lt' }, page.instr),
       h('p', { class: 'gloss' }, page.gloss),
       st.n > 1 && h('p', { class: 'ex-same' },
@@ -1483,7 +1516,7 @@
 
     mount(
       h('div', { class: 'ttop' },
-        h('button', { class: 'xbtn', type: 'button', 'aria-label': mock ? 'Quit the test' : 'Quit this round', onclick: quit }, h('span', { 'aria-hidden': 'true' }, '✕')),
+        h('button', { class: 'xbtn', type: 'button', 'aria-label': exam ? 'Quit the test' : 'Quit this round', onclick: quit }, h('span', { 'aria-hidden': 'true' }, '✕')),
         h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(progressPct), 'aria-label': s.title }, h('span', { style: `width:${progressPct}%` })),
         h('span', { class: 'count' }, counter)),
       overview,
@@ -1726,6 +1759,7 @@
       h('h2', null, 'Settings and backup'),
       h('div', { class: 'card' },
         answerMode(),
+        feedbackMode(),
         h('label', { class: 'check' },
           h('input', { type: 'checkbox', checked: settings.strict ? true : null, onchange: ev => { settings.strict = ev.target.checked; saveSettings(); } }),
           h('span', null, 'Strict spelling: typed answers must include letters like ą, č, ė exactly. When off, a missing mark inside a word still counts (you are shown the right spelling), but a missing mark on the last letter does not, because it usually changes the case (Palanga vs Palangą).')),

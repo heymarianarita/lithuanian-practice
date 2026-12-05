@@ -50,7 +50,8 @@ for (const q of Q) {
   }
   if (q.type === 'match' && !(Array.isArray(q.pairs) && q.pairs.length >= 2)) err(q, 'match needs pairs');
   const gap = (q.type === 'mcq' || q.type === 'choose') && q.q && q.q.includes('___');
-  if ((q.typeAlts || q.typeHint) && !gap) err(q, 'typeAlts / typeHint only apply to mcq or choose items with a ___ gap');
+  if (q.typeHint && !gap) err(q, 'typeHint only applies to mcq or choose items with a ___ gap');
+  if (q.typeAlts && !gap && q.type !== 'order') err(q, 'typeAlts only apply to order items, or mcq or choose items with a ___ gap');
   if (q.typeAlts && (q.typeAlts.includes(q.answer) || new Set(q.typeAlts).size !== q.typeAlts.length)) err(q, 'typeAlts repeat the answer or each other');
   if (gap && (q.q.match(/___/g) || []).length > 1 && !q.noType) err(q, 'typed gap items need exactly one ___');
   if (q.type === 'match' && new Set(q.pairs.map(p => p[1])).size !== q.pairs.length) err(q, 'match has duplicate right sides');

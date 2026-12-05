@@ -178,10 +178,10 @@
   m('motion', 'Which sentence means "I am in the park" (not moving)?', 'Aš esu parke', ['Aš einu į parką', 'Aš esu į parką', 'Aš einu parke'],
     `Location → locative with no preposition (<i>parke</i>). Direction → į + accusative (<i>į parką</i>).`);
   tag('gramatika', 'sentence');
-  o('motion', 'Build the sentence: I am going to the bank.', ['Aš einu į banką', 'Į banką aš einu'],
-    `Motion verbs take <b>į</b> + accusative for places: <i>į banką</i>.`);
-  o('motion', 'Build the sentence: I am going to (see) my mum.', ['Aš važiuoju pas mamą', 'Pas mamą aš važiuoju'],
-    `<b>Pas</b> + accusative for people: <i>pas mamą</i>.`);
+  o('motion', 'Build the sentence: I am going to the bank (on foot).', ['Aš einu į banką', 'Į banką aš einu'],
+    `On foot → <b>eiti</b> (aš einu). Motion verbs take <b>į</b> + accusative for places: <i>į banką</i>.`);
+  o('motion', 'Build the sentence: I am going to (see) my mum (by car).', ['Aš važiuoju pas mamą', 'Pas mamą aš važiuoju'],
+    `By car → <b>važiuoti</b> (aš važiuoju). <b>Pas</b> + accusative for people: <i>pas mamą</i>.`);
 
   /* ---------- nationalities & languages ---------- */
   tag('zodynas', 'people');

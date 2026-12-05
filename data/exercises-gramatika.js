@@ -311,8 +311,8 @@
     instr: 'Sudėkite žodžius į sakinį.', gloss: 'Put the words in order to make the sentence.',
     items: [
       { q: 'My sister lives in Kaunas.', a: ['Mano sesuo gyvena Kaune', 'Kaune gyvena mano sesuo', 'Mano sesuo Kaune gyvena'], why: `Possessive before the noun (<i>mano sesuo</i>), then the verb and the place (locative, no preposition).`, topic: 'locative' },
-      { q: 'Do you speak Lithuanian?', a: ['Ar tu kalbi lietuviškai?', 'Ar tu lietuviškai kalbi?'], why: `A yes/no question starts with <b>ar</b>.`, topic: 'questions' },
-      { q: 'On Saturday we are going to Palanga.', a: ['Šeštadienį mes važiuojame į Palangą', 'Mes šeštadienį važiuojame į Palangą', 'Mes važiuojame į Palangą šeštadienį', 'Šeštadienį į Palangą mes važiuojame'], why: `<b>Šeštadienį</b> (on Saturday) can start the sentence; <b>į</b> stays right before <i>Palangą</i>.`, topic: 'days' },
+      { q: 'Do you speak Lithuanian?', a: ['Ar tu kalbi lietuviškai?', 'Ar tu lietuviškai kalbi?'], typeAlts: ['Ar jūs kalbate lietuviškai?', 'Ar jūs lietuviškai kalbate?'], why: `A yes/no question starts with <b>ar</b>. "You" can be <i>tu kalbi</i> (informal) or <i>jūs kalbate</i> (formal or plural).`, topic: 'questions' },
+      { q: 'On Saturday we are going to Palanga (by car).', a: ['Šeštadienį mes važiuojame į Palangą', 'Mes šeštadienį važiuojame į Palangą', 'Mes važiuojame į Palangą šeštadienį', 'Šeštadienį į Palangą mes važiuojame'], why: `<b>Šeštadienį</b> (on Saturday) can start the sentence; <b>į</b> stays right before <i>Palangą</i>. By car → <b>važiuoti</b> (mes važiuojame).`, topic: 'days' },
       { q: 'I do not have a brother.', a: ['Aš neturiu brolio', 'Aš brolio neturiu', 'Brolio aš neturiu'], why: `A negative verb takes the genitive: <i>neturiu brolio</i>.`, topic: 'svo' },
       { q: 'I like coffee a lot.', a: ['Man labai patinka kava', 'Man kava labai patinka', 'Kava man labai patinka'], why: `<b>Man patinka</b> + the thing in the nominative (<i>kava</i>). <i>Labai</i> goes before patinka.`, topic: 'likes' }
     ]
@@ -335,10 +335,10 @@
     id: 'g-sen-4', group: G, area: 'sentence', topic: 'questions', type: 'order',
     instr: 'Sudėkite žodžius į klausimą.', gloss: 'Put the words in order to make the question.',
     items: [
-      { q: 'Where are you from?', a: ['Iš kur tu esi?', 'Iš kur esi tu?'], why: `The question word comes first, and <b>iš kur</b> stays together.` },
-      { q: 'Where do you live?', a: ['Kur tu gyveni?', 'Kur gyveni tu?'], why: `<b>Kur</b> first, then the subject and verb.` },
+      { q: 'Where are you from?', a: ['Iš kur tu esi?', 'Iš kur esi tu?'], typeAlts: ['Iš kur jūs esate?', 'Iš kur esate jūs?'], why: `The question word comes first, and <b>iš kur</b> stays together. Formal or plural: <i>Iš kur jūs esate?</i>` },
+      { q: 'Where do you live?', a: ['Kur tu gyveni?', 'Kur gyveni tu?'], typeAlts: ['Kur jūs gyvenate?', 'Kur gyvenate jūs?'], why: `<b>Kur</b> first, then the subject and verb. Formal or plural: <i>Kur jūs gyvenate?</i>` },
       { q: 'At what time are we meeting?', a: ['Kelintą valandą mes susitinkame?', 'Kelintą valandą susitinkame mes?'], why: `<b>Kelintą valandą</b> (at what time) starts the question and stays together.`, topic: 'clock' },
-      { q: 'What is your name?', a: ['Koks tavo vardas?'], why: `<b>Koks</b> (vardas is masculine) + <i>tavo vardas</i>.` }
+      { q: 'What is your name?', a: ['Koks tavo vardas?'], typeAlts: ['Koks jūsų vardas?'], why: `<b>Koks</b> (vardas is masculine) + <i>tavo vardas</i> (informal) or <i>jūsų vardas</i> (formal or plural).` }
     ]
   });
 })();

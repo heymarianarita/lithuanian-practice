@@ -49,7 +49,7 @@ The user's teacher said the exam is similar to the workbook exercises: short num
 
 - Introduce an **exercise** as a unit: `{id, instruction (Lithuanian + short English gloss), group/area tags, items[]}`. Items keep the existing types (mcq, fill, order, match).
 - Add types as needed: **odd one out**, **choose the right word**, **clue-to-word** (replaces crosswords), **short text with true/false** (Teisingas / Neteisingas; reading text plus 3 to 4 statements).
-- **Mock test**: about 8 exercises, roughly 40 items, weighted about **60% Gramatika / 40% Žodynas** (make the ratio a constant at the top of `app.js`). No feedback until the end; the user can go back and change answers.
+- **Mock test**: about 8 exercises, roughly 40 items, weighted about **60% Gramatika / 40% Žodynas** (make the ratio a constant at the top of `app.js`). A "Mock test feedback" switch (setting `mockAtEnd`): **After each answer** (default, the user's request: Check, feedback, Continue, as in practice) or **At the end** (no feedback until the end; the user can go back and change answers).
 - Each item scores individually. Show the exercise instruction and number items inside the exercise (1., 2., 3.) on one screen where sensible, so it feels like a workbook page. Keep it usable on a phone.
 - **All content must be freshly written** in the workbook style. **Do not build a "redo the workbook exercises" mode** (the user explicitly declined it) and do not copy the user's own solved exercises as test items.
 

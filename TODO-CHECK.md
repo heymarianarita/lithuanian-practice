@@ -81,7 +81,7 @@ Written in the formats of the class handouts. The content is new: none of it is 
 
 ## Lesson 22 (future tense, time words, at the table)
 
-- **Is the future tense in the A1.1 exam?** It was taught in lesson 22, so the site now includes it (`g-fut-1` to `g-fut-3`) in practice and in the mock test.
+- **Is the future tense in the A1.1 exam?** It was taught in lesson 22 but belongs to chapter 8 (8 skyrius), and the course runs to chapter 7. The site still includes it (`g-fut-1` to `g-fut-3`) in practice and in the mock test.
 - The notes write "Daryti → Dar + ending" but list *darysiu, darysi …*. The site uses *darysiu*, keeping the y like *valgysiu*.
 - Future forms of verbs other than the eleven in the notes are not asked.
 - At the table (`z-phr-4`): *Ačiū, ir jums!* as the reply to *Skanaus!*, *Į sveikatą!* as the reply to *Ačiū, buvo labai skanu!*, and *Aš nealkana* (the notes have *Aš nealkanas*).

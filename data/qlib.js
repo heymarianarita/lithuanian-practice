@@ -56,7 +56,8 @@
      With "type the answer" on, mcq and choose items with a ___ gap are typed instead. For those:
        noType: true (item or whole exercise) keeps it as a choice, e.g. when the options are the only clue;
        typeAlts: ['…'] are other answers that are right once there are no options;
-       typeHint: '(2)' is added to the prompt only when typed. */
+       typeHint: '(2)' is added to the prompt only when typed.
+     An order item's typeAlts are sentences with other words that are right when typed, e.g. jūs for an English "you". */
   function ex(def) {
     const e = {
       id: def.id, group: def.group, area: def.area, topic: def.topic,

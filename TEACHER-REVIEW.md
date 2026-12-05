@@ -958,8 +958,8 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 *Put the words in order to make the sentence.*
 
 1. “My sister lives in Kaunas.” → **Mano sesuo gyvena Kaune** (also accepted: Kaune gyvena mano sesuo, Mano sesuo Kaune gyvena)
-2. “Do you speak Lithuanian?” → **Ar tu kalbi lietuviškai?** (also accepted: Ar tu lietuviškai kalbi?)
-3. “On Saturday we are going to Palanga.” → **Šeštadienį mes važiuojame į Palangą** (also accepted: Mes šeštadienį važiuojame į Palangą, Mes važiuojame į Palangą šeštadienį, Šeštadienį į Palangą mes važiuojame)
+2. “Do you speak Lithuanian?” → **Ar tu kalbi lietuviškai?** (also accepted: Ar tu lietuviškai kalbi?, Ar jūs kalbate lietuviškai?, Ar jūs lietuviškai kalbate?)
+3. “On Saturday we are going to Palanga (by car).” → **Šeštadienį mes važiuojame į Palangą** (also accepted: Mes šeštadienį važiuojame į Palangą, Mes važiuojame į Palangą šeštadienį, Šeštadienį į Palangą mes važiuojame)
 4. “I do not have a brother.” → **Aš neturiu brolio** (also accepted: Aš brolio neturiu, Brolio aš neturiu)
 5. “I like coffee a lot.” → **Man labai patinka kava** (also accepted: Man kava labai patinka, Kava man labai patinka)
 
@@ -978,10 +978,10 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 
 *Put the words in order to make the question.*
 
-1. “Where are you from?” → **Iš kur tu esi?** (also accepted: Iš kur esi tu?)
-2. “Where do you live?” → **Kur tu gyveni?** (also accepted: Kur gyveni tu?)
+1. “Where are you from?” → **Iš kur tu esi?** (also accepted: Iš kur esi tu?, Iš kur jūs esate?, Iš kur esate jūs?)
+2. “Where do you live?” → **Kur tu gyveni?** (also accepted: Kur gyveni tu?, Kur jūs gyvenate?, Kur gyvenate jūs?)
 3. “At what time are we meeting?” → **Kelintą valandą mes susitinkame?** (also accepted: Kelintą valandą susitinkame mes?)
-4. “What is your name?” → **Koks tavo vardas?**
+4. “What is your name?” → **Koks tavo vardas?** (also accepted: Koks jūsų vardas?)
 
 #### Verbs with objects: accusative or genitive: Exercise 84. Sujunkite sakinio dalis.
 
@@ -1173,8 +1173,8 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 9. Važiuoju **pas** draugą. (to a friend — preposition)
 10. How do you say "I am going home" (on foot)? → **Einu namo** / ~~Einu į namą~~ / ~~Einu namą~~ / ~~Einu pas namą~~
 11. Which sentence means "I am in the park" (not moving)? → **Aš esu parke** / ~~Aš einu į parką~~ / ~~Aš esu į parką~~ / ~~Aš einu parke~~
-12. “Build the sentence: I am going to the bank.” → **Aš einu į banką** (also accepted: Į banką aš einu)
-13. “Build the sentence: I am going to (see) my mum.” → **Aš važiuoju pas mamą** (also accepted: Pas mamą aš važiuoju)
+12. “Build the sentence: I am going to the bank (on foot).” → **Aš einu į banką** (also accepted: Į banką aš einu)
+13. “Build the sentence: I am going to (see) my mum (by car).” → **Aš važiuoju pas mamą** (also accepted: Pas mamą aš važiuoju)
 
 #### Days, seasons and frequency
 
@@ -1192,7 +1192,7 @@ Each item shows the correct answer in **bold**. Where the learner chooses, the w
 12. What does "Niekada neinu" mean? → **I never go** / ~~I always go~~ / ~~I sometimes go~~ / ~~I am going home~~
 13. Which word means "today"? → **šiandien** / ~~rytoj~~ / ~~kasdien~~ / ~~kartais~~
 14. What does "po to" mean? → **after that** / ~~before that~~ / ~~together~~ / ~~far from here~~
-15. “Build the sentence: On Friday I go to the lake.” → **Penktadienį aš važiuoju į ežerą** (also accepted: Aš penktadienį važiuoju į ežerą)
+15. “Build the sentence: On Friday I go to the lake (by car).” → **Penktadienį aš važiuoju į ežerą** (also accepted: Aš penktadienį važiuoju į ežerą)
 
 #### Telling the time
 
@@ -1957,7 +1957,7 @@ Written in the formats of the class handouts. The content is new: none of it is 
 
 #### Lesson 22 (future tense, time words, at the table)
 
-- **Is the future tense in the A1.1 exam?** It was taught in lesson 22, so the site now includes it (Exercises 48 to 50) in practice and in the mock test.
+- **Is the future tense in the A1.1 exam?** It was taught in lesson 22 but belongs to chapter 8 (8 skyrius), and the course runs to chapter 7. The site still includes it (Exercises 48 to 50) in practice and in the mock test.
 - The notes write "Daryti → Dar + ending" but list *darysiu, darysi …*. The site uses *darysiu*, keeping the y like *valgysiu*.
 - Future forms of verbs other than the eleven in the notes are not asked.
 - At the table (Exercise 4): *Ačiū, ir jums!* as the reply to *Skanaus!*, *Į sveikatą!* as the reply to *Ačiū, buvo labai skanu!*, and *Aš nealkana* (the notes have *Aš nealkanas*).
@@ -1983,4 +1983,4 @@ Written in the formats of the class handouts. The content is new: none of it is 
 
 ---
 
-*Created by Mariana Rita; Last updated on 3 December 2026*
+*Created by Mariana Rita; Last updated on 5 December 2026*

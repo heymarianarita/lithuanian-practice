@@ -53,8 +53,8 @@
   m('days', 'What does "po to" mean?', 'after that', ['before that', 'together', 'far from here'],
     `<b>Po to</b> = after that: <i>Einu į parką ir po to į banką.</i>`);
   tag('gramatika', 'sentence');
-  o('days', 'Build the sentence: On Friday I go to the lake.', ['Penktadienį aš važiuoju į ežerą', 'Aš penktadienį važiuoju į ežerą'],
-    `Day (accusative) + verb + <b>į</b> + destination (accusative).`);
+  o('days', 'Build the sentence: On Friday I go to the lake (by car).', ['Penktadienį aš važiuoju į ežerą', 'Aš penktadienį važiuoju į ežerą'],
+    `Day (accusative) + verb + <b>į</b> + destination (accusative). By car → <b>važiuoti</b> (aš važiuoju).`);
 
   /* ---------- clock and time of day ---------- */
   tag('zodynas', 'time');

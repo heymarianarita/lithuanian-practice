@@ -23,8 +23,8 @@ The menu has three tabs: **Test** (the start page: the mock test, your last scor
 
 Every round shows one item per screen, with its exercise instruction on top. Number keys pick an answer, and Enter checks or moves on.
 
-- **Mock test**: about 8 workbook-style exercises (40 items), about 60% Gramatika and 40% Žodynas. There is no feedback until the end. Back, Next and the "jump to an item" grid let you change any answer before you finish.
-- **Practise by lesson or topic** (Practise → Lesson / Topic): laid out like the drills. Tick textbook chapters (Lesson) or Žodynas / Gramatika areas (Topic), pick 12, 20 or 30 questions, and start; each ticked chapter or area gets an equal share. One topic on its own is practised from its card in the notes. "Check" marks the item straight away. The bottom panel shows the right answer, your answer, why, and a link to the revision card.
+- **Mock test**: about 8 workbook-style exercises (40 items), about 60% Gramatika and 40% Žodynas. The "Mock test feedback" switch on the Test page (also in Progress → Settings) picks how it runs. **After each answer** (the default) works like practice: Check, see the right answer and why, then Continue. **At the end** is exam-style: no feedback until you finish, and Back, Next and the "jump to an item" grid let you change any answer first. Either way the score counts your first answer.
+- **Practise by lesson or topic** (Practise → Lesson / Topic): laid out like the drills. Tick textbook chapters (Lesson) or Žodynas / Gramatika areas (Topic), pick 12, 20 or 30 questions, and start; each ticked chapter or area gets an equal share. One topic on its own is practised from its card in the notes. "Check" marks the item straight away. A right answer moves on by itself after a second (`AUTO_NEXT_MS` in `app.js`), unless you open "Why" or there is a spelling note. After a wrong answer the bottom panel shows the right answer, your answer, why, and a link to the revision card, and waits for Continue.
 - **Weak spots**: items you got wrong before.
 - **Retry missed** (from the results page): your missed items plus a few fresh ones from the same topics. Missed items come back until you get them right. The score counts first tries only.
 - **Word drill** (Practise → Words): you see the English and type or choose the Lithuanian, following the Typing / Choosing switch. Pick any of the word groups (family, people, food, market, places, feelings, describing words, time, phrases, verbs, nationalities, numbers) and a round of 10, 20 or all words. Missed words come back until right, are scored on the first try, and come first next round. Word rounds appear in Progress but stay out of the Žodynas / Gramatika reading.
@@ -113,6 +113,7 @@ ex({
   - `noType: true` (on the item or the whole exercise) keeps it as a choice, for when the options are the only clue;
   - `typeAlts: ['…']` lists other answers that are right once there are no options;
   - `typeHint: '(2)'` is added to the prompt only when the item is typed.
+- On an `order` item, `typeAlts` lists typed sentences that use other words, e.g. the *jūs* form when the English says "you". The tiles always come from the first answer.
 
 Item fields by `type`:
 
@@ -203,4 +204,4 @@ When the teacher sends corrections, change the item in `data/` (search for the L
 
 ---
 
-*Created by Mariana Rita; Last updated on 3 December 2026*
+*Created by Mariana Rita; Last updated on 5 December 2026*

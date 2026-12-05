@@ -8,7 +8,8 @@ window.LT_CHAPTERS = [
   { id: 'c4', no: 4, lt: 'Kada ir kur susitinkame?', en: 'When and where do we meet?', lessons: 'Lessons 8–10' },
   { id: 'c5', no: 5, lt: 'Čia mano šeima', en: 'This is my family', lessons: 'Lessons 12–14' },
   { id: 'c6', no: 6, lt: null, en: 'Describing people and things', lessons: 'Lessons 16–18' },
-  { id: 'c7', no: 7, lt: null, en: 'Food', lessons: 'Lessons 19–22' }
+  { id: 'c7', no: 7, lt: null, en: 'Food', lessons: 'Lessons 19–22' },
+  { id: 'c8', no: 8, lt: null, en: 'Future tense', lessons: 'Lesson 22' }
 ];
 
 window.LT_TOPICS = [
@@ -489,7 +490,7 @@ window.LT_TOPICS = [
 <p><i>Skanu</i> (with no noun) means "it is tasty"; with a noun the adjective agrees: <i>pyragas skanus</i>, <i>sriuba skani</i>.</p>`
   },
   {
-    id: 'future', chapter: 'c7', title: 'Future tense', lessons: 'Lesson 22',
+    id: 'future', chapter: 'c8', title: 'Future tense', lessons: 'Lesson 22',
     html: `
 <p>Take the stem, add <b>-s-</b>, then the ending: <b>-iu, -i, -(nothing), -ime, -ite</b>. Eiti:</p>
 <table class="tbl"><tbody>
