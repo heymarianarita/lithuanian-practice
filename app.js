@@ -698,15 +698,20 @@
     return { kind: 'weaker', weak, strong, p, gap, lowest: lowestIn(weak) };
   }
 
-  function groupBars(byGroup) {
+  const GROUP_COVERS = { zodynas: 'Knowing the words', gramatika: 'Changing and combining words' };
+  const groupCovers = gid => `${GROUP_COVERS[gid]}: ${areasOf(gid).map(a => a.title.toLowerCase()).join(', ')}.`;
+
+  function groupBars(byGroup, { covers = false } = {}) {
     return h('div', { class: 'gbars' }, GROUPS.map(g => {
       const v = byGroup[g.id];
-      if (!v || !v[1]) return h('div', { class: 'gbar empty' }, h('span', { class: 'gbar-l' }, groupName(g.id)), h('span', { class: 'gbar-n' }, 'no questions this time'));
+      const note = covers && h('span', { class: 'gbar-s' }, groupCovers(g.id));
+      if (!v || !v[1]) return h('div', { class: 'gbar empty' }, h('span', { class: 'gbar-l' }, groupName(g.id)), h('span', { class: 'gbar-n' }, 'no questions this time'), note);
       const p = pct(v[0], v[1]);
       return h('div', { class: `gbar ${g.id} ${band(p)}` },
         h('span', { class: 'gbar-l' }, h('span', { class: 'gdot', 'aria-hidden': 'true' }), groupName(g.id)),
         h('div', { class: 'gbar-track', role: 'img', 'aria-label': `${groupById[g.id].title}: ${v[0]} of ${v[1]}, ${p} percent` }, h('span', { style: `width:${p}%` })),
-        h('span', { class: 'gbar-n' }, h('strong', null, p + '%'), ` ${v[0]} of ${v[1]}`));
+        h('span', { class: 'gbar-n' }, h('strong', null, p + '%'), ` ${v[0]} of ${v[1]}`),
+        note);
     }));
   }
 
@@ -1597,7 +1602,7 @@
           catBars(r.byForm || {}, formTitle))
         : h('section', { class: 'card groups', 'aria-labelledby': 'grp-h' },
           h('h2', { id: 'grp-h' }, 'Žodynas and Gramatika'),
-          groupBars(r.byGroup),
+          groupBars(r.byGroup, { covers: true }),
           verdict(reading, { missed: r.missed })),
       words
         ? h('div', { class: 'cta-row' },
@@ -1644,20 +1649,20 @@
     if (kind === 'gramatika') return `<path class="mk-g" d="M${cx.toFixed(1)} ${(cy - 5).toFixed(1)} l5 8.5 h-10 z">${t}</path>`;
     return `<circle class="mk-o" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5">${t}</circle>`;
   }
-  // One point per day: the share of Žodynas and Gramatika answers right that day, from mock tests and
-  // practice together. Word and endings rounds carry no group tallies, so they stay out.
+  // One point per day. Overall counts every round, word and endings drills included; the Žodynas and
+  // Gramatika lines come from mock tests and practice only, because drills carry no group tallies.
   function dailyScores(entries) {
     const days = new Map();
     entries.forEach(e => {
+      if (!e.total) return;
       const z = (e.byGroup && e.byGroup.zodynas) || [0, 0], g = (e.byGroup && e.byGroup.gramatika) || [0, 0];
-      if (!z[1] && !g[1]) return;
       const d = new Date(e.t), key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-      const day = days.get(key) || { date: d, z: [0, 0], g: [0, 0], mock: false };
+      const day = days.get(key) || { date: d, z: [0, 0], g: [0, 0], o: [0, 0] };
       day.z[0] += z[0]; day.z[1] += z[1]; day.g[0] += g[0]; day.g[1] += g[1];
-      if (e.mode === 'mock') day.mock = true;
+      day.o[0] += e.correct || 0; day.o[1] += e.total;
       days.set(key, day);
     });
-    return [...days.values()].map(d => Object.assign(d, { o: [d.z[0] + d.g[0], d.z[1] + d.g[1]] }));
+    return [...days.values()];
   }
   const fmtDay = d => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
   function chartSvg(days) {
@@ -1704,14 +1709,9 @@
   }
 
   function viewProgress(toAccount) {
-    const rows = history.slice().reverse();
     const days = dailyScores(history);
     const all = combined(history);
     const longReading = groupReading(all.byGroup, all.byArea);
-    const gcell = (e, gid) => {
-      const v = e.byGroup && e.byGroup[gid];
-      return v && v[1] ? `${v[0]}/${v[1]}` : '–';
-    };
 
     const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr-only', id: 'imp', onchange: ev => {
       const f = ev.target.files[0]; if (!f) return;
@@ -1737,7 +1737,7 @@
         : [
           days.length > 0 && [
             h('h2', null, 'Your score day by day'),
-            h('p', { class: 'fine' }, 'Each point is the share of questions you got right that day, from mock tests and practice together. Word and endings drills are not counted.'),
+            h('p', { class: 'fine' }, 'Each point is the share of questions you got right that day. Overall counts every round; Žodynas and Gramatika come from mock tests and practice (word and endings drills have no group).'),
             h('div', { class: 'card chart', html: chartSvg(days) }),
             h('ul', { class: 'legend fine' },
               h('li', { html: legendSwatch('ln-o', 'overall') + ' Overall' }),
@@ -1746,21 +1746,8 @@
           h('section', { class: 'card groups', 'aria-labelledby': 'lt-h' },
             h('h2', { id: 'lt-h' }, 'Where am I weaker? All attempts combined'),
             h('p', { class: 'fine' }, `Every first-try answer from ${plural(history.length, 'attempt')} (${sum(Object.values(all.byGroup).map(v => v[1]))} answers), so it is steadier than a single test.`),
-            groupBars(all.byGroup),
+            groupBars(all.byGroup, { covers: true }),
             verdict(longReading, { longTerm: true })),
-          h('h2', null, 'All attempts'),
-          h('div', { class: 'scroll' }, h('table', { class: 'tbl wide' },
-            h('thead', null, h('tr', null, ['#', 'When', 'Type', 'Score', '%', 'Žodynas', 'Gramatika', 'Time', 'Missed topics'].map(c => h('th', { scope: 'col' }, c)))),
-            h('tbody', null, rows.map(e => {
-              const idx = history.indexOf(e) + 1;
-              const miss = Object.entries(e.byTopic || {}).filter(([, v]) => v[0] < v[1]).map(([t]) => topicTitle(t));
-              return h('tr', null,
-                h('td', null, idx), h('td', null, fmtDate(e.t)), h('td', null, e.label || e.mode),
-                h('td', null, `${e.correct}/${e.total}`), h('td', null, h('strong', { class: 'pc ' + band(e.pct) }, e.pct + '%')),
-                h('td', null, gcell(e, 'zodynas')), h('td', null, gcell(e, 'gramatika')),
-                h('td', null, fmtTime(e.secs || 0)),
-                h('td', null, miss.length ? miss.slice(0, 3).join(', ') + (miss.length > 3 ? ` +${miss.length - 3}` : '') : 'None'));
-            })))),
           h('h2', null, 'Area accuracy, all attempts'),
           GROUPS.map(g => {
             const list = areasOf(g.id).map(a => ({ a, v: all.byArea[a.id] })).filter(o => o.v && o.v[1]);
