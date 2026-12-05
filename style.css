@@ -667,3 +667,63 @@ h3 { color: var(--ink); }
 .chapter .ex-tag { display: inline-block; }
 a.prow { text-decoration: none; }
 .hero-notes { margin: .9rem 0 0; color: #3d3420; }
+
+/* ---------- dark mode: follows the device setting ---------- */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f3eee2;
+    --muted: #bdb4a2;
+    --paper: #1b1914;
+    --card: #26231c;
+    --soft: #322d22;
+    --line: #3b362b;
+    --line-dark: #575040;
+    --edge: #d9d1bd;
+    --sun: #4d3f12;
+    --primary: #f3eee2;
+    --primary-dark: #f3eee2;
+    --primary-hover: #ffffff;
+    --primary-ink: #15130f;
+    --accent: #f3eee2;
+    --accent-line: #f3eee2;
+    --accent-bg: #44391a;
+    --vocab: #2fd3a8;
+    --vocab-ink: #7ee8c8;
+    --vocab-bg: #173b31;
+    --gram: #ff6f9c;
+    --gram-ink: #ff9dbc;
+    --gram-bg: #4a1f2e;
+    --amber: #ffb84a;
+    --amber-dark: #ffc970;
+    --amber-bg: #4a3816;
+    --right: #3ddc84;
+    --right-dark: #23a85d;
+    --right-ink: #8cf0b5;
+    --right-bg: #173d27;
+    --wrong-line: #ff7b7b;
+    --wrong-ink: #ffa3a3;
+    --wrong-bg: #4a1f1f;
+    --wrong-btn: #f3eee2;
+    --wrong-btn-dark: #e5484d;
+    --wrong-btn-hover: #ffffff;
+    --good: #2fd3a8;
+    --low: #ff6464;
+    --progress: linear-gradient(90deg, #2fd3a8, #ffd84d);
+  }
+  /* light-on-dark swaps for colours that were written as white or black */
+  .nav a[aria-current="page"], .ptabs-row a[aria-current="page"], .seg input:checked + span,
+  .ex-dot.current, .dot.current, .ov-b.current, .opt:has(input:checked) .k { color: var(--primary-ink); }
+  .bar.fb.bad .btn.primary { color: var(--primary-ink); }
+  .skip { color: var(--primary-ink); }
+  .fill, .mrow select, .textitem .fill:focus, .field:focus { background: var(--card); }
+  .hero .score-sub, .hero .mode legend, .hero .hero-text, .hero .gbar-n, .hero-notes,
+  .test-hero .score-sub, .test-hero .mode legend, .test-hero .hero-text, .test-hero .gbar-n { color: var(--muted); }
+  .hero .mode { border-top-color: rgba(243, 238, 226, .2); }
+  .grp .area { border-top-color: rgba(243, 238, 226, .25); }
+  .mk-o, .mk-z { stroke: var(--card); }
+  .opts .opt.is-wrong .k { background: var(--wrong-line); color: var(--primary-ink); }
+  .btn:disabled { color: #8f8673; }
+  .btn.primary:disabled { color: #9a917d; }
+  .brand span, .signin-pill { color: var(--ink); }
+}
