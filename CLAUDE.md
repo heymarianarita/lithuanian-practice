@@ -92,7 +92,7 @@ Redesigned after a design review (the user disliked the dark gradient banner). T
   - genitive of *moteris* (notes say *moteries*; standard is *moters*): avoid as a test item
   - *norėti* takes the genitive (homework in lessons 20 and 21), although a lesson 19 note says accusative: use the genitive
   - notes list "17 septyniasdešimt" (that is 70; 17 is *septyniolika*), and *vasarį* for "in summer" (should be *vasarą*): v1 already uses the correct forms
-- Lesson 15 does not exist in the notes. Nothing to cover.
+- Lesson 15 (matyti vs žiūrėti) was written up by the user from memory: card `seewatch`, exercises `z-vrb-4` and `g-vrb-5`.
 - Every item needs a short, specific "why" explanation (HTML `<b>`/`<i>` allowed) that teaches the rule, not just the answer.
 
 ## File for the teacher

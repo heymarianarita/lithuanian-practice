@@ -59,6 +59,20 @@
     ]
   });
 
+  ex({
+    id: 'g-vrb-5', group: G, area: 'verbs', topic: 'seewatch', type: 'fill',
+    instr: 'Parašykite tinkamą formą.', gloss: 'Write the right form of matyti (to see) or žiūrėti (to watch, look).',
+    items: [
+      { q: 'Aš ___ filmą. (žiūrėti)', a: 'žiūriu', why: `Žiūrėti: <b>žiūriu</b>, žiūri, žiūri, žiūrime, žiūrite (like turėti: turiu).` },
+      { q: 'Ar tu ___ mano seserį? (matyti)', a: 'matai', why: `Matyti: matau, <b>matai</b>, mato, matome, matote (like žinoti: žinai).` },
+      { q: 'Mes ___ televizorių. (žiūrėti)', a: 'žiūrime', why: `Žiūrėti: žiūriu, žiūri, žiūri, <b>žiūrime</b>, žiūrite.` },
+      { q: 'Jie ___ jūrą. (matyti)', a: 'mato', why: `Matyti: matau, matai, <b>mato</b> (jis/jie), matome, matote. He/she and they are the same.` },
+      { q: 'Jūs ___ į nuotrauką. (žiūrėti)', a: 'žiūrite', why: `Žiūrėti: … žiūrime, <b>žiūrite</b>. Looking at a thing → <i>žiūrėti į</i> + accusative.` },
+      { q: 'Rasa, ___! Čia mano šeima. (žiūrėti — tu)', a: 'žiūrėk', why: `Imperative for tu: drop <b>-ti</b>, add <b>-k</b>: žiūrė-ti → <b>žiūrėk</b>.` },
+      { q: 'Aš nematau ___. (katė)', a: 'katės', area: 'cases', why: `A negative verb takes the genitive: -ė → <b>-ės</b>: <i>nematau katės</i>.` }
+    ]
+  });
+
   /* ---------- cases ---------- */
   ex({
     id: 'g-cas-1', group: G, area: 'cases', topic: 'locative', type: 'fill',

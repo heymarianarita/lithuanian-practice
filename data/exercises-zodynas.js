@@ -309,6 +309,20 @@
     ]
   });
 
+  /* Lesson 15: matyti or žiūrėti */
+  ex({
+    id: 'z-vrb-4', group: Z, area: 'verbmeaning', topic: 'seewatch', type: 'choose', noType: true,
+    instr: 'Matyti ar žiūrėti? Pasirinkite tinkamą žodį.', gloss: 'See (it just happens) or watch / look (on purpose)?',
+    items: [
+      { q: 'Vakare mes ___ filmą.', a: 'žiūrime', opts: ['matome'], why: `Watching a film is on purpose → <b>žiūrėti</b>. English says "see a film", Lithuanian says <i>žiūrėti filmą</i>.` },
+      { q: 'Iš čia aš ___ jūrą.', a: 'matau', opts: ['žiūriu'], why: `You are able to see it, no effort → <b>matyti</b>: <i>matau jūrą</i>.` },
+      { q: 'Senelis ___ televizorių.', a: 'žiūri', opts: ['mato'], why: `Watching TV → <b>žiūrėti</b> + accusative: <i>žiūri televizorių</i>.` },
+      { q: 'Senelė blogai ___.', a: 'mato', opts: ['žiūri'], why: `Being able to see (her eyesight) → <b>matyti</b>: <i>blogai mato</i> = can't see well.` },
+      { q: 'Vaikai ___ į mamą.', a: 'žiūri', opts: ['mato'], why: `Looking at a person → <b>žiūrėti į</b> + accusative. Matyti never takes <i>į</i>.` },
+      { q: 'Ar tu ___ mano brolį? Jis stovi prie banko.', a: 'matai', opts: ['žiūri'], why: `"Can you see him?" → <b>matyti</b>: <i>Ar tu matai mano brolį?</i>` }
+    ]
+  });
+
   /* Lesson 21: fruit, vegetables, herbs, flavours and colours */
   ex({
     id: 'z-food-5', group: Z, area: 'food', topic: 'foodvocab', type: 'pair',

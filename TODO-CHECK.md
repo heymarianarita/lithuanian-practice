@@ -8,7 +8,7 @@ These are Lithuanian forms or rules in the practice site that I was not fully su
 - ***norėti* + case.** A lesson 19 note says accusative, but the homework in lessons 20 and 21 uses the genitive. The site uses the **genitive** (*noriu kavos*).
 - **"17 septyniasdešimt"** in the notes: 70 is *septyniasdešimt* and 17 is *septyniolika*. The site uses *septyniolika* for 17.
 - ***vasarį* for "in summer"**: *vasarį* means "in February". The site uses *vasarą* for "in summer".
-- **Lesson 15** is missing from the notes, so nothing from it is covered.
+- **Lesson 15** (matyti vs žiūrėti) was written up from memory, not from class notes (card `seewatch`, exercises `z-vrb-4` and `g-vrb-5`). Please check the rule as taught. The site uses *žiūrėti į nuotrauką* for "look at a photo"; is *žiūrėti nuotrauką* also accepted in the course?
 - **Imperative: "įdėk (įdek)" in the notes.** The standard form is *įdėk*; the card and the site only show *įdėk*.
 
 ## Forms used that are not on the revision cards

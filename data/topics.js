@@ -6,7 +6,7 @@ window.LT_CHAPTERS = [
   { id: 'c2', no: 2, lt: 'Čia mano draugas', en: 'This is my friend', lessons: 'Lessons 3–4' },
   { id: 'c3', no: 3, lt: null, en: 'Where we live, numbers and email', lessons: 'Lessons 5–7' },
   { id: 'c4', no: 4, lt: 'Kada ir kur susitinkame?', en: 'When and where do we meet?', lessons: 'Lessons 8–10' },
-  { id: 'c5', no: 5, lt: 'Čia mano šeima', en: 'This is my family', lessons: 'Lessons 12–14' },
+  { id: 'c5', no: 5, lt: 'Čia mano šeima', en: 'This is my family', lessons: 'Lessons 12–15' },
   { id: 'c6', no: 6, lt: null, en: 'Describing people and things', lessons: 'Lessons 16–18' },
   { id: 'c7', no: 7, lt: null, en: 'Food', lessons: 'Lessons 19–22' },
   { id: 'c8', no: 8, lt: null, en: 'Future tense', lessons: 'Lesson 22' }
@@ -345,6 +345,23 @@ window.LT_TOPICS = [
 <tr><td>šuo, sesuo, duktė</td><td>-ys</td><td>šunys · seserys · dukterys</td></tr>
 </tbody></table>
 <p>After 2–9 the noun is plural: du broliai, dvi seserys. Feminine numbers: vienas/viena, du/dvi, keturi/keturios, penki/penkios, šeši/šešios, septyni/septynios, aštuoni/aštuonios, devyni/devynios.</p>`
+  },
+  {
+    id: 'seewatch', chapter: 'c5', title: 'Matyti or žiūrėti (see or watch)', lessons: 'Lesson 15',
+    html: `
+<table class="tbl"><thead><tr><th></th><th>aš</th><th>tu</th><th>jis/ji, jie/jos</th><th>mes</th><th>jūs</th></tr></thead><tbody>
+<tr><th>matyti — to see</th><td>matau</td><td>matai</td><td>mato</td><td>matome</td><td>matote</td></tr>
+<tr><th>žiūrėti — to watch, look</th><td>žiūriu</td><td>žiūri</td><td>žiūri</td><td>žiūrime</td><td>žiūrite</td></tr>
+</tbody></table>
+<ul>
+<li><b>Matyti</b> = to see. It just happens, or you are able to: <i>Aš matau tavo brolį. Iš čia aš matau jūrą. Senelė blogai mato. Matai? Čia mano senelė.</i></li>
+<li><b>Žiūrėti</b> = to watch, to look, on purpose: <i>Senelis žiūri televizorių. Mes žiūrime filmą.</i></li>
+<li>Looking at a person or a thing: <b>žiūrėti į</b> + accusative: <i>Vaikai žiūri į mamą. Aš žiūriu į nuotrauką.</i> Matyti never takes į: <i>Aš matau brolį.</i></li>
+<li>Imperative: <b>Žiūrėk!</b> (tu) · <b>Žiūrėkite!</b> (jūs) = Look! <i>Žiūrėk, čia mano šeima.</i></li>
+<li>English "see a film" is <b>žiūrėti filmą</b> in Lithuanian.</li>
+<li>Negative → genitive: <i>nematau katės</i>, <i>nežiūri televizoriaus</i>.</li>
+<li>Quick test: if you could add "on purpose" or "for an hour", use <b>žiūrėti</b>.</li>
+</ul>`
   },
   {
     id: 'caseforms', chapter: 'c5', title: 'Cases in the singular and plural', lessons: 'Lessons 6, 9 and 14',
