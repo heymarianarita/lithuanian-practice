@@ -5,7 +5,8 @@
 
   /* ---------- configuration ---------- */
   const MOCK_ITEMS = 40;                     // items in a mock test (every topic and area appears at least once)
-  const MOCK_GRAMMAR_SHARE = 0.6;            // share of mock items from Gramatika; the rest is Žodynas
+  const MOCK_GRAMMAR_SHARE = 0.4;            // share of mock items from Gramatika; the rest is Žodynas
+  const MOCK_SKIP_TOPICS = ['future', 'plural']; // not in the exam (teacher, lesson 23): practice only
   const WEAKER_GAP = 10;                     // points between the groups before one is called "weaker"
   const PRACTICE_SIZE = 12;                  // items in a practice round (area or topic)
   const WEAK_SIZE = 15;                      // items in a weak-spots round
@@ -274,7 +275,7 @@
   const itemIndex = q => Number(String(q.id).split('-').pop()) || 0;
 
   const strip = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const norm = s => s.normalize('NFC').toLowerCase().replace(/[.,!?;:"“”„]/g, '').replace(/\s+/g, ' ').trim();
+  const norm = s => s.normalize('NFC').toLowerCase().replace(/[.,!?;:"“”„…]/g, '').replace(/\s+/g, ' ').trim();
   const sameEndings = (a, b) => {
     const wa = a.split(' '), wb = b.split(' ');
     return wa.length === wb.length && wa.every((w, i) => w.slice(-1) === wb[i].slice(-1));
@@ -413,7 +414,7 @@
   function pickMock() {
     const tG = Math.round(MOCK_ITEMS * MOCK_GRAMMAR_SHARE);
     const room = { gramatika: tG, zodynas: MOCK_ITEMS - tG };
-    const pool = QUESTIONS.filter(q => q.topic && room[q.group] != null && (q.ex || q.type !== 'match'));
+    const pool = QUESTIONS.filter(q => q.topic && !MOCK_SKIP_TOPICS.includes(q.topic) && room[q.group] != null && (q.ex || q.type !== 'match'));
     const fresh = new Map(pool.map(q => [q, seenCount(q) + Math.random()]));    const pageKey = q => q.ex || '~' + q.type;
     const pageMax = q => (q.ex ? 8 : PAGE_MAX[q.type] || MOCK_PAGE_MAX);
     // A reading text (fixed order) comes whole or not at all.
@@ -956,7 +957,7 @@
       h('p', { class: 'hero-text' }, 'Take a mock test built like the exam. Afterwards you get a practice plan made from your own mistakes.'),
       h('ul', { class: 'facts' },
         h('li', null, `${MOCK_ITEMS} questions`),
-        h('li', null, `${share('gramatika')}% grammar, ${share('zodynas')}% vocabulary`),
+        h('li', null, `${share('zodynas')}% vocabulary, ${share('gramatika')}% grammar`),
         h('li', { id: 'fact-fb' }, feedbackFact())),
       h('div', { class: 'cta-row' },
         h('button', { class: 'btn primary big', type: 'button', onclick: startMock }, 'Start the mock test')),
@@ -1922,7 +1923,7 @@
     window.addEventListener('beforeunload', ev => { if (session && !session.done) { ev.preventDefault(); ev.returnValue = ''; } });
     route();
   }
-  window.LT_APP = { groupReading, check, mergeData, dailyScores, item: id => qById[id], WORDS, ENDINGS, WEAKER_GAP, MOCK_ITEMS, MOCK_GRAMMAR_SHARE, pickMock };
+  window.LT_APP = { groupReading, check, mergeData, dailyScores, item: id => qById[id], WORDS, ENDINGS, WEAKER_GAP, MOCK_ITEMS, MOCK_GRAMMAR_SHARE, MOCK_SKIP_TOPICS, pickMock };
   boot();
   markSignedOut();
   startSync();

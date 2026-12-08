@@ -111,9 +111,10 @@ async function checkMockShape(label, all, pages, page) {
   const wantG = Math.round(cfg.MOCK_ITEMS * cfg.MOCK_GRAMMAR_SHARE);
   ok(all.length === cfg.MOCK_ITEMS, `${label}: ${all.length} items (want ${cfg.MOCK_ITEMS})`);
   ok(g === wantG && z === cfg.MOCK_ITEMS - wantG, `${label}: Gramatika ${g} / Žodynas ${z} (want ${wantG} / ${cfg.MOCK_ITEMS - wantG})`);
-  const want = await page.evaluate(() => ({ topics: [...new Set(window.LT_QUESTIONS.map(q => q.topic))], areas: window.LT_AREAS.map(a => a.id) }));
+  const want = await page.evaluate(skip => ({ topics: [...new Set(window.LT_QUESTIONS.map(q => q.topic))].filter(t => !skip.includes(t)), areas: window.LT_AREAS.map(a => a.id) }), cfg.MOCK_SKIP_TOPICS);
   const missT = want.topics.filter(t => !all.some(x => x.q.topic === t)), missA = want.areas.filter(a => !all.some(x => x.q.area === a));
   ok(!missT.length && !missA.length, `${label}: every topic and area appears (missing: ${missT.concat(missA).join(', ') || 'none'})`);
+  ok(!all.some(x => cfg.MOCK_SKIP_TOPICS.includes(x.q.topic)), `${label}: no items from topics left out of the exam (${cfg.MOCK_SKIP_TOPICS.join(', ')})`);
   ok(pages >= 6 && pages <= 18, `${label}: ${pages} exercises`);
   ok(new Set(all.map(x => x.q.id)).size === all.length, `${label}: no repeated items`);
 }
@@ -147,22 +148,25 @@ async function run(browser, r) {
   ok(/based on \d+ question/.test(v), 'mock A: lowest area labelled "based on N questions"');
   ok(await page.locator('.next a[href^="#/revise/"]').count() > 0 && await page.locator('.next button', { hasText: 'Practise' }).count() === 1, 'mock A: next steps with revision links and a practice button');
   ok(/100%/.test(await page.locator('.gbar.gramatika').innerText()) && /0%/.test(await page.locator('.gbar.zodynas').innerText()), 'mock A: bars show numbers');
+  const cfgA = await page.evaluate(() => window.LT_APP);
+  const wantZ = cfgA.MOCK_ITEMS - Math.round(cfgA.MOCK_ITEMS * cfgA.MOCK_GRAMMAR_SHARE);
+  const wantPct = Math.round(100 * (cfgA.MOCK_ITEMS - wantZ) / cfgA.MOCK_ITEMS);
   const mistakes = await page.locator('details.review').count();
-  ok(mistakes === 16, `mock A: ${mistakes} mistakes listed`);
+  ok(mistakes === wantZ, `mock A: ${mistakes} mistakes listed (want ${wantZ})`);
   ok(await page.locator('details.review .why').count() === mistakes && await page.locator('details.review .rev a').count() === mistakes, 'mock A: every mistake has an explanation and a revision link');
   if (shots) await page.screenshot({ path: path.join(OUT, 'results-weaker.png'), fullPage: true });
 
   // Home now shows the last mock and a plan built from it
   await page.getByRole('button', { name: 'See your practice plan' }).click();
   await page.waitForSelector('.hero.last');
-  ok(/^0%|^60%/.test(await page.locator('#hero-h').innerText()) && await page.getByRole('button', { name: 'Practise your 16 mistakes' }).count() === 1, 'home: the result leads, and the main button is the 16 mistakes');
+  ok(new RegExp(`^${wantPct}%`).test(await page.locator('#hero-h').innerText()) && await page.getByRole('button', { name: `Practise your ${wantZ} mistakes` }).count() === 1, `home: the result leads, and the main button is the ${wantZ} mistakes`);
   const rows = await page.locator('.plan .plan-list .prow').allInnerTexts();
   ok(rows.length >= 1 && rows.every(r => /Žodynas · 0 of \d+ right last time/.test(r) || /Weak spots/.test(r)), 'home plan: then the weakest areas (all Žodynas here)');
   ok(/Žodynas is your weaker side/.test(await page.locator('.last').innerText()), 'home: last mock card names the weaker side');
   if (shots) await page.screenshot({ path: path.join(OUT, 'home-plan.png'), fullPage: true });
 
   // 2. Retry loop from the plan: first try wrong, later tries right
-  await page.getByRole('button', { name: 'Practise your 16 mistakes' }).click();
+  await page.getByRole('button', { name: `Practise your ${wantZ} mistakes` }).click();
   await page.waitForSelector('.step');
   const seenWrong = new Set();
   let steps = 0;

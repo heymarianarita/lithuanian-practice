@@ -23,7 +23,7 @@ The menu has three tabs: **Test** (the start page: the mock test, your last scor
 
 Every round shows one item per screen, with its exercise instruction on top. Number keys pick an answer, and Enter checks or moves on.
 
-- **Mock test**: 40 items on about 10 workbook-style exercise pages, 60% Gramatika and 40% Žodynas. Every test covers every topic and every area at least once, using the questions you have seen least. The "Mock test feedback" switch on the Test page (also in Progress → Settings) picks how it runs. **After each answer** (the default) works like practice: Check, see the right answer and why, then Continue. **At the end** is exam-style: no feedback until you finish, and Back, Next and the "jump to an item" grid let you change any answer first. Either way the score counts your first answer.
+- **Mock test**: 40 items on about 10 workbook-style exercise pages, 60% Žodynas and 40% Gramatika (the teacher said vocabulary matters more). Every test covers every topic and every area at least once, except the future tense (chapter 8) and plural nouns, which the exam leaves out (they stay in practice), using the questions you have seen least. The "Mock test feedback" switch on the Test page (also in Progress → Settings) picks how it runs. **After each answer** (the default) works like practice: Check, see the right answer and why, then Continue. **At the end** is exam-style: no feedback until you finish, and Back, Next and the "jump to an item" grid let you change any answer first. Either way the score counts your first answer.
 - **Practise by lesson or topic** (Practise → Lesson / Topic): laid out like the drills. Tick textbook chapters (Lesson) or Žodynas / Gramatika areas (Topic), pick 12, 20 or 30 questions, and start; each ticked chapter or area gets an equal share. One topic on its own is practised from its card in the notes. "Check" marks the item straight away. A right answer moves on by itself after a second (`AUTO_NEXT_MS` in `app.js`), unless you open "Why" or there is a spelling note. After a wrong answer the bottom panel shows the right answer, your answer, why, and a link to the revision card, and waits for Continue.
 - **Weak spots**: items you got wrong before.
 - **Retry missed** (from the results page): your missed items plus a few fresh ones from the same topics. Missed items come back until you get them right. The score counts first tries only.
@@ -204,4 +204,4 @@ When the teacher sends corrections, change the item in `data/` (search for the L
 
 ---
 
-*Created by Mariana Rita; Last updated on 5 December 2026*
+*Created by Mariana Rita; Last updated on 8 December 2026*

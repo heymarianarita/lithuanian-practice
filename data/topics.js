@@ -90,13 +90,14 @@ window.LT_TOPICS = [
 <tr><th>Ko?</th><td>of whom / what</td><th>Kada?</th><td>when</td></tr>
 <tr><th>Kaip?</th><td>how</td><th>Ar?</th><td>yes/no question</td></tr>
 <tr><th>Kelinta valanda?</th><td>what time (now)</td><th>Kelintą valandą?</th><td>at what time</td></tr>
-<tr><th>Kieno?</th><td>whose</td><th></th><td></td></tr>
+<tr><th>Kieno?</th><td>whose</td><th>Kodėl?</th><td>why (answer: Todėl, kad… = because…)</td></tr>
 </tbody></table>
 <table class="tbl"><thead><tr><th></th><th>Masc.</th><th>Fem.</th></tr></thead><tbody>
 <tr><th>Singular</th><td>Koks?</td><td>Kokia?</td></tr>
 <tr><th>Plural</th><td>Kokie?</td><td>Kokios?</td></tr>
 </tbody></table>
-<p>Koks tavo vardas? (vardas is masculine) · Kokia tavo pavardė? (pavardė is feminine)</p>`
+<p>Koks tavo vardas? (vardas is masculine) · Kokia tavo pavardė? (pavardė is feminine)</p>
+<p>Giving a reason or an opinion (lesson 23): <i>Kodėl? Todėl, kad…</i> (Why? Because…) · <i>Aš manau, kad…</i> (I think that…)</p>`
   },
 
   {

@@ -271,6 +271,32 @@
     ]
   });
 
+  /* Matching nouns and adjectives: the exam has this type (teacher, lesson 23) */
+  ex({
+    id: 'z-adj-4', group: Z, area: 'adjectives', topic: 'foodvocab', type: 'pair',
+    instr: 'Sujunkite būdvardį ir daiktavardį.', gloss: 'Match each describing word with the food it fits best: the meaning and the ending must both fit.',
+    items: [
+      { l: 'saldus', r: 'medus', why: `<b>Saldus medus</b> = sweet honey. <i>Saldus</i> (-us) is masculine, like <i>medus</i>.` },
+      { l: 'rūgšti', r: 'citrina', why: `<b>Rūgšti citrina</b> = a sour lemon. <i>Rūgšti</i> (-i) is feminine, like <i>citrina</i>.` },
+      { l: 'rūkyta', r: 'žuvis', why: `<b>Rūkyta žuvis</b> = smoked fish. <i>Žuvis</i> is feminine, so <i>rūkyta</i> (-a).` },
+      { l: 'juoda', r: 'kava', why: `<b>Juoda kava</b> = black coffee (no milk). Feminine -a, like <i>kava</i>.` },
+      { l: 'riebus', r: 'sūris', why: `<b>Riebus sūris</b> = fatty (full-fat) cheese. Masculine -us, like <i>sūris</i>.` },
+      { l: 'raudonas', r: 'pomidoras', why: `<b>Raudonas pomidoras</b> = a red tomato. Masculine -as, like <i>pomidoras</i>.` }
+    ]
+  });
+
+  ex({
+    id: 'z-adj-5', group: Z, area: 'adjectives', topic: 'adjectives', type: 'pair',
+    instr: 'Sujunkite būdvardį ir daiktavardį.', gloss: 'Match each describing word with the noun it fits best: the meaning and the ending must both fit.',
+    items: [
+      { l: 'protingas', r: 'studentas', why: `<b>Protingas studentas</b> = a smart student. Masculine -as, like <i>studentas</i>.` },
+      { l: 'įdomus', r: 'filmas', why: `<b>Įdomus filmas</b> = an interesting film. Masculine -us, like <i>filmas</i>.` },
+      { l: 'tyli', r: 'biblioteka', why: `<b>Tyli biblioteka</b> = a quiet library. <i>Tyli</i> is the feminine of <i>tylus</i>.` },
+      { l: 'miela', r: 'katė', why: `<b>Miela katė</b> = a cute cat. Feminine -a, like <i>katė</i>.` },
+      { l: 'didelis', r: 'parkas', why: `<b>Didelis parkas</b> = a big park. Masculine -is, like <i>parkas</i>.` }
+    ]
+  });
+
   /* ---------- verb meanings ---------- */
   ex({
     id: 'z-vrb-1', group: Z, area: 'verbmeaning', topic: 'verbs', type: 'pair',
