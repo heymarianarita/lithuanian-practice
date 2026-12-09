@@ -393,7 +393,7 @@ window.LT_TOPICS = [
 </tbody></table>
 <ul>
 <li>"Šuo, sesuo, vanduo, mėnuo: the -uo hides a secret: <b>n</b>, <b>er</b>, <b>en</b>, <b>es</b>."</li>
-<li>After the hidden middle, šun-, seser-, dukter- and vanden- take the endings of <i>moteris</i>: <b>-s</b> (ko?), <b>-į</b> (ką?), <b>-ys</b>, <b>-is</b> (more). <i>Mėnuo</i> takes the <i>brolis</i> endings instead.</li>
+<li>After the hidden middle, šun-, seser-, dukter- and vanden- take the endings of <i>moteris</i>: <b>-s</b> (ko?), <b>-į</b> (ką?), <b>-ys</b>, <b>-is</b> (plural). <i>Mėnuo</i> takes the <i>brolis</i> endings instead.</li>
 <li><i>Žmogus</i> changes word in the plural: one žmogus, many <b>žmonės</b>.</li>
 </ul>
 <p><b>Aš turiu / aš matau + ką?</b> The number takes the accusative too: <i>du / dvi</i> (no change), <i>tris</i>, <i>keturis / keturias</i>, <i>penkis / penkias</i>, <i>šešis / šešias</i>, <i>septynis / septynias</i>, <i>aštuonis / aštuonias</i>, <i>devynis / devynias</i>. So: <i>Turiu du brolius ir tris seseris. Matau penkias bandeles.</i></p>
