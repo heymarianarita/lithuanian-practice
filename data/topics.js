@@ -375,28 +375,23 @@ window.LT_TOPICS = [
 <li><b>Kur?</b> where it is, no preposition</li>
 </ul>
 <p><b>Singular</b></p>
-<table class="tbl"><thead><tr><th></th><th>Kas?</th><th>Ko?</th><th>Ką?</th><th>Kur?</th></tr></thead><tbody>
-<tr><th colspan="5"><small>masculine</small></th></tr>
-<tr><th>-as</th><td>bank<b>as</b></td><td>bank<b>o</b></td><td>bank<b>ą</b></td><td>bank<b>e</b></td></tr>
-<tr><th>-is</th><td>sūr<b>is</b></td><td>sūr<b>io</b></td><td>sūr<b>į</b></td><td>sūr<b>yje</b></td></tr>
-<tr><th>-ys</th><td>mokin<b>ys</b></td><td>mokin<b>io</b></td><td>mokin<b>į</b></td><td>mokin<b>yje</b></td></tr>
-<tr><th>-us</th><td>sūn<b>us</b></td><td>sūn<b>aus</b></td><td>sūn<b>ų</b></td><td>sūn<b>uje</b></td></tr>
-<tr><th colspan="5"><small>feminine</small></th></tr>
-<tr><th>-a</th><td>kav<b>a</b></td><td>kav<b>os</b></td><td>kav<b>ą</b></td><td>kav<b>oje</b></td></tr>
-<tr><th>-ė</th><td>kavin<b>ė</b></td><td>kavin<b>ės</b></td><td>kavin<b>ę</b></td><td>kavin<b>ėje</b></td></tr>
-<tr><th>-is</th><td>stot<b>is</b></td><td>stot<b>ies</b></td><td>stot<b>į</b></td><td>stot<b>yje</b></td></tr>
+<table class="tbl ends"><thead><tr><th></th><th colspan="4">masculine</th><th colspan="3">feminine</th></tr></thead><tbody>
+<tr><th>Kas?</th><td><b>-as</b></td><td><b>-is</b></td><td><b>-ys</b></td><td><b>-us</b></td><td><b>-a</b></td><td><b>-ė</b></td><td><b>-is</b></td></tr>
+<tr><th>Ko?</th><td>-o</td><td>-io</td><td>-io</td><td>-aus</td><td>-os</td><td>-ės</td><td>-ies</td></tr>
+<tr><th>Ką?</th><td>-ą</td><td>-į</td><td>-į</td><td>-ų</td><td>-ą</td><td>-ę</td><td>-į</td></tr>
+<tr><th>Kur?</th><td>-e</td><td>-yje</td><td>-yje</td><td>-uje</td><td>-oje</td><td>-ėje</td><td>-yje</td></tr>
+<tr><th><small>e.g.</small></th><td><small>bankas</small></td><td><small>sūris</small></td><td><small>mokinys</small></td><td><small>sūnus</small></td><td><small>kava</small></td><td><small>kavinė</small></td><td><small>stotis</small></td></tr>
 </tbody></table>
+<p>So: bankas → bank<b>o</b>, bank<b>ą</b>, bank<b>e</b> · kavinė → kavin<b>ės</b>, kavin<b>ę</b>, kavin<b>ėje</b>.</p>
 <p><b>Plural</b></p>
-<table class="tbl"><thead><tr><th></th><th>Kas?</th><th>Ko?*</th><th>Ką?</th><th>Kur?</th></tr></thead><tbody>
-<tr><th colspan="5"><small>masculine</small></th></tr>
-<tr><th>-ai</th><td>bank<b>ai</b></td><td>bank<b>ų</b></td><td>bank<b>us</b></td><td>bank<b>uose</b></td></tr>
-<tr><th>-iai</th><td>brol<b>iai</b></td><td>brol<b>ių</b></td><td>brol<b>ius</b></td><td>brol<b>iuose</b></td></tr>
-<tr><th>-ūs</th><td>sūn<b>ūs</b></td><td>sūn<b>ų</b></td><td>sūn<b>us</b></td><td>sūn<b>uose</b></td></tr>
-<tr><th colspan="5"><small>feminine</small></th></tr>
-<tr><th>-os</th><td>mam<b>os</b></td><td>mam<b>ų</b></td><td>mam<b>as</b></td><td>mam<b>ose</b></td></tr>
-<tr><th>-ės</th><td>kavin<b>ės</b></td><td>kavin<b>ių</b></td><td>kavin<b>es</b></td><td>kavin<b>ėse</b></td></tr>
-<tr><th>-ys</th><td>žuv<b>ys</b></td><td>žuv<b>ų</b></td><td>žuv<b>is</b></td><td>žuv<b>yse</b></td></tr>
+<table class="tbl ends"><thead><tr><th></th><th colspan="3">masculine</th><th colspan="3">feminine</th></tr></thead><tbody>
+<tr><th>Kas?</th><td><b>-ai</b></td><td><b>-iai</b></td><td><b>-ūs</b></td><td><b>-os</b></td><td><b>-ės</b></td><td><b>-ys</b></td></tr>
+<tr><th>Ko?*</th><td>-ų</td><td>-ių</td><td>-ų</td><td>-ų</td><td>-ių</td><td>-ų</td></tr>
+<tr><th>Ką?</th><td>-us</td><td>-ius</td><td>-us</td><td>-as</td><td>-es</td><td>-is</td></tr>
+<tr><th>Kur?</th><td>-uose</td><td>-iuose</td><td>-uose</td><td>-ose</td><td>-ėse</td><td>-yse</td></tr>
+<tr><th><small>e.g.</small></th><td><small>bankai</small></td><td><small>broliai</small></td><td><small>sūnūs</small></td><td><small>mamos</small></td><td><small>kavinės</small></td><td><small>žuvys</small></td></tr>
 </tbody></table>
+<p>So: bankai → bank<b>ų</b>, bank<b>us</b>, bank<b>uose</b> · kavinės → kavin<b>ių</b>, kavin<b>es</b>, kavin<b>ėse</b>.</p>
 <p><small>* The plural <i>ko?</i> is chapter 8 (not in the test). A few feminine -is nouns take -ių: stotis → stočių. Masculine -is and -ys both make -iai in the plural: brolis → broliai, mokinys → mokiniai.</small></p>
 <p><b>The weird ones.</b> Only the <i>kas?</i> form hides the middle; every other form shows it: vanduo → <b>vanden</b>-, šuo → <b>šun</b>-, sesuo → <b>seser</b>-, duktė → <b>dukter</b>-, mėnuo → <b>mėnes</b>-.</p>
 <table class="tbl"><thead><tr><th>Kas?</th><th>Ko?</th><th>Ką?</th><th>Kas?<br>(plural)</th><th>Ką?<br>(plural)</th></tr></thead><tbody>

@@ -122,6 +122,8 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .tbl tbody th { background: var(--soft); font-weight: 700; }
 .card .tbl { display: block; overflow-x: auto; }
 @media (max-width: 420px) { .tbl { font-size: .88rem; } .tbl th, .tbl td { padding: .35rem .4rem; } }
+.tbl.ends th, .tbl.ends td { white-space: nowrap; padding: .35rem .4rem; }
+@media (max-width: 420px) { .tbl.ends { font-size: .8rem; } .tbl.ends th, .tbl.ends td { padding: .3rem .22rem; } }
 .pager { display: flex; flex-direction: column; gap: .35rem; margin-top: 1.5rem; }
 
 /* test */
