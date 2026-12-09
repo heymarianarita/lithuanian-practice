@@ -383,7 +383,7 @@ window.LT_TOPICS = [
 <tr><td>-ūs: sūnūs</td><td>-us: sūnus</td><td></td></tr>
 </tbody></table>
 <p><b>The weird ones.</b> Only the <i>kas?</i> form hides the middle; every other form shows it: vanduo → <b>vanden</b>-, šuo → <b>šun</b>-, sesuo → <b>seser</b>-, duktė → <b>dukter</b>-, mėnuo → <b>mėnes</b>-.</p>
-<table class="tbl"><thead><tr><th>Kas?</th><th>Ko?</th><th>Ką?</th><th>Kas? (more)</th><th>Ką? (more)</th></tr></thead><tbody>
+<table class="tbl"><thead><tr><th>Kas?</th><th>Ko?</th><th>Ką?</th><th>Kas? (plural)</th><th>Ką? (plural)</th></tr></thead><tbody>
 <tr><td>vanduo <small>water</small></td><td>vandens</td><td>vandenį</td><td>–</td><td>–</td></tr>
 <tr><td>šuo <small>dog</small></td><td>šuns</td><td>šunį</td><td>šunys</td><td>šunis</td></tr>
 <tr><td>sesuo <small>sister</small></td><td>sesers</td><td>seserį</td><td>seserys</td><td>seseris</td></tr>
